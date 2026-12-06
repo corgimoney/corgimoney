@@ -155,7 +155,7 @@ export function AccountsSummary({
     )
   }
   return (
-    <Grid columns={{ minWidth: 160, max: 6, repeat: 'fit' }} gap={3}>
+    <Grid columns={3} gap={3}>
       {options.map(({ key, label }) => (
         <Card key={key}>
           <VStack gap={3}>
