@@ -32,6 +32,7 @@ const AccountIdTransactionsQuery = graphql`
   query AccountIdTransactionsQuery($id: ID!, $where: TransactionWhereInput) {
     node(id: $id) {
       ... on Account {
+        type
         name
         user {
           name
@@ -82,8 +83,8 @@ function RouteComponent() {
 
   const account = data.node
   return (
-    <>
-      <NetWorthChart accountId={params.accountId} />
+    <Stack gap={8}>
+      <NetWorthChart accountId={params.accountId} accountType={account?.type} />
       <Stack direction="vertical" gap={6}>
         <Heading level={2}>
           <Trans>Transactions</Trans>
@@ -106,6 +107,6 @@ function RouteComponent() {
           fragmentRef={data.household}
         />
       </Stack>
-    </>
+    </Stack>
   )
 }

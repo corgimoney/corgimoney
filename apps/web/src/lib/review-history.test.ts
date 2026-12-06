@@ -309,3 +309,99 @@ describe('compact chart observations', () => {
     expect(historyMeasure(unconfirmed, 'holding:9', 'gain', 'CAD')).toBeNull()
   })
 })
+
+describe('investment account return history', () => {
+  const holdings = [
+    {
+      id: 'a',
+      currency: 'USD',
+      quantity: '2',
+      average: '10',
+      value: '30',
+      needsReview: false,
+    },
+    {
+      id: 'b',
+      currency: 'CAD',
+      quantity: '1',
+      average: '100',
+      value: '90',
+      needsReview: false,
+    },
+  ]
+  const point = (
+    items: {
+      id: string
+      currency: string
+      quantity: string
+      average: string | null
+      value: string
+      needsReview: boolean
+    }[] = holdings,
+    rates = [{ from: 'USD', to: 'CAD', rate: '1.4' }],
+  ) =>
+    chartHistory([
+      {
+        id: '1',
+        createTime: '2026-12-01',
+        review: {
+          version: 2,
+          complete: true,
+          rates,
+          accounts: [
+            {
+              id: '1',
+              type: 'investment',
+              category: null,
+              ownerId: 'owner',
+              currency: 'CAD',
+              cash: '999',
+              value: '1131',
+              holdings: items,
+            },
+          ],
+        },
+      },
+    ])[0]
+
+  it('weights return percentage by saved holding cost and FX, excluding account cash', () => {
+    expect(
+      historyMeasure(point(), 'account:1', 'gain', 'CAD')?.toString(),
+    ).toBe('4')
+    expect(
+      historyMeasure(point(), 'account:1', 'percent', 'CAD')?.toString(),
+    ).toBe('3.125')
+    expect(
+      historyMeasure(point(), 'account:1', 'gain', 'CAD', ['other']),
+    ).toBeNull()
+  })
+  it('keeps incomplete cost or FX unavailable instead of reporting a partial gain', () => {
+    expect(
+      historyMeasure(
+        point([{ ...holdings[0], average: null }, holdings[1]]),
+        'account:1',
+        'gain',
+        'CAD',
+      ),
+    ).toBeNull()
+    expect(
+      historyMeasure(
+        point([{ ...holdings[0], needsReview: true }, holdings[1]]),
+        'account:1',
+        'percent',
+        'CAD',
+      ),
+    ).toBeNull()
+    expect(
+      historyMeasure(point(holdings, []), 'account:1', 'gain', 'CAD'),
+    ).toBeNull()
+    expect(historyMeasure(point([]), 'account:1', 'gain', 'CAD')).toBeNull()
+  })
+  it('does not invent a return percentage for zero cost basis', () => {
+    const zeroBasis = point([{ ...holdings[1], average: '0' }])
+    expect(
+      historyMeasure(zeroBasis, 'account:1', 'gain', 'CAD')?.toString(),
+    ).toBe('90')
+    expect(historyMeasure(zeroBasis, 'account:1', 'percent', 'CAD')).toBeNull()
+  })
+})

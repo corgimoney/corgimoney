@@ -63,6 +63,21 @@ function niceStep(rawStep: number): number {
   return nice * Math.pow(10, exponent)
 }
 
+function chartDomain(values: number[]): [number, number] {
+  if (values.length === 0) return [0, 1]
+
+  const rawMin = Math.min(...values)
+  const rawMax = Math.max(...values)
+  const rawRange =
+    rawMax === rawMin ? Math.max(Math.abs(rawMax) * 0.1, 1) : rawMax - rawMin
+  const step = niceStep(rawRange / 4)
+  const padding = rawMin === rawMax ? rawRange / 2 : 0
+  return [
+    Math.floor((rawMin - padding) / step) * step,
+    Math.ceil((rawMax + padding) / step) * step,
+  ]
+}
+
 export function NetWorthChart(scope: ChartScope = {}) {
   return (
     <Suspense fallback={<NetWorthChartSkeleton {...scope} />}>
@@ -74,12 +89,14 @@ export function NetWorthChart(scope: ChartScope = {}) {
 function NetWorthChartContent({
   accountId,
   investmentId,
-}: { accountId?: string; investmentId?: string } = {}) {
+  accountType,
+}: ChartScope = {}) {
   const { t } = useLingui()
   const isMobile = useIsMobile()
   const { chartConfig, series: SERIES } = useChartSeries({
     accountId,
     investmentId,
+    accountType,
   })
 
   const { household } = useHousehold()
@@ -100,18 +117,27 @@ function NetWorthChartContent({
   const requestedRange = useMemo(() => ({ duration, count }), [duration, count])
   const visibleRange = useDeferredValue(requestedRange)
   const isPending = requestedRange !== visibleRange
-  const [seriesKeys, setSeriesKeys] = useHistoryState<SeriesKey[]>(
+  const [savedSeriesKeys, setSeriesKeys] = useHistoryState<SeriesKey[]>(
     `${historyKey}:series`,
     ['netWorth'],
   )
+  const validSeriesKeys = savedSeriesKeys
+    .map((key) => (investmentId && key === 'investment' ? 'gain' : key))
+    .filter((key) => SERIES.some((s) => s.key === key))
+  const seriesKeys: SeriesKey[] =
+    SERIES.length === 1 ||
+    (savedSeriesKeys.length > 0 && validSeriesKeys.length === 0)
+      ? ['netWorth']
+      : validSeriesKeys
   const activeSeries = new Set(seriesKeys)
+  const isPercent = activeSeries.has('gainPercent')
 
   const createTimeGTE = durationToDate(visibleRange.duration)
 
   const variables = {
     count: visibleRange.count,
     where: createTimeGTE ? { createTimeGTE } : null,
-    includeHoldings: !!investmentId,
+    includeHoldings: !!investmentId || accountType === 'investment',
   }
   const data = useLazyLoadQuery<netWorthChartQuery>(
     NetWorthChartQuery,
@@ -169,26 +195,34 @@ function NetWorthChartContent({
               viewUserIds,
             )?.toNumber() ?? NaN)
           : typeValue('liquidity')
-        const gain = investmentId
-          ? (historyMeasure(
-              p,
-              scope,
-              'gain',
-              displayCurrency,
-              viewUserIds,
-            )?.toNumber() ?? NaN)
-          : 0
+        const gain =
+          investmentId || accountType === 'investment'
+            ? (historyMeasure(
+                p,
+                scope,
+                'gain',
+                displayCurrency,
+                viewUserIds,
+              )?.toNumber() ?? NaN)
+            : 0
         return {
+          gain,
+          gainPercent:
+            investmentId || accountType === 'investment'
+              ? (historyMeasure(
+                  p,
+                  scope,
+                  'percent',
+                  displayCurrency,
+                  viewUserIds,
+                )?.toNumber() ?? NaN)
+              : NaN,
           date: new Date(p.row.createTime).getTime(),
           netWorth: value,
           asset:
             accountId || investmentId ? value : value - typeValue('liability'),
           liquidity: investmentId ? value - gain : cash,
-          investment: investmentId
-            ? gain
-            : accountId
-              ? value - cash
-              : typeValue('investment'),
+          investment: accountId ? value - cash : typeValue('investment'),
           property: typeValue('property'),
           receivable: typeValue('receivable'),
           liability: -typeValue('liability'),
@@ -220,6 +254,8 @@ function NetWorthChartContent({
         totals.property +
         totals.receivable
       return {
+        gain: NaN,
+        gainPercent: NaN,
         date: new Date(snap.createTime).getTime(),
         netWorth: asset + totals.liability,
         asset,
@@ -241,27 +277,15 @@ function NetWorthChartContent({
     viewUserIds,
     accountId,
     investmentId,
+    accountType,
     createTimeGTE,
   ])
 
-  const yDomain = useMemo((): [number, number] => {
-    const values = chartData
+  const yDomain = chartDomain(
+    chartData
       .flatMap((point) => seriesKeys.map((series) => point[series]))
-      .filter((value) => Number.isFinite(value))
-
-    if (values.length === 0) return [0, 1]
-
-    const rawMin = Math.min(...values)
-    const rawMax = Math.max(...values)
-    const rawRange =
-      rawMax === rawMin ? Math.max(Math.abs(rawMax) * 0.1, 1) : rawMax - rawMin
-    const step = niceStep(rawRange / 4)
-    const padding = rawMin === rawMax ? rawRange / 2 : 0
-    return [
-      Math.floor((rawMin - padding) / step) * step,
-      Math.ceil((rawMax + padding) / step) * step,
-    ]
-  }, [chartData, seriesKeys])
+      .filter(Number.isFinite),
+  )
 
   const formatDate = (ts: number) => {
     return new Date(ts).toLocaleDateString(household.locale, {
@@ -271,11 +295,16 @@ function NetWorthChartContent({
   }
 
   const toggleSeries = (key: SeriesKey) => {
-    setSeriesKeys((prev) =>
-      prev.includes(key)
-        ? prev.filter((value) => value !== key)
-        : [...prev, key],
-    )
+    // Rates and currency amounts have different units. Percentage history uses
+    // its own scale; switching back restores a monetary series.
+    if (key === 'gainPercent') setSeriesKeys(['gainPercent'])
+    else if (isPercent) setSeriesKeys([key])
+    else
+      setSeriesKeys(
+        seriesKeys.includes(key)
+          ? seriesKeys.filter((value) => value !== key)
+          : [...seriesKeys, key],
+      )
   }
 
   const incompleteHistory =
@@ -291,7 +320,7 @@ function NetWorthChartContent({
   const hasActiveSeries = activeSeries.size > 0
   const selectedSeries = activeSeries.size === 1 ? [...activeSeries][0] : null
 
-  const singleSeriesStats = useMemo(() => {
+  const singleSeriesStats = (() => {
     if (!selectedSeries || chartData.length === 0) {
       return null
     }
@@ -308,7 +337,7 @@ function NetWorthChartContent({
       first === 0 ? null : (absoluteChange / Math.abs(first)) * 100
 
     return { absoluteChange, percentChange }
-  }, [selectedSeries, chartData])
+  })()
 
   const formatSignedCurrencyShort = (value: number) => {
     const formatted = formatCurrencyWithPrivacyMode({
@@ -337,21 +366,23 @@ function NetWorthChartContent({
       loading={isPending}
       investmentId={investmentId}
       series={
-        <>
-          {SERIES.map((s) => {
-            const active = activeSeries.has(s.key)
-            return (
-              <Button
-                key={s.key}
-                onClick={() => toggleSeries(s.key)}
-                label={String(s.label)}
-                variant={active ? 'primary' : 'secondary'}
-              >
-                {s.label}
-              </Button>
-            )
-          })}
-        </>
+        SERIES.length > 1 ? (
+          <>
+            {SERIES.map((s) => {
+              const active = activeSeries.has(s.key)
+              return (
+                <Button
+                  key={s.key}
+                  onClick={() => toggleSeries(s.key)}
+                  label={String(s.label)}
+                  variant={active ? 'primary' : 'secondary'}
+                >
+                  {s.label}
+                </Button>
+              )
+            })}
+          </>
+        ) : null
       }
       plot={
         <>
@@ -425,15 +456,19 @@ function NetWorthChartContent({
                     allowDecimals={false}
                     tick={{ fontSize: 10 }}
                     tickFormatter={(value: number) =>
-                      formatCurrencyWithPrivacyMode({
-                        value: currency(value),
-                        currencyCode: displayCurrency,
-                        numberFormatOptions: {
-                          notation: 'compact',
-                          maximumFractionDigits: 1,
-                        },
-                        privacyMaskLength: 5,
-                      })
+                      isPercent
+                        ? isPrivacyModeEnabled
+                          ? '•••••'
+                          : `${value.toFixed(1)}%`
+                        : formatCurrencyWithPrivacyMode({
+                            value: currency(value),
+                            currencyCode: displayCurrency,
+                            numberFormatOptions: {
+                              notation: 'compact',
+                              maximumFractionDigits: 1,
+                            },
+                            privacyMaskLength: 5,
+                          })
                     }
                   />
                   <Tooltip
@@ -482,7 +517,7 @@ function NetWorthChartContent({
                                   >
                                     <Stack
                                       aria-hidden="true"
-                                      className={`h-2 w-2 shrink-0 rounded-full ${key === 'netWorth' ? 'bg-chart-net-worth' : ACCOUNT_TYPE_ACCENT_CLASSES[key]}`}
+                                      className={`h-2 w-2 shrink-0 rounded-full ${key === 'netWorth' ? 'bg-chart-net-worth' : key === 'gain' ? 'bg-chart-investment' : key === 'gainPercent' ? 'bg-chart-asset' : ACCOUNT_TYPE_ACCENT_CLASSES[key]}`}
                                     />
                                     <Text>
                                       {chartConfig[key]?.label ??
@@ -496,10 +531,14 @@ function NetWorthChartContent({
                                     className="min-w-0 flex-1"
                                     wordBreak="break-word"
                                   >
-                                    {formatCurrencyWithPrivacyMode({
-                                      value: currency(Number(entry.value)),
-                                      currencyCode: displayCurrency,
-                                    })}
+                                    {key === 'gainPercent'
+                                      ? isPrivacyModeEnabled
+                                        ? '•••'
+                                        : `${Number(entry.value).toFixed(2)}%`
+                                      : formatCurrencyWithPrivacyMode({
+                                          value: currency(Number(entry.value)),
+                                          currencyCode: displayCurrency,
+                                        })}
                                   </Text>
                                 </Stack>
                               )
@@ -564,11 +603,22 @@ function NetWorthChartContent({
             className="ml-auto text-right whitespace-nowrap"
           >
             <Text>
-              {formatSignedCurrencyShort(singleSeriesStats.absoluteChange)} (
-              {isPrivacyModeEnabled
-                ? '•••'
-                : formatSignedPercent(singleSeriesStats.percentChange)}
-              )
+              {isPercent ? (
+                isPrivacyModeEnabled ? (
+                  '•••'
+                ) : (
+                  t`${formatSignedPercent(singleSeriesStats.absoluteChange).replace('%', '')} percentage points`
+                )
+              ) : (
+                <>
+                  {formatSignedCurrencyShort(singleSeriesStats.absoluteChange)}{' '}
+                  (
+                  {isPrivacyModeEnabled
+                    ? '•••'
+                    : formatSignedPercent(singleSeriesStats.percentChange)}
+                  )
+                </>
+              )}
             </Text>
           </Stack>
         )

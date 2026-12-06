@@ -18,10 +18,15 @@ import {
   RouterProvider,
 } from '@tanstack/react-router'
 import { durationToDate } from './net-worth-chart-query'
+import type { ChartScope } from './use-chart-series'
 import { NetWorthChart } from './net-worth-chart'
 
 const state = vi.hoisted(() => ({
   privacy: false,
+  investment: false,
+  plotData: [] as Record<string, number>[],
+  formatTick: (_value: number): string => '',
+
   pending: null as Promise<void> | null,
   empty: false,
   rangePending: null as Promise<void> | null,
@@ -88,14 +93,25 @@ vi.mock('react-relay', () => ({
                     accountId: '1',
                     icon: null,
                     name: 'Property',
-                    type: 'property',
+                    type: state.investment ? 'investment' : 'property',
                     category: null,
                     ownerId: '1',
                     ownerName: 'Owner',
                     currency: 'CAD',
-                    cash: String(value),
+                    cash: state.investment ? '0' : String(value),
                     value: String(value),
-                    holdings: [],
+                    holdings: state.investment
+                      ? [
+                          {
+                            investmentId: '2',
+                            currency: 'CAD',
+                            quantity: '2',
+                            value: String(value),
+                            average: '5',
+                            needsReview: false,
+                          },
+                        ]
+                      : [],
                   },
                 ],
               },
@@ -115,30 +131,41 @@ vi.mock('recharts', () => ({
   ResponsiveContainer: ({ children }: { children: React.ReactNode }) => (
     <section>{children}</section>
   ),
-  AreaChart: ({ children }: { children: React.ReactNode }) => (
-    <svg>{children}</svg>
-  ),
-  Area: () => null,
+  AreaChart: ({
+    children,
+    data,
+  }: {
+    children: React.ReactNode
+    data: Record<string, number>[]
+  }) => {
+    state.plotData = data
+    return <svg>{children}</svg>
+  },
+  Area: ({ dataKey }: { dataKey: string }) => <g data-series={dataKey} />,
   CartesianGrid: () => null,
   Tooltip: () => null,
   XAxis: () => null,
-  YAxis: () => null,
+  YAxis: ({ tickFormatter }: { tickFormatter: (value: number) => string }) => {
+    state.formatTick = tickFormatter
+    return null
+  },
 }))
 
 afterEach(() => {
   cleanup()
   state.privacy = false
+  state.investment = false
   state.pending = null
   state.empty = false
   state.rangePending = null
   state.blockedRange = null
 })
-function mountChart() {
+function mountChart(scope: ChartScope = {}) {
   const root = createRootRoute({ component: Outlet })
   const chart = createRoute({
     getParentRoute: () => root,
     path: '/',
-    component: NetWorthChart,
+    component: () => <NetWorthChart {...scope} />,
   })
   const detail = createRoute({
     getParentRoute: () => root,
@@ -263,4 +290,67 @@ it('keeps the visible chart and statistics while a requested range suspends', as
     ).toBe('false'),
   )
   expect(state.where).toEqual({ createTimeGTE: durationToDate('3M') })
+})
+
+it('shows cash-only account history without redundant selectors in loading and loaded states', async () => {
+  let resolve!: () => void
+  state.pending = new Promise<void>((done) => {
+    resolve = done
+  })
+  mountChart({ accountId: '1', accountType: 'liquidity' })
+  await screen.findByRole('heading', { name: 'Account history' })
+  for (const name of ['Account value', 'Cash', 'Investment'])
+    expect(screen.queryByRole('button', { name })).toBeNull()
+  await act(async () => {
+    state.pending = null
+    resolve()
+  })
+  await waitFor(() => expect(document.querySelector('svg')).not.toBeNull())
+  for (const name of ['Account value', 'Cash', 'Investment'])
+    expect(screen.queryByRole('button', { name })).toBeNull()
+  expect(state.includeHoldings).toBe(false)
+  expect(document.querySelector('[data-series="netWorth"]')).not.toBeNull()
+})
+
+it.each([{ accountId: '1', accountType: 'investment' }, { investmentId: '2' }])(
+  'plots return amount and percentage using separate units for %j',
+  async (scope) => {
+    state.investment = true
+    mountChart(scope)
+    fireEvent.click(
+      await screen.findByRole('button', {
+        name: 'Unrealized return',
+      }),
+    )
+    expect(state.includeHoldings).toBe(true)
+    expect(state.plotData.map((point) => point.gain)).toEqual([0, 10])
+    fireEvent.click(screen.getByRole('button', { name: 'Unrealized return %' }))
+    expect(state.plotData.map((point) => point.gainPercent)).toEqual([0, 100])
+    expect(
+      [...document.querySelectorAll('[data-series]')].map((e) =>
+        e.getAttribute('data-series'),
+      ),
+    ).toEqual(['gainPercent'])
+    expect(state.formatTick(25)).toBe('25.0%')
+    expect(screen.getByText('+100.00 percentage points')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Unrealized return' }))
+    expect(
+      [...document.querySelectorAll('[data-series]')].map((e) =>
+        e.getAttribute('data-series'),
+      ),
+    ).toEqual(['gain'])
+  },
+)
+
+it('masks percentage history axes and changes in privacy mode', async () => {
+  state.investment = true
+  state.privacy = true
+  mountChart({ investmentId: '2' })
+  fireEvent.click(
+    await screen.findByRole('button', {
+      name: 'Unrealized return %',
+    }),
+  )
+  expect(state.formatTick(25)).toBe('•••••')
+  expect(document.querySelector('[data-chart-stats]')?.textContent).toBe('•••')
 })

@@ -1,5 +1,9 @@
 import { useLingui } from '@lingui/react/macro'
-export type ChartScope = { accountId?: string; investmentId?: string }
+export type ChartScope = {
+  accountId?: string
+  investmentId?: string
+  accountType?: string
+}
 export type SeriesKey =
   | 'netWorth'
   | 'liquidity'
@@ -8,8 +12,14 @@ export type SeriesKey =
   | 'receivable'
   | 'liability'
   | 'asset'
+  | 'gain'
+  | 'gainPercent'
 
-export function useChartSeries({ accountId, investmentId }: ChartScope) {
+export function useChartSeries({
+  accountId,
+  investmentId,
+  accountType,
+}: ChartScope) {
   const { t } = useLingui()
   const chartConfig = {
     netWorth: {
@@ -26,46 +36,34 @@ export function useChartSeries({ accountId, investmentId }: ChartScope) {
       color: 'var(--chart-liquidity)',
     },
     investment: {
-      label: investmentId ? t`Unrealized return` : t`Investment`,
+      label: t`Investment`,
       color: 'var(--chart-investment)',
     },
+    gain: { label: t`Unrealized return`, color: 'var(--chart-investment)' },
+    gainPercent: { label: t`Unrealized return %`, color: 'var(--chart-asset)' },
     property: { label: t`Property`, color: 'var(--chart-property)' },
     receivable: { label: t`Receivable`, color: 'var(--chart-receivable)' },
     liability: { label: t`Liability`, color: 'var(--chart-liability)' },
   }
 
-  const series: { key: SeriesKey; label: string; color: string }[] = [
-    {
-      key: 'netWorth',
-      label: chartConfig.netWorth.label,
-      color: 'var(--chart-net-worth)',
-    },
-    { key: 'asset', label: t`Asset`, color: 'var(--chart-asset)' },
-    {
-      key: 'liquidity',
-      label: chartConfig.liquidity.label,
-      color: 'var(--chart-liquidity)',
-    },
-    {
-      key: 'investment',
-      label: chartConfig.investment.label,
-      color: 'var(--chart-investment)',
-    },
-    { key: 'property', label: t`Property`, color: 'var(--chart-property)' },
-    {
-      key: 'receivable',
-      label: t`Receivable`,
-      color: 'var(--chart-receivable)',
-    },
-    { key: 'liability', label: t`Liability`, color: 'var(--chart-liability)' },
-  ]
+  const keys: SeriesKey[] = investmentId
+    ? ['netWorth', 'liquidity', 'gain', 'gainPercent']
+    : accountId
+      ? accountType === 'investment'
+        ? ['netWorth', 'liquidity', 'investment', 'gain', 'gainPercent']
+        : ['netWorth']
+      : [
+          'netWorth',
+          'asset',
+          'liquidity',
+          'investment',
+          'property',
+          'receivable',
+          'liability',
+        ]
 
   return {
     chartConfig,
-    series: series.filter(
-      (s) =>
-        (!accountId && !investmentId) ||
-        ['netWorth', 'liquidity', 'investment'].includes(s.key),
-    ),
+    series: keys.map((key) => ({ key, ...chartConfig[key] })),
   }
 }

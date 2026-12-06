@@ -281,6 +281,51 @@ export function historyMeasure(
   currency: string,
   ownerIds: readonly string[] | null = null,
 ): Decimal | null {
+  if (
+    scope.startsWith('account:') &&
+    (metric === 'gain' || metric === 'percent')
+  ) {
+    const obs = point.accounts.find(
+      ({ account }) =>
+        String(account.id) === scope.slice(8) &&
+        (!ownerIds || ownerIds.includes(String(account.ownerId))),
+    )
+    if (!obs) return null
+    const { account } = obs
+    // Older captures may have account totals but no holding cost records.
+    if (
+      !account.holdings.length &&
+      !new Decimal(account.value).eq(account.cash)
+    )
+      return null
+    let totalGain = new Decimal(0)
+    let totalBasis = new Decimal(0)
+    for (const holding of account.holdings) {
+      if (new Decimal(holding.quantity).isZero()) continue
+      const gain = holdingGain(holding)
+      if (gain.amount === null || holding.average === null) return null
+      const amount = converted(
+        gain.amount,
+        holding.currency,
+        currency,
+        obs.rates,
+      )
+      const basis = converted(
+        new Decimal(holding.average).mul(holding.quantity).toFixed(),
+        holding.currency,
+        currency,
+        obs.rates,
+      )
+      if (amount === null || basis === null) return null
+      totalGain = totalGain.add(amount)
+      totalBasis = totalBasis.add(basis)
+    }
+    return metric === 'gain'
+      ? totalGain
+      : totalBasis.gt(0)
+        ? totalGain.div(totalBasis).mul(100)
+        : null
+  }
   if (metric === 'value' || !scope.startsWith('holding:'))
     return selectedValue(point, scope, currency, ownerIds)
   for (const obs of point.accounts) {

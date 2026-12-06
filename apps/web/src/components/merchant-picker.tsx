@@ -220,12 +220,6 @@ function MerchantSearch({
           </Stack>
         )}
       />
-      {value && !value.id && (
-        <Text
-          type="supporting"
-          color="secondary"
-        >{t`This merchant will be created when you save the expense.`}</Text>
-      )}
       {autoFocus && (
         <Button
           label={t`No merchant`}

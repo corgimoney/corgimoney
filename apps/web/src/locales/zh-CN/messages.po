@@ -27,6 +27,11 @@ msgstr "{0, plural, other {# 笔交易}}"
 msgid "{0} is ready to go!"
 msgstr "{0} 已创建！"
 
+#. placeholder {0}: formatSignedPercent(singleSeriesStats.absoluteChange).replace('%', '')
+#: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart.tsx
+msgid "{0} percentage points"
+msgstr "{0} 个百分点"
+
 #. placeholder {0}: selectedMembers.length
 #: src/routes/_user/household/$householdId/-components/view-scope-switcher.tsx
 msgid "{0} selected"
@@ -2765,10 +2770,6 @@ msgstr "此家庭的状态异常，请刷新后重试。"
 msgid "This member or the joint owner has household records or history and cannot be removed."
 msgstr "此成员或共同持有人已有家庭记录或历史数据，无法移除。"
 
-#: src/components/merchant-picker.tsx
-msgid "This merchant will be created when you save the expense."
-msgstr "保存支出时将创建此商户。"
-
 #: src/components/date-period-filter.tsx
 msgid "This week"
 msgstr "本周"
@@ -3012,6 +3013,7 @@ msgstr "未确认的平均成本：{unconfirmedCount}"
 msgid "Unrealized return"
 msgstr "未实现收益"
 
+#: src/routes/_user/household/$householdId/accounts/-components/use-chart-series.ts
 #: src/routes/_user/household/$householdId/investments/$investmentId.tsx
 msgid "Unrealized return %"
 msgstr "未实现收益率"

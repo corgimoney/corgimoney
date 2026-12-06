@@ -34,9 +34,11 @@ export function NetWorthChartLayout({
       <Heading level={2}>
         {investmentId ? t`Investment history` : t`Account history`}
       </Heading>
-      <HorizontalChipRail label={t`Account history series`}>
-        {series}
-      </HorizontalChipRail>
+      {series && (
+        <HorizontalChipRail label={t`Account history series`}>
+          {series}
+        </HorizontalChipRail>
+      )}
       <Stack className={styles.plot} data-chart-plot>
         {plot}
       </Stack>
@@ -61,11 +63,20 @@ export function NetWorthChartSkeleton(scope: ChartScope) {
     <NetWorthChartLayout
       {...scope}
       loading
-      series={series.map((s) => (
-        <Button key={s.key} label={s.label} isDisabled variant="secondary">
-          {s.label}
-        </Button>
-      ))}
+      series={
+        series.length > 1
+          ? series.map((s) => (
+              <Button
+                key={s.key}
+                label={s.label}
+                isDisabled
+                variant="secondary"
+              >
+                {s.label}
+              </Button>
+            ))
+          : null
+      }
       plot={<Skeleton height="100%" />}
       controls={
         <Stack direction="horizontal" gap={0.5} align="center">

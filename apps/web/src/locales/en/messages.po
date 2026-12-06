@@ -27,6 +27,11 @@ msgstr "{0, plural, one {# transaction} other {# transactions}}"
 msgid "{0} is ready to go!"
 msgstr "{0} is ready to go!"
 
+#. placeholder {0}: formatSignedPercent(singleSeriesStats.absoluteChange).replace('%', '')
+#: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart.tsx
+msgid "{0} percentage points"
+msgstr "{0} percentage points"
+
 #. placeholder {0}: selectedMembers.length
 #: src/routes/_user/household/$householdId/-components/view-scope-switcher.tsx
 msgid "{0} selected"
@@ -2765,10 +2770,6 @@ msgstr "This household is in an unexpected state. Refresh and try again."
 msgid "This member or the joint owner has household records or history and cannot be removed."
 msgstr "This member or the joint owner has household records or history and cannot be removed."
 
-#: src/components/merchant-picker.tsx
-msgid "This merchant will be created when you save the expense."
-msgstr "This merchant will be created when you save the expense."
-
 #: src/components/date-period-filter.tsx
 msgid "This week"
 msgstr "This week"
@@ -3012,6 +3013,7 @@ msgstr "Unconfirmed averages: {unconfirmedCount}"
 msgid "Unrealized return"
 msgstr "Unrealized return"
 
+#: src/routes/_user/household/$householdId/accounts/-components/use-chart-series.ts
 #: src/routes/_user/household/$householdId/investments/$investmentId.tsx
 msgid "Unrealized return %"
 msgstr "Unrealized return %"
