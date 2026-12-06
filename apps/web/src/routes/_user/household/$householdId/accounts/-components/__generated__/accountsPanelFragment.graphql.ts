@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<24c5f84c80c3285fc31d0ca0b04a020d>>
+ * @generated SignedSource<<e884fa8d641b694875e8564b63f0ec9f>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -33,6 +33,7 @@ export type accountsPanelFragment$data = {
     } | null | undefined> | null | undefined;
   };
   readonly id: string;
+  readonly " $fragmentSpreads": FragmentRefs<"accountsSummaryFragment">;
   readonly " $fragmentType": "accountsPanelFragment";
 };
 export type accountsPanelFragment$key = {
@@ -102,6 +103,17 @@ return {
   },
   "name": "accountsPanelFragment",
   "selections": [
+    {
+      "args": [
+        {
+          "kind": "Variable",
+          "name": "viewUserIds",
+          "variableName": "viewUserIds"
+        }
+      ],
+      "kind": "FragmentSpread",
+      "name": "accountsSummaryFragment"
+    },
     {
       "alias": "accounts",
       "args": [
@@ -280,6 +292,6 @@ return {
 };
 })();
 
-(node as any).hash = "afb11ef57f391bb667d623d16700e6be";
+(node as any).hash = "ea66419d6eb75f39f87885f7e585d25b";
 
 export default node;

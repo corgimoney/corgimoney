@@ -1,12 +1,12 @@
+import { AccountsSummary } from './accounts-summary'
 import groupStyles from '@/components/layouts/grouped-list.module.css'
 import { useLingui } from '@lingui/react/macro'
 import { useFinanceLabel } from '@/hooks/use-finance-label'
 import { Trans } from '@lingui/react/macro'
-import { useIsMobile } from '@/hooks/use-mobile'
 import { Card } from '@astryxdesign/core/Card'
+import { useCurrency } from '@/hooks/use-currency'
 import { HistoryCollapsible } from '@/components/history-collapsible'
 import { EmptyState } from '@astryxdesign/core/EmptyState'
-import { Grid } from '@astryxdesign/core/Grid'
 import { Heading } from '@astryxdesign/core/Heading'
 import { HStack, VStack } from '@astryxdesign/core/Layout'
 import { List } from '@astryxdesign/core/List'
@@ -34,7 +34,6 @@ import {
   ACCOUNT_CATEGORY_LABEL,
   ACCOUNT_TYPE_LIST,
 } from '@/constant'
-import { useCurrency } from '@/hooks/use-currency'
 import { useDisplayCurrency } from '@/hooks/use-display-currency'
 import { useHousehold } from '@/hooks/use-household'
 import { NodeType, useRegisterConnection } from '@/lib/relay'
@@ -53,6 +52,7 @@ const AccountsPanelFragment = graphql`
     viewUserIds: { type: "[ID!]" }
   )
   @refetchable(queryName: "accountsPanelRefetch") {
+    ...accountsSummaryFragment @arguments(viewUserIds: $viewUserIds)
     accounts(
       first: $count
       after: $cursor
@@ -99,7 +99,6 @@ export function AccountsPanel({ fragmentRef }: AccountsListPageProps) {
     category: t`By category`,
   } as const
 
-  const isMobile = useIsMobile()
   const data = useFragment(AccountsPanelFragment, fragmentRef)
   const { household } = useHousehold()
   const { displayCurrencyCode, convert } = useDisplayCurrency()
@@ -220,25 +219,6 @@ export function AccountsPanel({ fragmentRef }: AccountsListPageProps) {
       .filter(({ accounts }) => accounts.length > 0)
   }, [groupKeys, groupedAccounts, household.locale, sortOption])
 
-  const displayOptions = useMemo(() => {
-    let assets = currency(0)
-    let liabilities = currency(0)
-
-    for (const account of accountItems) {
-      if (account.node.type === 'liability') {
-        liabilities = liabilities.add(account.displayValue)
-      } else {
-        assets = assets.add(account.displayValue)
-      }
-    }
-
-    return [
-      { label: t`Net Worth`, value: assets.add(liabilities) },
-      { label: t`Assets`, value: assets },
-      { label: t`Liabilities`, value: liabilities },
-    ]
-  }, [t, accountItems])
-
   return (
     <section className="contents" ref={connectionRef}>
       <VStack gap={6}>
@@ -254,47 +234,7 @@ export function AccountsPanel({ fragmentRef }: AccountsListPageProps) {
             params={{ householdId }}
           />
         </HStack>
-        {isMobile ? (
-          <Card>
-            <VStack gap={3}>
-              {displayOptions.map((option, index) => (
-                <HStack
-                  key={option.label}
-                  hAlign="between"
-                  vAlign="center"
-                  gap={3}
-                  wrap="wrap"
-                >
-                  <Text color="secondary">{option.label}</Text>
-                  <Text type="label" hasTabularNumbers>
-                    {formatCurrencyWithPrivacyMode({
-                      value: option.value,
-                      currencyCode: displayCurrencyCode,
-                      liability: index === 2,
-                    })}
-                  </Text>
-                </HStack>
-              ))}
-            </VStack>
-          </Card>
-        ) : (
-          <Grid columns={{ minWidth: 240, max: 3, repeat: 'fit' }} gap={4}>
-            {displayOptions.map((option, index) => (
-              <Card key={option.label}>
-                <VStack gap={3}>
-                  <Text color="secondary">{option.label}</Text>
-                  <Heading level={2}>
-                    {formatCurrencyWithPrivacyMode({
-                      value: option.value,
-                      currencyCode: displayCurrencyCode,
-                      liability: index === 2,
-                    })}
-                  </Heading>
-                </VStack>
-              </Card>
-            ))}
-          </Grid>
-        )}
+        <AccountsSummary fragmentRef={data} />
         <Suspense fallback={<NetWorthChartSkeleton />}>
           <NetWorthChart />
         </Suspense>

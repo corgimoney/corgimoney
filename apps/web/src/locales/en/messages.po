@@ -231,6 +231,10 @@ msgstr "Account not found"
 msgid "Account settings"
 msgstr "Account settings"
 
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
+msgid "Account summary"
+msgstr "Account summary"
+
 #: src/routes/_user/household/$householdId/accounts/-components/account-type-picker.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 msgid "Account type"
@@ -406,7 +410,7 @@ msgstr "Archiving..."
 msgid "Asset"
 msgstr "Asset"
 
-#: src/routes/_user/household/$householdId/accounts/-components/accounts-panel.tsx
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
 msgid "Assets"
 msgstr "Assets"
 
@@ -1389,6 +1393,7 @@ msgstr "Invested "
 
 #: src/hooks/use-finance-label.ts
 #: src/routes/_user/household/$householdId/accounts/-components/account-type-picker.tsx
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/use-chart-series.ts
 #: src/routes/_user/household/$householdId/transactions/-components/edit-investment-lot-dialog.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/log-transaction.tsx
@@ -1548,7 +1553,7 @@ msgstr "Leaderboard"
 msgid "Legacy category review"
 msgstr "Legacy category review"
 
-#: src/routes/_user/household/$householdId/accounts/-components/accounts-panel.tsx
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
 msgid "Liabilities"
 msgstr "Liabilities"
 
@@ -1831,7 +1836,7 @@ msgstr "Needs attention"
 
 #: src/components/review-journal.tsx
 #: src/routes/_user/household/$householdId/-components/snapshot-dialog.tsx
-#: src/routes/_user/household/$householdId/accounts/-components/accounts-panel.tsx
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/use-chart-series.ts
 msgid "Net Worth"
 msgstr "Net Worth"
@@ -3008,11 +3013,13 @@ msgstr "Unconfirmed averages: {attentionCount}"
 msgid "Unconfirmed averages: {unconfirmedCount}"
 msgstr "Unconfirmed averages: {unconfirmedCount}"
 
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/use-chart-series.ts
 #: src/routes/_user/household/$householdId/investments/$investmentId.tsx
 msgid "Unrealized return"
 msgstr "Unrealized return"
 
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/use-chart-series.ts
 #: src/routes/_user/household/$householdId/investments/$investmentId.tsx
 msgid "Unrealized return %"

@@ -1,0 +1,6 @@
+/* Carousel owns the accessible slide wrappers. Size those wrappers to one
+   summary group, leaving a small preview of the next group on a phone. */
+.carousel [aria-roledescription='slide'] {
+  flex-basis: calc(100% - var(--spacing-6));
+  min-width: 0;
+}

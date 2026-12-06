@@ -231,6 +231,10 @@ msgstr "未找到账户"
 msgid "Account settings"
 msgstr "账户设置"
 
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
+msgid "Account summary"
+msgstr "账户概览"
+
 #: src/routes/_user/household/$householdId/accounts/-components/account-type-picker.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 msgid "Account type"
@@ -406,7 +410,7 @@ msgstr "正在归档…"
 msgid "Asset"
 msgstr "资产"
 
-#: src/routes/_user/household/$householdId/accounts/-components/accounts-panel.tsx
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
 msgid "Assets"
 msgstr "资产"
 
@@ -1389,6 +1393,7 @@ msgstr "投入金额"
 
 #: src/hooks/use-finance-label.ts
 #: src/routes/_user/household/$householdId/accounts/-components/account-type-picker.tsx
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/use-chart-series.ts
 #: src/routes/_user/household/$householdId/transactions/-components/edit-investment-lot-dialog.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/log-transaction.tsx
@@ -1548,7 +1553,7 @@ msgstr "排行榜"
 msgid "Legacy category review"
 msgstr "早期分类回顾"
 
-#: src/routes/_user/household/$householdId/accounts/-components/accounts-panel.tsx
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
 msgid "Liabilities"
 msgstr "负债"
 
@@ -1831,7 +1836,7 @@ msgstr "待处理事项"
 
 #: src/components/review-journal.tsx
 #: src/routes/_user/household/$householdId/-components/snapshot-dialog.tsx
-#: src/routes/_user/household/$householdId/accounts/-components/accounts-panel.tsx
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/use-chart-series.ts
 msgid "Net Worth"
 msgstr "净资产"
@@ -3008,11 +3013,13 @@ msgstr "未确认的平均成本：{attentionCount}"
 msgid "Unconfirmed averages: {unconfirmedCount}"
 msgstr "未确认的平均成本：{unconfirmedCount}"
 
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/use-chart-series.ts
 #: src/routes/_user/household/$householdId/investments/$investmentId.tsx
 msgid "Unrealized return"
 msgstr "未实现收益"
 
+#: src/routes/_user/household/$householdId/accounts/-components/accounts-summary.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/use-chart-series.ts
 #: src/routes/_user/household/$householdId/investments/$investmentId.tsx
 msgid "Unrealized return %"
