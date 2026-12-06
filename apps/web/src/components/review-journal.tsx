@@ -3,7 +3,7 @@ import { SnapshotDialog } from '@/routes/_user/household/$householdId/-component
 import { ACCOUNT_TYPE_ACCENT_CLASSES } from '@/routes/_user/household/$householdId/accounts/-components/account-ledger-utils'
 import { Divider } from '@astryxdesign/core/Divider'
 import { Banner } from '@astryxdesign/core/Banner'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useHistoryState } from '@/hooks/use-history-state'
 import { useLingui } from '@lingui/react/macro'
 import {
@@ -123,7 +123,7 @@ const deleteMutation = graphql`
     }
   }
 `
-export function ReviewJournal() {
+export function ReviewJournal({ chart }: { chart?: ReactNode } = {}) {
   const { t } = useLingui()
   const isMobile = useIsMobile()
   const financeLabel = useFinanceLabel()
@@ -241,6 +241,7 @@ export function ReviewJournal() {
           )}
         />
       </Stack>
+      {chart}
       <Stack direction="vertical" gap={6}>
         <Text color="secondary">{t`A record of what you reviewed, and what was happening in your life.`}</Text>
         <Stack direction="vertical" gap={3}>

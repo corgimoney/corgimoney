@@ -1,4 +1,5 @@
 import styles from './grouped-search-typeahead.module.css'
+import { focusGroupedChoice } from './grouped-choice-navigation'
 import { useRef, useState, type ReactNode } from 'react'
 import { useLingui } from '@lingui/react/macro'
 import { TextInput } from '@astryxdesign/core/TextInput'
@@ -62,7 +63,7 @@ export function GroupedSearchTypeahead<T>({
     hasCloseButton: false,
     isModal: false,
     dialogLabel: label,
-    padding: 2,
+    padding: 0,
     onHide: () => {
       setQuery(null)
       onBlur?.()
@@ -125,13 +126,12 @@ export function GroupedSearchTypeahead<T>({
           }}
           onKeyDown={(event) => {
             if (event.nativeEvent.isComposing) return
-            if (event.key === 'ArrowDown') {
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
               event.preventDefault()
               show()
+              const key = event.key
               requestAnimationFrame(() =>
-                contentRef.current
-                  ?.querySelector<HTMLButtonElement>('button')
-                  ?.focus(),
+                focusGroupedChoice(contentRef.current, key, null),
               )
             } else if (event.key === 'Enter' && isOpen && groups.size > 0) {
               event.preventDefault()
@@ -157,7 +157,25 @@ export function GroupedSearchTypeahead<T>({
         />
       </Stack>
       {render(
-        <Stack gap={1} className="max-h-80 overflow-y-auto">
+        <Stack
+          gap={1}
+          padding={2}
+          className={`${styles.choices} max-h-80 scroll-p-2 overflow-y-auto`}
+          onKeyDownCapture={(event) => {
+            if (event.nativeEvent.isComposing) return
+            if (
+              focusGroupedChoice(event.currentTarget, event.key, event.target)
+            ) {
+              event.preventDefault()
+              event.stopPropagation()
+            } else if (event.key === 'Escape') {
+              event.preventDefault()
+              event.stopPropagation()
+              input.current?.focus()
+              hide()
+            }
+          }}
+        >
           {[...groups].map(([group, entries]) => (
             <Collapsible
               chevronPosition="start"
@@ -171,7 +189,7 @@ export function GroupedSearchTypeahead<T>({
               }
               defaultIsOpen
             >
-              <List density="compact">
+              <List density="compact" className="overflow-visible!">
                 {entries.map((item) => (
                   <ListItem
                     key={getKey(item)}

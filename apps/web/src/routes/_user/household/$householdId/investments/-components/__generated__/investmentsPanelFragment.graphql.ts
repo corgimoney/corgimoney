@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<71733827c7fcc03c3afe1159144d4726>>
+ * @generated SignedSource<<012ff15c90cd2bf4f86598e80f6503e1>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -31,6 +31,7 @@ export type investmentsPanelFragment$data = {
         readonly amount: string;
         readonly id: string;
         readonly name: string;
+        readonly symbol: string;
         readonly value: string;
         readonly " $fragmentSpreads": FragmentRefs<"investmentCardFragment">;
       } | null | undefined;
@@ -162,6 +163,13 @@ return {
               "selections": [
                 (v1/*: any*/),
                 (v2/*: any*/),
+                {
+                  "alias": null,
+                  "args": null,
+                  "kind": "ScalarField",
+                  "name": "symbol",
+                  "storageKey": null
+                },
                 {
                   "alias": null,
                   "args": null,
@@ -305,6 +313,6 @@ return {
 };
 })();
 
-(node as any).hash = "442a62f5b08535d3873d1ffa899b2abe";
+(node as any).hash = "2346f54c73cf3e58ef61fec81887ee95";
 
 export default node;

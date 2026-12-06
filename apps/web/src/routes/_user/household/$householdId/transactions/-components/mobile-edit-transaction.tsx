@@ -278,7 +278,7 @@ export function MobileEditTransaction({
     transactionCategoryPickerFragment$key & { id: string; type: string }
   >
   onClose?: () => void
-  onDelete: () => Promise<void>
+  onDelete: () => Promise<boolean>
   deleting: boolean
   onPendingChange?: (pending: boolean) => void
 }) {

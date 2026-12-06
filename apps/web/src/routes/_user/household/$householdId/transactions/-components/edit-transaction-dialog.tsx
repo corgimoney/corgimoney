@@ -433,7 +433,7 @@ function EditTransactionContent({
         ),
       )
 
-      match(result)
+      return match(result)
         .with({ status: 'success' }, () => {
           showToast({
             type: 'info',
@@ -445,10 +445,12 @@ function EditTransactionContent({
             resetScroll: false,
           })
           setDeleteAlertOpen(false)
+          return true
         })
         .with({ status: 'error' }, ({ error }) => {
           showToast({ type: 'error', body: error.toString() })
           setDeleteAlertOpen(false)
+          return false
         })
         .exhaustive()
     } finally {

@@ -158,11 +158,12 @@ export function TransactionCategoryPicker({
       )
       if (
         canCreate &&
+        label.length > 0 &&
         !items.some((item) => item.label.toLocaleLowerCase() === normalized)
       ) {
         results.push({
           id: `new:${label}`,
-          label: label ? t`Add “${label}”` : t`Add category`,
+          label: t`Add “${label}”`,
           type: type!,
           icon: '',
           create: true,
@@ -177,6 +178,7 @@ export function TransactionCategoryPicker({
       .name.toLocaleLowerCase()
       .includes(query.trim().toLocaleLowerCase()),
   )
+  const label = normalizedName(query)
   const picker = composer ? (
     <Stack gap={3}>
       <Text type="label">
@@ -217,21 +219,27 @@ export function TransactionCategoryPicker({
               </Button>
             )
           })}
-          {canCreate && (
-            <Button
-              label={t`Add category`}
-              type="button"
-              size="lg"
-              width="100%"
-              className={composerStyles['composer-category']}
-              onClick={() => openCreation(query)}
-            >
-              <Stack gap={2} hAlign="center">
-                <PlusIcon aria-hidden="true" />
-                <Text>{t`Add category`}</Text>
-              </Stack>
-            </Button>
-          )}
+          {canCreate &&
+            normalizedName(query) &&
+            !items.some(
+              (item) =>
+                item.label.toLocaleLowerCase() ===
+                normalizedName(query).toLocaleLowerCase(),
+            ) && (
+              <Button
+                label={t`Add “${label}”`}
+                type="button"
+                size="lg"
+                width="100%"
+                className={composerStyles['composer-category']}
+                onClick={() => openCreation(query)}
+              >
+                <Stack gap={2} hAlign="center">
+                  <PlusIcon aria-hidden="true" />
+                  <Text>{t`Add “${label}”`}</Text>
+                </Stack>
+              </Button>
+            )}
         </Grid>
         {matches.length === 0 && (
           <Text type="supporting">

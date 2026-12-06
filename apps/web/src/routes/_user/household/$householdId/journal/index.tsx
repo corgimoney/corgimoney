@@ -1,3 +1,11 @@
+import { lazy, Suspense } from 'react'
+import { fetchQuery } from 'react-relay'
+import { NetWorthChartSkeleton } from '../accounts/-components/net-worth-chart-layout'
+import {
+  NetWorthChartQuery,
+  durationToDate,
+  type Duration,
+} from '../accounts/-components/net-worth-chart-query'
 import { loadRouteQuery } from '@/lib/relay/load-route-query'
 import { environment } from '@/environment'
 import { readHistoryState } from '@/hooks/use-history-state'
@@ -10,10 +18,33 @@ import { ReviewJournal } from '@/components/review-journal'
 import { GenericError } from '@/components/generic-error'
 import { handleHouseholdError } from '@/lib/auth'
 
+const NetWorthChart = lazy(() =>
+  import('../accounts/-components/net-worth-chart').then((module) => ({
+    default: module.NetWorthChart,
+  })),
+)
+
 export const Route = createFileRoute('/_user/household/$householdId/journal/')({
   component: JournalPage,
-  loader: ({ location }) =>
-    loadRouteQuery<reviewJournalQuery>(
+  loader: ({ location }) => {
+    const viewKey = getHistoryViewKey(location)
+    const duration = readHistoryState<Duration>(
+      viewKey,
+      'net-worth-chart:all:duration',
+      '1M',
+    )
+    const createTimeGTE = durationToDate(duration)
+    fetchQuery(
+      environment,
+      NetWorthChartQuery,
+      {
+        count: readHistoryState(viewKey, 'net-worth-chart:all:count', 500),
+        where: createTimeGTE ? { createTimeGTE } : null,
+        includeHoldings: false,
+      },
+      { fetchPolicy: 'store-or-network' },
+    ).subscribe({ error: () => {} })
+    return loadRouteQuery<reviewJournalQuery>(
       environment,
       reviewJournalQueryNode,
       {
@@ -24,7 +55,8 @@ export const Route = createFileRoute('/_user/household/$householdId/journal/')({
         ),
       },
       { fetchPolicy: 'store-or-network' },
-    ),
+    )
+  },
   errorComponent: GenericError,
   onError: handleHouseholdError,
 })
@@ -32,7 +64,13 @@ export const Route = createFileRoute('/_user/household/$householdId/journal/')({
 function JournalPage() {
   return (
     <HouseholdContentLayout>
-      <ReviewJournal />
+      <ReviewJournal
+        chart={
+          <Suspense fallback={<NetWorthChartSkeleton />}>
+            <NetWorthChart />
+          </Suspense>
+        }
+      />
     </HouseholdContentLayout>
   )
 }

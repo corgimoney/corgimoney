@@ -278,7 +278,6 @@ msgstr "添加金额"
 
 #: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/categories/-components/categories-panel.tsx
-#: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
 msgid "Add category"
 msgstr "添加分类"
 

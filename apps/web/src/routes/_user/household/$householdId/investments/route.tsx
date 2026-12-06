@@ -9,7 +9,7 @@ const SearchSchema = z.object({
   investments_group_by: z
     .enum(['account', 'symbol'])
     .optional()
-    .default('account'),
+    .default('symbol'),
 })
 
 export const Route = createFileRoute(

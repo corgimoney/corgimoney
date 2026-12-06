@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<be66b99f5d70a8d61a17a797f8a9c8de>>
+ * @generated SignedSource<<b060da843cf9e5b9f65108fe125e9c3b>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -11,6 +11,14 @@
 import { ReaderFragment } from 'relay-runtime';
 import { FragmentRefs } from "relay-runtime";
 export type investmentCardFragment$data = {
+  readonly account: {
+    readonly icon: string | null | undefined;
+    readonly name: string;
+    readonly user: {
+      readonly isSynthetic: boolean;
+      readonly name: string;
+    };
+  };
   readonly amount: string;
   readonly householdCurrency: {
     readonly code: string;
@@ -101,6 +109,44 @@ return {
     {
       "alias": null,
       "args": null,
+      "concreteType": "Account",
+      "kind": "LinkedField",
+      "name": "account",
+      "plural": false,
+      "selections": [
+        (v0/*: any*/),
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "icon",
+          "storageKey": null
+        },
+        {
+          "alias": null,
+          "args": null,
+          "concreteType": "User",
+          "kind": "LinkedField",
+          "name": "user",
+          "plural": false,
+          "selections": [
+            (v0/*: any*/),
+            {
+              "alias": null,
+              "args": null,
+              "kind": "ScalarField",
+              "name": "isSynthetic",
+              "storageKey": null
+            }
+          ],
+          "storageKey": null
+        }
+      ],
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
       "kind": "ScalarField",
       "name": "amount",
       "storageKey": null
@@ -132,6 +178,6 @@ return {
 };
 })();
 
-(node as any).hash = "2bf1c593f284399d70db1fb6ae32d3e5";
+(node as any).hash = "184c53b57cae19c4887b2064a2da9dae";
 
 export default node;

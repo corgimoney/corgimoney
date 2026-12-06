@@ -12,6 +12,8 @@
   background: transparent;
   border-color: transparent;
   box-shadow: none;
+  /* The surrounding input surface already paints the keyboard focus ring. */
+  outline: none;
   padding-inline: 0;
   margin-inline: 0;
   font: inherit;

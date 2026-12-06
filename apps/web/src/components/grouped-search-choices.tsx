@@ -1,9 +1,11 @@
-import { useState, type ReactNode } from 'react'
+import styles from './grouped-search-typeahead.module.css'
+import { useRef, useState, type ReactNode } from 'react'
 import { useLingui } from '@lingui/react/macro'
 import { Stack } from '@astryxdesign/core/Stack'
 import { Text } from '@astryxdesign/core/Text'
 import { TextInput } from '@astryxdesign/core/TextInput'
 import { Collapsible } from '@astryxdesign/core/Collapsible'
+import { focusGroupedChoice } from './grouped-choice-navigation'
 import { List, ListItem } from '@astryxdesign/core/List'
 
 export function GroupedSearchChoices<T>({
@@ -33,6 +35,7 @@ export function GroupedSearchChoices<T>({
 }) {
   const { t } = useLingui()
   const [query, setQuery] = useState('')
+  const choices = useRef<HTMLDivElement>(null)
   const needle = query.trim().toLocaleLowerCase()
   const groups = new Map<string, T[]>()
   for (const item of items) {
@@ -55,10 +58,34 @@ export function GroupedSearchChoices<T>({
         hasClear
         value={query}
         onChange={setQuery}
+        onKeyDown={(event) => {
+          if (event.nativeEvent.isComposing) return
+          if (
+            (event.key === 'ArrowDown' || event.key === 'ArrowUp') &&
+            focusGroupedChoice(choices.current, event.key, null)
+          ) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+        }}
         isDisabled={disabled}
         width="100%"
       />
-      <Stack gap={3} className="max-h-80 overflow-y-auto">
+      <Stack
+        ref={choices}
+        gap={3}
+        padding={2}
+        className={`${styles.choices} max-h-80 scroll-p-2 overflow-y-auto`}
+        onKeyDownCapture={(event) => {
+          if (
+            !event.nativeEvent.isComposing &&
+            focusGroupedChoice(event.currentTarget, event.key, event.target)
+          ) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+        }}
+      >
         {[...groups].map(([group, entries]) => (
           <Collapsible
             chevronPosition="start"
@@ -73,7 +100,7 @@ export function GroupedSearchChoices<T>({
             defaultIsOpen
             isDisabled={disabled}
           >
-            <List density="spacious">
+            <List density="spacious" className="overflow-visible!">
               {entries.map((item) => (
                 <ListItem
                   key={getKey(item)}

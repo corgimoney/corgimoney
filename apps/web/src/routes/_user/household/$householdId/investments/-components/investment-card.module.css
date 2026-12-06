@@ -1,0 +1,6 @@
+/* Match the quiet account ledger rows; links and focus remain interactive. */
+@media (hover: hover) {
+  .row:hover:not(:active) {
+    background-color: transparent;
+  }
+}

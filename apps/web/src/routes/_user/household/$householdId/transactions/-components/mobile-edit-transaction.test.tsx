@@ -105,6 +105,7 @@ beforeEach(() => {
       ),
     },
   }))
+  mocks.remove.mockResolvedValue(true)
   mocks.privacy = false
   mocks.commit.mockResolvedValue({ status: 'success', data: {} })
 })
@@ -376,7 +377,7 @@ it('prevents repeat deletion while pending and lets a failed deletion be retried
   let rejectDelete!: (reason: Error) => void
   mocks.remove.mockImplementationOnce(
     () =>
-      new Promise<void>((_, reject) => {
+      new Promise<boolean>((_, reject) => {
         rejectDelete = reject
       }),
   )
@@ -607,4 +608,30 @@ it('creates a newly named merchant as part of the same expense edit', async () =
   await waitFor(() => expect(mocks.commit).toHaveBeenCalledTimes(1))
   expect(variables().merchantName).toBe('New Bakery')
   expect(variables().input.clearMerchant).toBe(false)
+})
+
+it('keeps the confirmation open when the server reports failure and closes it after a successful retry', async () => {
+  mocks.remove.mockResolvedValueOnce(false).mockResolvedValueOnce(true)
+  open()
+  fireEvent.click(screen.getByRole('button', { name: 'Delete transaction' }))
+  fireEvent.click(
+    within(screen.getByRole('alertdialog')).getByRole('button', {
+      name: 'Delete transaction',
+    }),
+  )
+  await screen.findByText(
+    'Could not delete this transaction. Please try again.',
+  )
+  expect(mocks.close).not.toHaveBeenCalled()
+  fireEvent.click(
+    within(screen.getByRole('alertdialog')).getByRole('button', {
+      name: 'Delete transaction',
+    }),
+  )
+  await waitFor(() =>
+    expect(
+      document.querySelector('dialog[role="alertdialog"][open]'),
+    ).toBeNull(),
+  )
+  expect(mocks.remove).toHaveBeenCalledTimes(2)
 })

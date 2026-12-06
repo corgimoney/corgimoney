@@ -1,3 +1,5 @@
+import styles from './investment-card.module.css'
+import { AccountAvatar } from '@/components/account-avatar'
 import { Trans } from '@lingui/react/macro'
 import { RouterListItem } from '@/components/router-list-item'
 import { useCurrency } from '@/hooks/use-currency'
@@ -25,6 +27,14 @@ const investmentCardFragment = graphql`
     user {
       name
     }
+    account {
+      name
+      icon
+      user {
+        name
+        isSynthetic
+      }
+    }
     amount
     value
     unrealizedReturn
@@ -37,13 +47,15 @@ type InvestmentCardProps = {
   linkOptions?: LinkOptions
   className?: string
   showReturn?: boolean
+  groupBy?: 'account' | 'symbol'
 }
 
 export function InvestmentCard({
   fragmentRef,
   linkOptions,
   showReturn = true,
-  className: _className,
+  groupBy,
+  className,
 }: InvestmentCardProps) {
   const data = useFragment(investmentCardFragment, fragmentRef)
 
@@ -80,25 +92,44 @@ export function InvestmentCard({
       to="/household/$householdId/investments/$investmentId"
       params={{ investmentId: data.id }}
       {...linkOptions}
+      className={[styles.row, className].filter(Boolean).join(' ')}
       label={
         <HStack gap={3} vAlign="center" className="min-w-0">
-          <HStack
-            gap={0}
-            vAlign="center"
-            className="relative shrink-0 pr-2 pb-2"
-          >
+          {groupBy === 'symbol' ? (
+            <AccountAvatar
+              account={{
+                name: data.account.name,
+                icon: data.account.icon,
+                user: {
+                  name: data.account.user.name,
+                  isSynthetic: data.account.user.isSynthetic,
+                },
+              }}
+            />
+          ) : groupBy === 'account' ? (
             <Avatar
               src={getLogoTickerURL(data.symbol || '')}
               name={data.name}
             />
-            <HStack className="absolute right-1 bottom-1 z-10 rounded-full bg-(--color-background-card) ring-2 ring-(--color-background-card)">
-              <Avatar name={data.user.name} size="xsm" />
+          ) : (
+            <HStack
+              gap={0}
+              vAlign="center"
+              className="relative shrink-0 pr-2 pb-2"
+            >
+              <Avatar
+                src={getLogoTickerURL(data.symbol || '')}
+                name={data.name}
+              />
+              <HStack className="absolute right-1 bottom-1 z-10 rounded-full bg-(--color-background-card) ring-2 ring-(--color-background-card)">
+                <Avatar name={data.user.name} size="xsm" />
+              </HStack>
             </HStack>
-          </HStack>
+          )}
           <VStack gap={1} className="min-w-0 flex-1">
             <HStack hAlign="between" vAlign="start" gap={3}>
               <Text maxLines={2} className="min-w-0">
-                {data.name}
+                {groupBy === 'symbol' ? data.account.name : data.name}
               </Text>
               <Text type="label" hasTabularNumbers textWrap="nowrap">
                 {formatCurrencyWithPrivacyMode({
@@ -109,7 +140,8 @@ export function InvestmentCard({
             </HStack>
             <HStack hAlign="between" vAlign="start" gap={3}>
               <Text type="supporting" hasTabularNumbers className="min-w-0">
-                {data.symbol &&
+                {groupBy !== 'symbol' &&
+                  data.symbol &&
                   data.symbol !== data.name &&
                   `${data.symbol} · `}
                 {isPrivacyModeEnabled ? '•••' : data.amount}{' '}

@@ -1,3 +1,5 @@
+import { Avatar } from '@astryxdesign/core/Avatar'
+import { getLogoTickerURL } from '@/lib/logo'
 import { AccountAvatar } from '@/components/account-avatar'
 import groupStyles from '@/components/layouts/grouped-list.module.css'
 import { Card } from '@astryxdesign/core/Card'
@@ -54,6 +56,7 @@ const InvestmentsPanelFragment = graphql`
         node {
           id
           name
+          symbol
           amount
           value
           account {
@@ -125,7 +128,7 @@ export function InvestmentsPanel({ fragmentRef }: InvestmentsPanelProps) {
         (investment) => {
           invariant(investment?.node, 'Investment node is null')
           if (groupByOption === 'symbol') {
-            return investment.node.name
+            return investment.node.symbol || investment.node.name
           }
           return investment.node.account.id
         },
@@ -201,7 +204,7 @@ export function InvestmentsPanel({ fragmentRef }: InvestmentsPanelProps) {
             invariant(investments[0]?.node, 'Investment node is null')
             const groupLabel =
               groupByOption === 'symbol'
-                ? investments[0].node.name
+                ? investments[0].node.symbol || investments[0].node.name
                 : investments[0].node.account.name
             const value = investments
               .map((investment) => {
@@ -254,7 +257,7 @@ export function InvestmentsPanel({ fragmentRef }: InvestmentsPanelProps) {
                         vAlign="center"
                         className="min-w-0 flex-1"
                       >
-                        {groupByOption === 'account' && (
+                        {groupByOption === 'account' ? (
                           <AccountAvatar
                             account={{
                               name: investments[0].node.account.name,
@@ -266,11 +269,34 @@ export function InvestmentsPanel({ fragmentRef }: InvestmentsPanelProps) {
                               },
                             }}
                           />
+                        ) : (
+                          <Avatar
+                            src={getLogoTickerURL(
+                              investments[0].node.symbol || '',
+                            )}
+                            name={groupLabel}
+                          />
                         )}
                         <VStack gap={1} className="min-w-0">
-                          <Text type="label" maxLines={2}>
-                            {groupLabel}
-                          </Text>
+                          <HStack gap={2} vAlign="center" className="min-w-0">
+                            <Text
+                              type="label"
+                              maxLines={groupByOption === 'symbol' ? 0 : 2}
+                              textWrap={
+                                groupByOption === 'symbol'
+                                  ? 'nowrap'
+                                  : undefined
+                              }
+                            >
+                              {groupLabel}
+                            </Text>
+                            {groupByOption === 'symbol' &&
+                              groupLabel !== investments[0].node.name && (
+                                <Text color="secondary" maxLines={1}>
+                                  {investments[0].node.name}
+                                </Text>
+                              )}
+                          </HStack>
                           {totalShares !== null && totalShares > 0 && (
                             <Text type="supporting" hasTabularNumbers>
                               {isPrivacyModeEnabled ? '•••' : totalShares}{' '}
@@ -309,6 +335,7 @@ export function InvestmentsPanel({ fragmentRef }: InvestmentsPanelProps) {
                         <InvestmentCard
                           key={investment.node.id}
                           fragmentRef={investment.node}
+                          groupBy={groupByOption}
                         />
                       )
                     })}

@@ -2,3 +2,36 @@
   width: anchor-size(width);
   max-width: calc(100vw - var(--spacing-6));
 }
+
+/* Keep the grouped picker on the same filled keyboard highlight as Typeahead.
+   The focus stays on real buttons so disclosure and selection remain native. */
+.choices :global(.astryx-list-item) {
+  transition: none;
+}
+
+.choices :global(.astryx-collapsible-trigger) {
+  border-radius: var(--radius-element);
+  padding-inline: var(--spacing-2);
+}
+
+.choices :global(.astryx-list-item):has(:focus-visible),
+.choices :global(.astryx-collapsible-trigger):focus-visible {
+  outline: none;
+  background-color: var(--color-overlay-hover);
+}
+
+@media (hover: hover) {
+  .choices
+    :global(.astryx-collapsible-trigger):not([aria-disabled='true']):hover {
+    background-color: var(--color-overlay-hover);
+  }
+}
+
+/* Filled backgrounds can disappear in forced colors; retain a visible cue. */
+@media (forced-colors: active) {
+  .choices :global(.astryx-list-item):has(:focus-visible),
+  .choices :global(.astryx-collapsible-trigger):focus-visible {
+    outline: var(--border-width) solid Highlight;
+    outline-offset: 0;
+  }
+}

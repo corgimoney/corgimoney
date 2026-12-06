@@ -29,6 +29,10 @@
   border-radius: var(--radius-container);
   background: transparent;
 }
+/* Let long labels truncate inside the trigger without pushing totals out. */
+.account-sticky-group > :global(.astryx-collapsible-trigger) > :last-child {
+  min-width: 0;
+}
 /* A square opaque backing masks the scrolling content's straight borders;
    the foreground paints the same rounded outline as transaction headers. */
 .account-sticky-group > :global(.astryx-collapsible-trigger)::before,

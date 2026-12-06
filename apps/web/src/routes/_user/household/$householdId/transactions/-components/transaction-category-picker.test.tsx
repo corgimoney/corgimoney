@@ -202,10 +202,34 @@ it('keeps the selection unchanged and shows a creation failure', async () => {
 
 it('cancels category creation without writing or changing selection', async () => {
   render(<Picker />)
-  fireEvent.focus(screen.getByRole('combobox', { name: 'Category' }))
-  fireEvent.click(await screen.findByRole('option', { name: /Add category/ }))
+  const input = screen.getByRole('combobox', { name: 'Category' })
+  fireEvent.focus(input)
+  fireEvent.change(input, { target: { value: 'New category' } })
+  fireEvent.click(
+    await screen.findByRole('option', { name: /Add “New category”/ }),
+  )
   fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
   expect(screen.queryByRole('dialog', { name: 'Add category' })).toBeNull()
   expect(mutation).not.toHaveBeenCalled()
   expect(selection).not.toHaveBeenCalled()
+})
+
+it('shows existing categories without a blank create entry and cycles the results', async () => {
+  render(<Picker />)
+  const input = screen.getByRole('combobox', { name: 'Category' })
+  fireEvent.focus(input)
+  await screen.findByRole('option', { name: 'Groceries' })
+  expect(screen.queryByRole('option', { name: /Add/ })).toBeNull()
+  fireEvent.keyDown(input, { key: 'Home' })
+  const first = input.getAttribute('aria-activedescendant')
+  fireEvent.keyDown(input, { key: 'End' })
+  const last = input.getAttribute('aria-activedescendant')
+  expect(first).not.toBe(last)
+  fireEvent.keyDown(input, { key: 'ArrowDown' })
+  expect(input.getAttribute('aria-activedescendant')).toBe(first)
+  fireEvent.keyDown(input, { key: 'ArrowUp' })
+  expect(input.getAttribute('aria-activedescendant')).toBe(last)
+  fireEvent.change(input, { target: { value: '   ' } })
+  await screen.findByRole('option', { name: 'Groceries' })
+  expect(screen.queryByRole('option', { name: /Add/ })).toBeNull()
 })

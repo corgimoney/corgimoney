@@ -11,7 +11,7 @@ export function TransactionDeleteConfirmation({
   isOpen: boolean
   onOpenChange: (open: boolean) => void
   pending: boolean
-  onDelete: () => Promise<void>
+  onDelete: () => Promise<boolean>
 }) {
   const { t } = useLingui()
   const [submitting, setSubmitting] = useState(false)
@@ -38,7 +38,13 @@ export function TransactionDeleteConfirmation({
         setSubmitting(true)
         setError('')
         try {
-          await onDelete()
+          if (await onDelete()) {
+            // The editor is retained after its parent dialog closes. Explicitly
+            // close this nested modal too, or its scroll/focus lock survives.
+            onOpenChange(false)
+          } else {
+            setError(t`Could not delete this transaction. Please try again.`)
+          }
         } catch {
           setError(t`Could not delete this transaction. Please try again.`)
         } finally {
