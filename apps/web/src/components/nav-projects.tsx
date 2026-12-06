@@ -36,7 +36,7 @@ export function NavProjects({
         const href = router.buildLocation(item.link).href
         return (
           <SideNavItem
-            key={item.name}
+            key={item.link.to ?? item.name}
             label={item.name}
             icon={item.icon}
             className="group/nav-item"

@@ -1,15 +1,16 @@
 import styles from './app-sidebar.module.css'
+import { presentedLocation } from '@/lib/presented-location'
 import { preserveHistoryViewKey } from '@/lib/history-view-key'
 import { useLingui } from '@lingui/react/macro'
 import { useAppShellMobile } from '@astryxdesign/core/AppShell'
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { MobileNav } from '@astryxdesign/core/MobileNav'
 import { HStack, Layout } from '@astryxdesign/core/Layout'
 import { Kbd } from '@astryxdesign/core/Kbd'
 import { Icon } from '@astryxdesign/core/Icon'
-import { PanelLeft, Settings, CreditCard, Users, Search } from 'lucide-react'
+import { PanelLeft, ArrowLeft, Search } from 'lucide-react'
 import { HouseholdSwitcher } from '@/components/household-switcher'
-import { NAV } from '@/constant'
+import { NAV, SETTINGS_NAV } from '@/constant'
 import { useHousehold } from '@/hooks/use-household'
 import {
   SideNav,
@@ -48,33 +49,42 @@ const INSIGHTS_NAV = NAV.filter(
 )
 
 const TOOLS_NAV = NAV.filter(
-  (item) => item.link.to === '/household/$householdId/subscriptions',
+  (item) =>
+    item.link.to === '/household/$householdId/subscriptions' ||
+    item.link.to === '/household/$householdId/settings',
 )
 
 function SidebarSections() {
   const { t, i18n } = useLingui()
   const navigate = useNavigate()
   const { closeMobileNav } = useAppShellMobile()
-  const SETTINGS_NAV: React.ComponentProps<typeof NavProjects>['projects'] = [
-    {
-      name: t`General`,
-      icon: Settings,
-      link: { to: '/household/$householdId/settings/general' },
-      shortcut: ['G', ','],
-    },
-    {
-      name: t`Accounts`,
-      icon: CreditCard,
-      link: { to: '/household/$householdId/settings/accounts' },
-    },
-    {
-      name: t`Members`,
-      icon: Users,
-      link: { to: '/household/$householdId/settings/members' },
-    },
-  ]
-
+  const isSettings = useRouterState({
+    select: (state) => presentedLocation(state).pathname.includes('/settings'),
+  })
   const { household } = useHousehold()
+  if (isSettings) {
+    return (
+      <>
+        <NavProjects
+          title={household.name}
+          projects={[
+            {
+              name: t`Back to app`,
+              icon: ArrowLeft,
+              link: { to: '/household/$householdId/home' },
+            },
+          ]}
+        />
+        <NavProjects
+          title={t`Settings`}
+          projects={SETTINGS_NAV.map((item) => ({
+            ...item,
+            name: i18n._(item.name),
+          }))}
+        />
+      </>
+    )
+  }
   return (
     <>
       <SideNavSection title={t`Search`} isHeaderHidden>
@@ -115,7 +125,6 @@ function SidebarSections() {
           name: i18n._(item.name),
         }))}
       />
-      <NavProjects title={t`Settings`} projects={SETTINGS_NAV} />
     </>
   )
 }

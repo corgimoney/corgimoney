@@ -6,6 +6,7 @@ import {
   AppWindowMacIcon,
   BookOpenIcon,
   CreditCardIcon,
+  UsersIcon,
   LucideIcon,
   ReceiptIcon,
   HouseIcon,
@@ -229,3 +230,29 @@ export const NAV: Array<{
     shortcut: ['G', ','],
   },
 ]
+
+export const SETTINGS_NAV = [
+  {
+    name: msg`General`,
+    value: 'general',
+    icon: SettingsIcon,
+    link: { to: '/household/$householdId/settings/general' },
+  },
+  {
+    name: msg`Accounts`,
+    value: 'accounts',
+    icon: CreditCardIcon,
+    link: { to: '/household/$householdId/settings/accounts' },
+  },
+  {
+    name: msg`Members`,
+    value: 'members',
+    icon: UsersIcon,
+    link: { to: '/household/$householdId/settings/members' },
+  },
+] as const satisfies ReadonlyArray<{
+  name: MessageDescriptor
+  value: string
+  icon: LucideIcon
+  link: LinkOptions
+}>

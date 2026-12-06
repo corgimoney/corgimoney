@@ -235,7 +235,6 @@ msgstr "Account type"
 msgid "Account value"
 msgstr "Account value"
 
-#: src/components/app-sidebar.tsx
 #: src/components/command-menu-dialog.tsx
 #: src/constant.ts
 #: src/routes/_user/household/$householdId/accounts/-components/accounts-panel.tsx
@@ -451,6 +450,11 @@ msgstr "Avg Cost / Share"
 #: src/routes/_user/household/$householdId/subscriptions/$subscriptionId.tsx
 msgid "Back"
 msgstr "Back"
+
+#: src/components/app-sidebar.tsx
+#: src/routes/_user/household/$householdId/settings/route.tsx
+msgid "Back to app"
+msgstr "Back to app"
 
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 msgid "Bring an account into your household. Start with its details and current balance."
@@ -1223,7 +1227,7 @@ msgstr "From Investment"
 msgid "From investment not found"
 msgstr "From investment not found"
 
-#: src/components/app-sidebar.tsx
+#: src/constant.ts
 msgid "General"
 msgstr "General"
 
@@ -1663,7 +1667,7 @@ msgstr "Member promoted to admin."
 msgid "Member removed."
 msgstr "Member removed."
 
-#: src/components/app-sidebar.tsx
+#: src/constant.ts
 #: src/routes/_user/household/$householdId/settings/route.tsx
 msgid "Members"
 msgstr "Members"
@@ -2561,6 +2565,7 @@ msgstr "Sell transaction created successfully!"
 
 #: src/components/app-sidebar.tsx
 #: src/constant.ts
+#: src/routes/_user/household/$householdId/settings/route.tsx
 msgid "Settings"
 msgstr "Settings"
 
