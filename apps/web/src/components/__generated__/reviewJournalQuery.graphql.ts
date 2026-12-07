@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<0803b97d877083f033bbd6000f7667dd>>
+ * @generated SignedSource<<58a324f8f11196ea8dfa655419f28faa>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -221,8 +220,8 @@ v11 = {
           "name": "icon",
           "storageKey": null
         },
-        (v6/*: any*/),
-        (v7/*: any*/),
+        (v6/*:: as any*/),
+        (v7/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -244,7 +243,7 @@ v11 = {
           "name": "ownerName",
           "storageKey": null
         },
-        (v8/*: any*/),
+        (v8/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -252,7 +251,7 @@ v11 = {
           "name": "cash",
           "storageKey": null
         },
-        (v9/*: any*/),
+        (v9/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -268,7 +267,7 @@ v11 = {
               "name": "investmentId",
               "storageKey": null
             },
-            (v6/*: any*/),
+            (v6/*:: as any*/),
             {
               "alias": null,
               "args": null,
@@ -276,7 +275,7 @@ v11 = {
               "name": "symbol",
               "storageKey": null
             },
-            (v8/*: any*/),
+            (v8/*:: as any*/),
             {
               "alias": null,
               "args": null,
@@ -291,7 +290,7 @@ v11 = {
               "name": "price",
               "storageKey": null
             },
-            (v9/*: any*/),
+            (v9/*:: as any*/),
             {
               "alias": null,
               "args": null,
@@ -341,7 +340,7 @@ v11 = {
           "name": "to",
           "storageKey": null
         },
-        (v10/*: any*/)
+        (v10/*:: as any*/)
       ],
       "storageKey": null
     }
@@ -398,14 +397,14 @@ v18 = {
   "storageKey": null
 },
 v19 = [
-  (v18/*: any*/)
+  (v18/*:: as any*/)
 ],
 v20 = [
-  (v18/*: any*/),
-  (v3/*: any*/)
+  (v18/*:: as any*/),
+  (v3/*:: as any*/)
 ],
 v21 = [
-  (v10/*: any*/),
+  (v10/*:: as any*/),
   {
     "alias": null,
     "args": null,
@@ -413,7 +412,7 @@ v21 = [
     "kind": "LinkedField",
     "name": "fromCurrency",
     "plural": false,
-    "selections": (v20/*: any*/),
+    "selections": (v20/*:: as any*/),
     "storageKey": null
   },
   {
@@ -423,10 +422,10 @@ v21 = [
     "kind": "LinkedField",
     "name": "toCurrency",
     "plural": false,
-    "selections": (v20/*: any*/),
+    "selections": (v20/*:: as any*/),
     "storageKey": null
   },
-  (v3/*: any*/)
+  (v3/*:: as any*/)
 ],
 v22 = {
   "alias": null,
@@ -435,12 +434,12 @@ v22 = {
   "kind": "LinkedField",
   "name": "householdCurrency",
   "plural": false,
-  "selections": (v20/*: any*/),
+  "selections": (v20/*:: as any*/),
   "storageKey": null
 };
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "reviewJournalQuery",
@@ -460,13 +459,13 @@ return {
           },
           {
             "alias": null,
-            "args": (v1/*: any*/),
+            "args": (v1/*:: as any*/),
             "concreteType": "SnapshotConnection",
             "kind": "LinkedField",
             "name": "snapshots",
             "plural": false,
             "selections": [
-              (v2/*: any*/),
+              (v2/*:: as any*/),
               {
                 "alias": null,
                 "args": null,
@@ -483,10 +482,10 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v3/*: any*/),
-                      (v4/*: any*/),
-                      (v5/*: any*/),
-                      (v11/*: any*/),
+                      (v3/*:: as any*/),
+                      (v4/*:: as any*/),
+                      (v5/*:: as any*/),
+                      (v11/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -495,12 +494,12 @@ return {
                         "name": "snapshotEntries",
                         "plural": true,
                         "selections": [
-                          (v12/*: any*/),
-                          (v13/*: any*/),
-                          (v14/*: any*/),
-                          (v15/*: any*/),
-                          (v16/*: any*/),
-                          (v17/*: any*/),
+                          (v12/*:: as any*/),
+                          (v13/*:: as any*/),
+                          (v14/*:: as any*/),
+                          (v15/*:: as any*/),
+                          (v16/*:: as any*/),
+                          (v17/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -508,7 +507,7 @@ return {
                             "kind": "LinkedField",
                             "name": "householdCurrency",
                             "plural": false,
-                            "selections": (v19/*: any*/),
+                            "selections": (v19/*:: as any*/),
                             "storageKey": null
                           }
                         ],
@@ -522,7 +521,7 @@ return {
                         "name": "snapshotRates",
                         "plural": true,
                         "selections": [
-                          (v10/*: any*/),
+                          (v10/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -530,7 +529,7 @@ return {
                             "kind": "LinkedField",
                             "name": "fromCurrency",
                             "plural": false,
-                            "selections": (v19/*: any*/),
+                            "selections": (v19/*:: as any*/),
                             "storageKey": null
                           },
                           {
@@ -540,7 +539,7 @@ return {
                             "kind": "LinkedField",
                             "name": "toCurrency",
                             "plural": false,
-                            "selections": (v19/*: any*/),
+                            "selections": (v19/*:: as any*/),
                             "storageKey": null
                           }
                         ],
@@ -564,7 +563,7 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Operation",
     "name": "reviewJournalQuery",
     "selections": [
@@ -583,7 +582,7 @@ return {
             "kind": "LinkedField",
             "name": "householdRates",
             "plural": true,
-            "selections": (v21/*: any*/),
+            "selections": (v21/*:: as any*/),
             "storageKey": null
           },
           {
@@ -618,8 +617,8 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v3/*: any*/),
-                      (v6/*: any*/),
+                      (v3/*:: as any*/),
+                      (v6/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -635,8 +634,8 @@ return {
                         "name": "investments",
                         "plural": true,
                         "selections": [
-                          (v3/*: any*/),
-                          (v6/*: any*/),
+                          (v3/*:: as any*/),
+                          (v6/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -647,9 +646,9 @@ return {
                         ],
                         "storageKey": null
                       },
-                      (v7/*: any*/),
-                      (v9/*: any*/),
-                      (v22/*: any*/)
+                      (v7/*:: as any*/),
+                      (v9/*:: as any*/),
+                      (v22/*:: as any*/)
                     ],
                     "storageKey": null
                   }
@@ -661,13 +660,13 @@ return {
           },
           {
             "alias": null,
-            "args": (v1/*: any*/),
+            "args": (v1/*:: as any*/),
             "concreteType": "SnapshotConnection",
             "kind": "LinkedField",
             "name": "snapshots",
             "plural": false,
             "selections": [
-              (v2/*: any*/),
+              (v2/*:: as any*/),
               {
                 "alias": null,
                 "args": null,
@@ -684,10 +683,10 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v3/*: any*/),
-                      (v4/*: any*/),
-                      (v5/*: any*/),
-                      (v11/*: any*/),
+                      (v3/*:: as any*/),
+                      (v4/*:: as any*/),
+                      (v5/*:: as any*/),
+                      (v11/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -696,14 +695,14 @@ return {
                         "name": "snapshotEntries",
                         "plural": true,
                         "selections": [
-                          (v12/*: any*/),
-                          (v13/*: any*/),
-                          (v14/*: any*/),
-                          (v15/*: any*/),
-                          (v16/*: any*/),
-                          (v17/*: any*/),
-                          (v22/*: any*/),
-                          (v3/*: any*/)
+                          (v12/*:: as any*/),
+                          (v13/*:: as any*/),
+                          (v14/*:: as any*/),
+                          (v15/*:: as any*/),
+                          (v16/*:: as any*/),
+                          (v17/*:: as any*/),
+                          (v22/*:: as any*/),
+                          (v3/*:: as any*/)
                         ],
                         "storageKey": null
                       },
@@ -714,7 +713,7 @@ return {
                         "kind": "LinkedField",
                         "name": "snapshotRates",
                         "plural": true,
-                        "selections": (v21/*: any*/),
+                        "selections": (v21/*:: as any*/),
                         "storageKey": null
                       }
                     ],
@@ -726,7 +725,7 @@ return {
             ],
             "storageKey": null
           },
-          (v3/*: any*/)
+          (v3/*:: as any*/)
         ],
         "storageKey": null
       }

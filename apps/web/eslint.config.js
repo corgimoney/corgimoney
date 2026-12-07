@@ -75,4 +75,10 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // TanStack Router owns the HMR boundary for file routes and their local components.
+    files: ['src/routes/**/*.tsx'],
+    ignores: ['src/routes/**/-*/**', 'src/routes/**/*.test.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])

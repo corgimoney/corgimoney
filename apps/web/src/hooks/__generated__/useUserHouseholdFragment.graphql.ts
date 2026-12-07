@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<04d5bf2cb7b319c935fdcb14d0f698ed>>
+ * @generated SignedSource<<287b94f2581c84b54618a8a2ec1ef3c0>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -39,7 +38,7 @@ return {
   "metadata": null,
   "name": "useUserHouseholdFragment",
   "selections": [
-    (v0/*: any*/),
+    (v0/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -55,7 +54,7 @@ return {
       "name": "householdCurrency",
       "plural": false,
       "selections": [
-        (v0/*: any*/),
+        (v0/*:: as any*/),
         {
           "alias": null,
           "args": null,

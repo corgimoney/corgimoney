@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<67f1aba37192f7c0447054dcdfe76851>>
+ * @generated SignedSource<<dfba8deb2dcad54a42461cb9060768fa>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -86,7 +85,7 @@ v3 = {
   "name": "account",
   "plural": false,
   "selections": [
-    (v0/*: any*/)
+    (v0/*:: as any*/)
   ],
   "storageKey": null
 };
@@ -109,8 +108,8 @@ return {
       "name": "merchant",
       "plural": false,
       "selections": [
-        (v0/*: any*/),
-        (v1/*: any*/),
+        (v0/*:: as any*/),
+        (v1/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -121,7 +120,7 @@ return {
       ],
       "storageKey": null
     },
-    (v0/*: any*/),
+    (v0/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -165,8 +164,8 @@ return {
       "name": "category",
       "plural": false,
       "selections": [
-        (v0/*: any*/),
-        (v1/*: any*/),
+        (v0/*:: as any*/),
+        (v1/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -190,8 +189,8 @@ return {
           "kind": "FragmentSpread",
           "name": "investmentLotCardFragment"
         },
-        (v0/*: any*/),
-        (v2/*: any*/),
+        (v0/*:: as any*/),
+        (v2/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -207,8 +206,8 @@ return {
           "name": "investment",
           "plural": false,
           "selections": [
-            (v0/*: any*/),
-            (v3/*: any*/)
+            (v0/*:: as any*/),
+            (v3/*:: as any*/)
           ],
           "storageKey": null
         }
@@ -228,9 +227,9 @@ return {
           "kind": "FragmentSpread",
           "name": "transactionEntryCardFragment"
         },
-        (v0/*: any*/),
-        (v2/*: any*/),
-        (v3/*: any*/)
+        (v0/*:: as any*/),
+        (v2/*:: as any*/),
+        (v3/*:: as any*/)
       ],
       "storageKey": null
     }

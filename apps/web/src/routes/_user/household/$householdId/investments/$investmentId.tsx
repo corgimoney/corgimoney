@@ -57,7 +57,7 @@ export const Route = createFileRoute(
 const InvestmentIdQuery = graphql`
   query InvestmentIdQuery($id: ID!, $where: TransactionWhereInput) {
     node(id: $id) {
-      ... on Investment {
+      ... on Investment @alias(as: "investment") {
         ...investmentCardFragment
         ...InvestmentIdDetailFragment
         ...investmentArchiveActionFragment
@@ -109,7 +109,8 @@ function RouteComponent() {
     ).subscribe({})
   })
 
-  invariant(data.node, t`Investment not found`)
+  const investment = data.node?.investment
+  invariant(investment, t`Investment not found`)
 
   const goBack = useBackNavigation()
 
@@ -130,12 +131,12 @@ function RouteComponent() {
         >
           <Trans>Back</Trans>
         </Button>
-        <InvestmentArchiveAction fragmentRef={data.node} />
+        <InvestmentArchiveAction fragmentRef={investment} />
       </Stack>
       <Stack direction="vertical" gap={4}>
-        <InvestmentCard fragmentRef={data.node} showReturn={false} />
+        <InvestmentCard fragmentRef={investment} showReturn={false} />
       </Stack>
-      <InvestmentDetail fragmentRef={data.node} />
+      <InvestmentDetail fragmentRef={investment} />
       <NetWorthChart investmentId={params.investmentId} />
       <Divider />
       <TransactionsList fragmentRef={data.household} />

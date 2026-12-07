@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<65e3be038645061778937b6d78e09550>>
+ * @generated SignedSource<<b9125102d4dc7adfa54a3135714c3103>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -41,7 +40,7 @@ var v0 = {
   "storageKey": null
 },
 v1 = [
-  (v0/*: any*/)
+  (v0/*:: as any*/)
 ];
 return {
   "argumentDefinitions": [],
@@ -71,7 +70,7 @@ return {
           "name": "important",
           "storageKey": null
         },
-        (v0/*: any*/)
+        (v0/*:: as any*/)
       ],
       "storageKey": null
     },
@@ -97,7 +96,7 @@ return {
           "kind": "LinkedField",
           "name": "fromCurrency",
           "plural": false,
-          "selections": (v1/*: any*/),
+          "selections": (v1/*:: as any*/),
           "storageKey": null
         },
         {
@@ -107,7 +106,7 @@ return {
           "kind": "LinkedField",
           "name": "toCurrency",
           "plural": false,
-          "selections": (v1/*: any*/),
+          "selections": (v1/*:: as any*/),
           "storageKey": null
         }
       ],

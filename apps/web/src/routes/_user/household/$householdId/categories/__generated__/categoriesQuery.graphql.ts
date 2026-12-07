@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<7cde3cfb3839da4cbe50e74c2d9b553d>>
+ * @generated SignedSource<<48aa87d9b4db7d651e800cdbdab3ce52>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -101,8 +100,8 @@ v11 = [
     "name": "categoryType",
     "storageKey": null
   },
-  (v9/*: any*/),
-  (v10/*: any*/),
+  (v9/*:: as any*/),
+  (v10/*:: as any*/),
   {
     "alias": null,
     "args": null,
@@ -119,14 +118,14 @@ v11 = [
         "name": "category",
         "plural": false,
         "selections": [
-          (v6/*: any*/),
-          (v7/*: any*/),
-          (v8/*: any*/)
+          (v6/*:: as any*/),
+          (v7/*:: as any*/),
+          (v8/*:: as any*/)
         ],
         "storageKey": null
       },
-      (v9/*: any*/),
-      (v10/*: any*/)
+      (v9/*:: as any*/),
+      (v10/*:: as any*/)
     ],
     "storageKey": null
   }
@@ -134,9 +133,9 @@ v11 = [
 return {
   "fragment": {
     "argumentDefinitions": [
-      (v0/*: any*/),
-      (v1/*: any*/),
-      (v2/*: any*/)
+      (v0/*:: as any*/),
+      (v1/*:: as any*/),
+      (v2/*:: as any*/)
     ],
     "kind": "Fragment",
     "metadata": null,
@@ -152,8 +151,8 @@ return {
         "selections": [
           {
             "args": [
-              (v3/*: any*/),
-              (v4/*: any*/),
+              (v3/*:: as any*/),
+              (v4/*:: as any*/),
               {
                 "kind": "Variable",
                 "name": "viewUserIds",
@@ -173,9 +172,9 @@ return {
   "kind": "Request",
   "operation": {
     "argumentDefinitions": [
-      (v1/*: any*/),
-      (v0/*: any*/),
-      (v2/*: any*/)
+      (v1/*:: as any*/),
+      (v0/*:: as any*/),
+      (v2/*:: as any*/)
     ],
     "kind": "Operation",
     "name": "categoriesQuery",
@@ -190,7 +189,7 @@ return {
         "selections": [
           {
             "alias": null,
-            "args": (v5/*: any*/),
+            "args": (v5/*:: as any*/),
             "concreteType": "TransactionCategoryConnection",
             "kind": "LinkedField",
             "name": "transactionCategories",
@@ -212,7 +211,7 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v6/*: any*/),
+                      (v6/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -220,8 +219,8 @@ return {
                         "name": "type",
                         "storageKey": null
                       },
-                      (v7/*: any*/),
-                      (v8/*: any*/),
+                      (v7/*:: as any*/),
+                      (v8/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -284,7 +283,7 @@ return {
           },
           {
             "alias": null,
-            "args": (v5/*: any*/),
+            "args": (v5/*:: as any*/),
             "filters": null,
             "handle": "connection",
             "key": "categoriesPanel_transactionCategories",
@@ -296,8 +295,8 @@ return {
             "args": [
               {
                 "fields": [
-                  (v3/*: any*/),
-                  (v4/*: any*/)
+                  (v3/*:: as any*/),
+                  (v4/*:: as any*/)
                 ],
                 "kind": "ObjectValue",
                 "name": "period"
@@ -320,7 +319,7 @@ return {
                 "kind": "LinkedField",
                 "name": "incomeBreakdown",
                 "plural": false,
-                "selections": (v11/*: any*/),
+                "selections": (v11/*:: as any*/),
                 "storageKey": null
               },
               {
@@ -330,13 +329,13 @@ return {
                 "kind": "LinkedField",
                 "name": "expensesBreakdown",
                 "plural": false,
-                "selections": (v11/*: any*/),
+                "selections": (v11/*:: as any*/),
                 "storageKey": null
               }
             ],
             "storageKey": null
           },
-          (v6/*: any*/)
+          (v6/*:: as any*/)
         ],
         "storageKey": null
       }

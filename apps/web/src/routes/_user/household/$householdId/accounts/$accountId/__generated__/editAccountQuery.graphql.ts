@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<5cf2680bf079e0cb8a4a2b3dacab26c7>>
+ * @generated SignedSource<<249b7f25886cf56b398c6c3bab6b791f>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -15,8 +14,10 @@ export type editAccountQuery$variables = {
 };
 export type editAccountQuery$data = {
   readonly node: {
-    readonly id?: string;
-    readonly " $fragmentSpreads": FragmentRefs<"editAccountFragment">;
+    readonly account: {
+      readonly id: string;
+      readonly " $fragmentSpreads": FragmentRefs<"editAccountFragment">;
+    } | null | undefined;
   } | null | undefined;
 };
 export type editAccountQuery = {
@@ -55,31 +56,35 @@ v3 = {
 };
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "editAccountQuery",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v1/*:: as any*/),
         "concreteType": null,
         "kind": "LinkedField",
         "name": "node",
         "plural": false,
         "selections": [
           {
-            "kind": "InlineFragment",
-            "selections": [
-              (v2/*: any*/),
-              {
-                "args": null,
-                "kind": "FragmentSpread",
-                "name": "editAccountFragment"
-              }
-            ],
-            "type": "Account",
-            "abstractKey": null
+            "fragment": {
+              "kind": "InlineFragment",
+              "selections": [
+                (v2/*:: as any*/),
+                {
+                  "args": null,
+                  "kind": "FragmentSpread",
+                  "name": "editAccountFragment"
+                }
+              ],
+              "type": "Account",
+              "abstractKey": null
+            },
+            "kind": "AliasedInlineFragmentSpread",
+            "name": "account"
           }
         ],
         "storageKey": null
@@ -90,13 +95,13 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Operation",
     "name": "editAccountQuery",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v1/*:: as any*/),
         "concreteType": null,
         "kind": "LinkedField",
         "name": "node",
@@ -109,11 +114,11 @@ return {
             "name": "__typename",
             "storageKey": null
           },
-          (v2/*: any*/),
+          (v2/*:: as any*/),
           {
             "kind": "InlineFragment",
             "selections": [
-              (v3/*: any*/),
+              (v3/*:: as any*/),
               {
                 "alias": null,
                 "args": null,
@@ -129,7 +134,7 @@ return {
                 "name": "user",
                 "plural": false,
                 "selections": [
-                  (v3/*: any*/),
+                  (v3/*:: as any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -137,7 +142,7 @@ return {
                     "name": "isSynthetic",
                     "storageKey": null
                   },
-                  (v2/*: any*/)
+                  (v2/*:: as any*/)
                 ],
                 "storageKey": null
               }
@@ -161,6 +166,6 @@ return {
 };
 })();
 
-(node as any).hash = "1a4121ec68c7f01e27179def5f1792fd";
+(node as any).hash = "a72cc847c1499de9583660a099b8de7a";
 
 export default node;

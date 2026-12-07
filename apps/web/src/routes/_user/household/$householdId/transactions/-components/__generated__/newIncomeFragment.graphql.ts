@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<700607a0f0ac9f2aaa8742107d25cfdc>>
+ * @generated SignedSource<<74f937206c9c1076975b7ce4aecaaeee>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -141,14 +140,14 @@ return {
               "name": "node",
               "plural": false,
               "selections": [
-                (v0/*: any*/),
-                (v1/*: any*/),
+                (v0/*:: as any*/),
+                (v1/*:: as any*/),
                 {
                   "kind": "InlineDataFragmentSpread",
                   "name": "transactionAccountPickerFragment",
                   "selections": [
-                    (v2/*: any*/),
-                    (v3/*: any*/),
+                    (v2/*:: as any*/),
+                    (v3/*:: as any*/),
                     {
                       "alias": null,
                       "args": null,
@@ -164,7 +163,7 @@ return {
                       "name": "user",
                       "plural": false,
                       "selections": [
-                        (v2/*: any*/),
+                        (v2/*:: as any*/),
                         {
                           "alias": null,
                           "args": null,
@@ -175,7 +174,7 @@ return {
                       ],
                       "storageKey": null
                     },
-                    (v4/*: any*/),
+                    (v4/*:: as any*/),
                     {
                       "alias": null,
                       "args": null,
@@ -198,7 +197,7 @@ return {
                   "args": null,
                   "argumentDefinitions": []
                 },
-                (v4/*: any*/)
+                (v4/*:: as any*/)
               ],
               "storageKey": null
             }
@@ -232,14 +231,14 @@ return {
               "name": "node",
               "plural": false,
               "selections": [
-                (v0/*: any*/),
-                (v1/*: any*/),
+                (v0/*:: as any*/),
+                (v1/*:: as any*/),
                 {
                   "kind": "InlineDataFragmentSpread",
                   "name": "transactionCategoryPickerFragment",
                   "selections": [
-                    (v2/*: any*/),
-                    (v3/*: any*/)
+                    (v2/*:: as any*/),
+                    (v3/*:: as any*/)
                   ],
                   "args": null,
                   "argumentDefinitions": []

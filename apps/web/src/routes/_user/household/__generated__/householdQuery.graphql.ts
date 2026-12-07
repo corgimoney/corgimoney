@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<e4fa640debbc0ec2f2f6337b75f141dc>>
+ * @generated SignedSource<<254dca7242e4171f85416f81c632b108>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -47,7 +46,7 @@ return {
     "kind": "Fragment",
     "metadata": null,
     "name": "householdQuery",
-    "selections": (v0/*: any*/),
+    "selections": (v0/*:: as any*/),
     "type": "Query",
     "abstractKey": null
   },
@@ -56,7 +55,7 @@ return {
     "argumentDefinitions": [],
     "kind": "Operation",
     "name": "householdQuery",
-    "selections": (v0/*: any*/)
+    "selections": (v0/*:: as any*/)
   },
   "params": {
     "cacheID": "97a77d4a4f9a23d305678039aae18845",

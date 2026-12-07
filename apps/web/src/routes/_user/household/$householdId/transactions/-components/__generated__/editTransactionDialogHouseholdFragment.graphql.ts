@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<fa65497f97055d55abe45cedb9c31262>>
+ * @generated SignedSource<<4c60d4b35030a005c25688c4169e46d3>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -122,8 +121,8 @@ return {
               "name": "node",
               "plural": false,
               "selections": [
-                (v0/*: any*/),
-                (v1/*: any*/),
+                (v0/*:: as any*/),
+                (v1/*:: as any*/),
                 {
                   "alias": null,
                   "args": null,
@@ -171,7 +170,7 @@ return {
                   "name": "user",
                   "plural": false,
                   "selections": [
-                    (v1/*: any*/),
+                    (v1/*:: as any*/),
                     {
                       "alias": null,
                       "args": null,
@@ -190,8 +189,8 @@ return {
                   "name": "investments",
                   "plural": true,
                   "selections": [
-                    (v0/*: any*/),
-                    (v1/*: any*/),
+                    (v0/*:: as any*/),
+                    (v1/*:: as any*/),
                     {
                       "alias": null,
                       "args": null,

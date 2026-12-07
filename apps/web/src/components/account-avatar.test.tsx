@@ -27,5 +27,9 @@ it('keeps initials for a real owner even if their name is Joint', () => {
       account={{ name: 'Savings', user: { name: 'Joint', isSynthetic: false } }}
     />,
   )
-  expect(screen.getByText('J')).toBeTruthy()
+  const owner = screen.getByRole('img', { name: 'Joint' })
+  expect(owner.querySelector('svg')).toBeNull()
+  expect(
+    owner.querySelector('.astryx-avatar-fallback')?.getAttribute('style'),
+  ).toContain('"J"')
 })

@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<aa0fafd98dc755c40c54dd7e7f07fda4>>
+ * @generated SignedSource<<6f9d62ce5541113a9bf28f88b3c9e6f0>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -58,7 +57,7 @@ v2 = {
 };
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "subscriptionsQuery",
@@ -91,7 +90,7 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Operation",
     "name": "subscriptionsQuery",
     "selections": [
@@ -105,7 +104,7 @@ return {
         "selections": [
           {
             "alias": null,
-            "args": (v1/*: any*/),
+            "args": (v1/*:: as any*/),
             "concreteType": "RecurringSubscriptionConnection",
             "kind": "LinkedField",
             "name": "recurringSubscriptions",
@@ -127,7 +126,7 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v2/*: any*/),
+                      (v2/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -157,7 +156,7 @@ return {
                             "name": "code",
                             "storageKey": null
                           },
-                          (v2/*: any*/)
+                          (v2/*:: as any*/)
                         ],
                         "storageKey": null
                       },
@@ -258,7 +257,7 @@ return {
           },
           {
             "alias": null,
-            "args": (v1/*: any*/),
+            "args": (v1/*:: as any*/),
             "filters": [
               "where"
             ],
@@ -267,7 +266,7 @@ return {
             "kind": "LinkedHandle",
             "name": "recurringSubscriptions"
           },
-          (v2/*: any*/)
+          (v2/*:: as any*/)
         ],
         "storageKey": null
       }

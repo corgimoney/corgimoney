@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<111f636ebebd25504911167e677a9d80>>
+ * @generated SignedSource<<682808a2856c685bc954a3efa8415034>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -34,7 +33,7 @@ return {
     "kind": "Fragment",
     "metadata": null,
     "name": "routeRefreshAccountDataMutation",
-    "selections": (v0/*: any*/),
+    "selections": (v0/*:: as any*/),
     "type": "Mutation",
     "abstractKey": null
   },
@@ -43,7 +42,7 @@ return {
     "argumentDefinitions": [],
     "kind": "Operation",
     "name": "routeRefreshAccountDataMutation",
-    "selections": (v0/*: any*/)
+    "selections": (v0/*:: as any*/)
   },
   "params": {
     "cacheID": "f868b032477e700bd3a5114e9b15f087",

@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<f4797b6ba8f5dafaa62a6d51fe3c569d>>
+ * @generated SignedSource<<e4a4cce7baee427a8e46013be233fe28>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -49,7 +48,7 @@ var v0 = {
   "storageKey": null
 },
 v1 = [
-  (v0/*: any*/),
+  (v0/*:: as any*/),
   {
     "alias": null,
     "args": null,
@@ -90,7 +89,7 @@ v1 = [
         ],
         "storageKey": null
       },
-      (v0/*: any*/)
+      (v0/*:: as any*/)
     ],
     "storageKey": null
   }
@@ -108,7 +107,7 @@ return {
       "kind": "LinkedField",
       "name": "incomeBreakdown",
       "plural": false,
-      "selections": (v1/*: any*/),
+      "selections": (v1/*:: as any*/),
       "storageKey": null
     },
     {
@@ -118,7 +117,7 @@ return {
       "kind": "LinkedField",
       "name": "expensesBreakdown",
       "plural": false,
-      "selections": (v1/*: any*/),
+      "selections": (v1/*:: as any*/),
       "storageKey": null
     }
   ],

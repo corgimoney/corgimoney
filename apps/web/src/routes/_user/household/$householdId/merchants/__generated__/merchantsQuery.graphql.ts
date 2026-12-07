@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<897fd37a7e513d01539910dac83f3ed2>>
+ * @generated SignedSource<<43c48e9f875d2efbc98ff5e6bc7e7f4e>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -77,9 +76,9 @@ v6 = {
 return {
   "fragment": {
     "argumentDefinitions": [
-      (v0/*: any*/),
-      (v1/*: any*/),
-      (v2/*: any*/)
+      (v0/*:: as any*/),
+      (v1/*:: as any*/),
+      (v2/*:: as any*/)
     ],
     "kind": "Fragment",
     "metadata": null,
@@ -95,8 +94,8 @@ return {
         "selections": [
           {
             "args": [
-              (v3/*: any*/),
-              (v4/*: any*/),
+              (v3/*:: as any*/),
+              (v4/*:: as any*/),
               {
                 "kind": "Variable",
                 "name": "viewUserIds",
@@ -116,9 +115,9 @@ return {
   "kind": "Request",
   "operation": {
     "argumentDefinitions": [
-      (v1/*: any*/),
-      (v0/*: any*/),
-      (v2/*: any*/)
+      (v1/*:: as any*/),
+      (v0/*:: as any*/),
+      (v2/*:: as any*/)
     ],
     "kind": "Operation",
     "name": "merchantsQuery",
@@ -136,8 +135,8 @@ return {
             "args": [
               {
                 "fields": [
-                  (v3/*: any*/),
-                  (v4/*: any*/)
+                  (v3/*:: as any*/),
+                  (v4/*:: as any*/)
                 ],
                 "kind": "ObjectValue",
                 "name": "period"
@@ -167,7 +166,7 @@ return {
                 "kind": "LinkedField",
                 "name": "unassigned",
                 "plural": false,
-                "selections": (v5/*: any*/),
+                "selections": (v5/*:: as any*/),
                 "storageKey": null
               },
               {
@@ -186,7 +185,7 @@ return {
                     "name": "merchant",
                     "plural": false,
                     "selections": [
-                      (v6/*: any*/),
+                      (v6/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -211,7 +210,7 @@ return {
                     "kind": "LinkedField",
                     "name": "summary",
                     "plural": false,
-                    "selections": (v5/*: any*/),
+                    "selections": (v5/*:: as any*/),
                     "storageKey": null
                   }
                 ],
@@ -220,7 +219,7 @@ return {
             ],
             "storageKey": null
           },
-          (v6/*: any*/)
+          (v6/*:: as any*/)
         ],
         "storageKey": null
       }

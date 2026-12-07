@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<fee6c8eebe2c2fe868274aadf98302a6>>
+ * @generated SignedSource<<ecc4027767f16c82569199b3503b94cb>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -95,7 +94,7 @@ return {
       "kind": "LinkedField",
       "name": "incomeBreakdown",
       "plural": false,
-      "selections": (v0/*: any*/),
+      "selections": (v0/*:: as any*/),
       "storageKey": null
     },
     {
@@ -105,7 +104,7 @@ return {
       "kind": "LinkedField",
       "name": "expensesBreakdown",
       "plural": false,
-      "selections": (v0/*: any*/),
+      "selections": (v0/*:: as any*/),
       "storageKey": null
     }
   ],

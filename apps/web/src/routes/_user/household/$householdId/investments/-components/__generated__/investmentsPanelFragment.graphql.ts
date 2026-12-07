@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<012ff15c90cd2bf4f86598e80f6503e1>>
+ * @generated SignedSource<<61145212e6fd064d228f1c8fa81554be>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -89,7 +88,7 @@ return {
         "count": "count",
         "cursor": "cursor",
         "direction": "forward",
-        "path": (v0/*: any*/)
+        "path": (v0/*:: as any*/)
       }
     ],
     "refetch": {
@@ -99,7 +98,7 @@ return {
           "cursor": "cursor"
         },
         "backward": null,
-        "path": (v0/*: any*/)
+        "path": (v0/*:: as any*/)
       },
       "fragmentPathInResult": [
         "node"
@@ -161,8 +160,8 @@ return {
               "name": "node",
               "plural": false,
               "selections": [
-                (v1/*: any*/),
-                (v2/*: any*/),
+                (v1/*:: as any*/),
+                (v2/*:: as any*/),
                 {
                   "alias": null,
                   "args": null,
@@ -207,7 +206,7 @@ return {
                       "name": "user",
                       "plural": false,
                       "selections": [
-                        (v2/*: any*/),
+                        (v2/*:: as any*/),
                         {
                           "alias": null,
                           "args": null,
@@ -218,8 +217,8 @@ return {
                       ],
                       "storageKey": null
                     },
-                    (v2/*: any*/),
-                    (v1/*: any*/),
+                    (v2/*:: as any*/),
+                    (v1/*:: as any*/),
                     {
                       "alias": null,
                       "args": null,
@@ -306,7 +305,7 @@ return {
       ],
       "storageKey": null
     },
-    (v1/*: any*/)
+    (v1/*:: as any*/)
   ],
   "type": "Household",
   "abstractKey": null

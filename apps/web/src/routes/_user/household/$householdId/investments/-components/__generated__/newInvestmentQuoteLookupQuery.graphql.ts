@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<34c3558849f86441860d16bed6d4bbd0>>
+ * @generated SignedSource<<bd0a17d1acb4afa7655dc9b5c3d98638>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -97,12 +96,12 @@ v4 = [
     "selections": [
       {
         "alias": null,
-        "args": (v2/*: any*/),
+        "args": (v2/*:: as any*/),
         "concreteType": "StockQuoteResult",
         "kind": "LinkedField",
         "name": "stockQuote",
         "plural": false,
-        "selections": (v3/*: any*/),
+        "selections": (v3/*:: as any*/),
         "storageKey": null
       }
     ]
@@ -114,12 +113,12 @@ v4 = [
     "selections": [
       {
         "alias": null,
-        "args": (v2/*: any*/),
+        "args": (v2/*:: as any*/),
         "concreteType": "CryptoQuoteResult",
         "kind": "LinkedField",
         "name": "cryptoQuote",
         "plural": false,
-        "selections": (v3/*: any*/),
+        "selections": (v3/*:: as any*/),
         "storageKey": null
       }
     ]
@@ -128,25 +127,25 @@ v4 = [
 return {
   "fragment": {
     "argumentDefinitions": [
-      (v0/*: any*/),
-      (v1/*: any*/)
+      (v0/*:: as any*/),
+      (v1/*:: as any*/)
     ],
     "kind": "Fragment",
     "metadata": null,
     "name": "newInvestmentQuoteLookupQuery",
-    "selections": (v4/*: any*/),
+    "selections": (v4/*:: as any*/),
     "type": "Query",
     "abstractKey": null
   },
   "kind": "Request",
   "operation": {
     "argumentDefinitions": [
-      (v1/*: any*/),
-      (v0/*: any*/)
+      (v1/*:: as any*/),
+      (v0/*:: as any*/)
     ],
     "kind": "Operation",
     "name": "newInvestmentQuoteLookupQuery",
-    "selections": (v4/*: any*/)
+    "selections": (v4/*:: as any*/)
   },
   "params": {
     "cacheID": "bd0a96973d4dceaf936b6d49454c8830",

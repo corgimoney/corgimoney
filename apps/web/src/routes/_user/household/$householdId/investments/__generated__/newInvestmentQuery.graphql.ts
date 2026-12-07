@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<4a087412d3096345f4243a69a716dec0>>
+ * @generated SignedSource<<9358475a6023bce61190ee5ecc7fe979>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -75,7 +74,7 @@ v4 = [
     "name": "exchange",
     "storageKey": null
   },
-  (v2/*: any*/),
+  (v2/*:: as any*/),
   {
     "alias": null,
     "args": null,
@@ -86,7 +85,7 @@ v4 = [
 ];
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "newInvestmentQuery",
@@ -129,7 +128,7 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Operation",
     "name": "newInvestmentQuery",
     "selections": [
@@ -182,7 +181,7 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v1/*: any*/),
+                      (v1/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -190,7 +189,7 @@ return {
                         "name": "type",
                         "storageKey": null
                       },
-                      (v2/*: any*/),
+                      (v2/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -220,7 +219,7 @@ return {
                             "name": "code",
                             "storageKey": null
                           },
-                          (v1/*: any*/)
+                          (v1/*:: as any*/)
                         ],
                         "storageKey": null
                       },
@@ -232,7 +231,7 @@ return {
                         "name": "user",
                         "plural": false,
                         "selections": [
-                          (v2/*: any*/),
+                          (v2/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -240,7 +239,7 @@ return {
                             "name": "isSynthetic",
                             "storageKey": null
                           },
-                          (v1/*: any*/)
+                          (v1/*:: as any*/)
                         ],
                         "storageKey": null
                       }
@@ -253,28 +252,28 @@ return {
             ],
             "storageKey": null
           },
-          (v1/*: any*/)
+          (v1/*:: as any*/)
         ],
         "storageKey": null
       },
       {
         "alias": null,
-        "args": (v3/*: any*/),
+        "args": (v3/*:: as any*/),
         "concreteType": "StockQuoteResult",
         "kind": "LinkedField",
         "name": "stockQuote",
         "plural": false,
-        "selections": (v4/*: any*/),
+        "selections": (v4/*:: as any*/),
         "storageKey": "stockQuote(symbol:\"\")"
       },
       {
         "alias": null,
-        "args": (v3/*: any*/),
+        "args": (v3/*:: as any*/),
         "concreteType": "CryptoQuoteResult",
         "kind": "LinkedField",
         "name": "cryptoQuote",
         "plural": false,
-        "selections": (v4/*: any*/),
+        "selections": (v4/*:: as any*/),
         "storageKey": "cryptoQuote(symbol:\"\")"
       }
     ]

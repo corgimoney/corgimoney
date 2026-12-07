@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<a3b3ab8d2c74941a2f34f53544766345>>
+ * @generated SignedSource<<2e09b26b4552a52582906b4071a06c6e>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -1371,11 +1370,11 @@ v5 = {
   "variableName": "where"
 },
 v6 = [
-  (v5/*: any*/)
+  (v5/*:: as any*/)
 ],
 v7 = {
   "alias": "filteredTransactions",
-  "args": (v6/*: any*/),
+  "args": (v6/*:: as any*/),
   "concreteType": "TransactionConnection",
   "kind": "LinkedField",
   "name": "transactions",
@@ -1406,8 +1405,8 @@ v9 = {
   "storageKey": null
 },
 v10 = [
-  (v3/*: any*/),
-  (v9/*: any*/)
+  (v3/*:: as any*/),
+  (v9/*:: as any*/)
 ],
 v11 = {
   "alias": null,
@@ -1417,8 +1416,8 @@ v11 = {
   "name": "householdCurrency",
   "plural": false,
   "selections": [
-    (v4/*: any*/),
-    (v9/*: any*/)
+    (v4/*:: as any*/),
+    (v9/*:: as any*/)
   ],
   "storageKey": null
 },
@@ -1436,7 +1435,7 @@ v12 = [
       "field": "DATETIME"
     }
   },
-  (v5/*: any*/)
+  (v5/*:: as any*/)
 ],
 v13 = {
   "alias": null,
@@ -1454,14 +1453,14 @@ v14 = {
 };
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "AccountIdTransactionsQuery",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v1/*:: as any*/),
         "concreteType": null,
         "kind": "LinkedField",
         "name": "node",
@@ -1470,8 +1469,8 @@ return {
           {
             "kind": "InlineFragment",
             "selections": [
-              (v2/*: any*/),
-              (v3/*: any*/),
+              (v2/*:: as any*/),
+              (v3/*:: as any*/),
               {
                 "alias": null,
                 "args": null,
@@ -1480,7 +1479,7 @@ return {
                 "name": "user",
                 "plural": false,
                 "selections": [
-                  (v3/*: any*/)
+                  (v3/*:: as any*/)
                 ],
                 "storageKey": null
               },
@@ -1492,7 +1491,7 @@ return {
                 "name": "householdCurrency",
                 "plural": false,
                 "selections": [
-                  (v4/*: any*/)
+                  (v4/*:: as any*/)
                 ],
                 "storageKey": null
               }
@@ -1511,9 +1510,9 @@ return {
         "name": "household",
         "plural": false,
         "selections": [
-          (v7/*: any*/),
+          (v7/*:: as any*/),
           {
-            "args": (v6/*: any*/),
+            "args": (v6/*:: as any*/),
             "kind": "FragmentSpread",
             "name": "transactionsListFragment"
           }
@@ -1526,24 +1525,24 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Operation",
     "name": "AccountIdTransactionsQuery",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v1/*:: as any*/),
         "concreteType": null,
         "kind": "LinkedField",
         "name": "node",
         "plural": false,
         "selections": [
-          (v8/*: any*/),
+          (v8/*:: as any*/),
           {
             "kind": "InlineFragment",
             "selections": [
-              (v2/*: any*/),
-              (v3/*: any*/),
+              (v2/*:: as any*/),
+              (v3/*:: as any*/),
               {
                 "alias": null,
                 "args": null,
@@ -1551,15 +1550,15 @@ return {
                 "kind": "LinkedField",
                 "name": "user",
                 "plural": false,
-                "selections": (v10/*: any*/),
+                "selections": (v10/*:: as any*/),
                 "storageKey": null
               },
-              (v11/*: any*/)
+              (v11/*:: as any*/)
             ],
             "type": "Account",
             "abstractKey": null
           },
-          (v9/*: any*/)
+          (v9/*:: as any*/)
         ],
         "storageKey": null
       },
@@ -1571,11 +1570,11 @@ return {
         "name": "household",
         "plural": false,
         "selections": [
-          (v7/*: any*/),
-          (v9/*: any*/),
+          (v7/*:: as any*/),
+          (v9/*:: as any*/),
           {
             "alias": null,
-            "args": (v12/*: any*/),
+            "args": (v12/*:: as any*/),
             "concreteType": "TransactionConnection",
             "kind": "LinkedField",
             "name": "transactions",
@@ -1597,7 +1596,7 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v9/*: any*/),
+                      (v9/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -1620,10 +1619,10 @@ return {
                         "name": "category",
                         "plural": false,
                         "selections": [
-                          (v2/*: any*/),
-                          (v9/*: any*/),
-                          (v3/*: any*/),
-                          (v13/*: any*/)
+                          (v2/*:: as any*/),
+                          (v9/*:: as any*/),
+                          (v3/*:: as any*/),
+                          (v13/*:: as any*/)
                         ],
                         "storageKey": null
                       },
@@ -1635,7 +1634,7 @@ return {
                         "name": "transactionEntries",
                         "plural": true,
                         "selections": [
-                          (v14/*: any*/),
+                          (v14/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -1652,17 +1651,17 @@ return {
                                 "name": "user",
                                 "plural": false,
                                 "selections": [
-                                  (v9/*: any*/)
+                                  (v9/*:: as any*/)
                                 ],
                                 "storageKey": null
                               },
-                              (v11/*: any*/),
-                              (v9/*: any*/),
-                              (v3/*: any*/)
+                              (v11/*:: as any*/),
+                              (v9/*:: as any*/),
+                              (v3/*:: as any*/)
                             ],
                             "storageKey": null
                           },
-                          (v9/*: any*/)
+                          (v9/*:: as any*/)
                         ],
                         "storageKey": null
                       },
@@ -1681,9 +1680,9 @@ return {
                         "name": "merchant",
                         "plural": false,
                         "selections": [
-                          (v9/*: any*/),
-                          (v3/*: any*/),
-                          (v13/*: any*/)
+                          (v9/*:: as any*/),
+                          (v3/*:: as any*/),
+                          (v13/*:: as any*/)
                         ],
                         "storageKey": null
                       },
@@ -1695,8 +1694,8 @@ return {
                         "name": "investmentLots",
                         "plural": true,
                         "selections": [
-                          (v9/*: any*/),
-                          (v14/*: any*/),
+                          (v9/*:: as any*/),
+                          (v14/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -1712,7 +1711,7 @@ return {
                             "name": "investment",
                             "plural": false,
                             "selections": [
-                              (v3/*: any*/),
+                              (v3/*:: as any*/),
                               {
                                 "alias": null,
                                 "args": null,
@@ -1720,7 +1719,7 @@ return {
                                 "name": "symbol",
                                 "storageKey": null
                               },
-                              (v2/*: any*/),
+                              (v2/*:: as any*/),
                               {
                                 "alias": null,
                                 "args": null,
@@ -1728,18 +1727,18 @@ return {
                                 "kind": "LinkedField",
                                 "name": "account",
                                 "plural": false,
-                                "selections": (v10/*: any*/),
+                                "selections": (v10/*:: as any*/),
                                 "storageKey": null
                               },
-                              (v11/*: any*/),
-                              (v9/*: any*/)
+                              (v11/*:: as any*/),
+                              (v9/*:: as any*/)
                             ],
                             "storageKey": null
                           }
                         ],
                         "storageKey": null
                       },
-                      (v8/*: any*/)
+                      (v8/*:: as any*/)
                     ],
                     "storageKey": null
                   },
@@ -1795,7 +1794,7 @@ return {
           },
           {
             "alias": null,
-            "args": (v12/*: any*/),
+            "args": (v12/*:: as any*/),
             "filters": [
               "where",
               "orderBy"

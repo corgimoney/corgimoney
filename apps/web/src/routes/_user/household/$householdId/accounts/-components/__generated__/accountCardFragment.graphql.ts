@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<8eecdf661d0436c1739aef3b4061c28d>>
+ * @generated SignedSource<<adf4567f8654e4267727708dfcb2d55d>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -56,7 +55,7 @@ return {
       "name": "id",
       "storageKey": null
     },
-    (v0/*: any*/),
+    (v0/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -115,7 +114,7 @@ return {
       "name": "user",
       "plural": false,
       "selections": [
-        (v0/*: any*/),
+        (v0/*:: as any*/),
         {
           "alias": null,
           "args": null,

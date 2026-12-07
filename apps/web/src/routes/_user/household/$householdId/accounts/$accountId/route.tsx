@@ -61,7 +61,7 @@ export const Route = createFileRoute(
 const RouteAccountIdQuery = graphql`
   query routeAccountIdQuery($id: ID!) {
     node(id: $id) {
-      ... on Account {
+      ... on Account @alias(as: "account") {
         ...accountCardFragment
         ...routeAccountIdFragment
       }
@@ -114,11 +114,12 @@ function RouteComponent() {
     ).subscribe({})
   })
 
-  invariant(data.node, t`Account not found`)
+  const account = data.node?.account
+  invariant(account, t`Account not found`)
 
   const accountData = useFragment<routeAccountIdFragment$key>(
     RouteAccountIdFragment,
-    data.node,
+    account,
   )
 
   const handleEdit = () => {
@@ -207,7 +208,7 @@ function RouteComponent() {
           </Stack>
           {!isEditing && (
             <>
-              <AccountCard fragmentRef={data.node} />
+              <AccountCard fragmentRef={account} />
               <Divider />
             </>
           )}

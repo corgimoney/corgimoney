@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<daba43db7d9a83deabeae7308da7833c>>
+ * @generated SignedSource<<a3f054f9ded77e5a3399e823420cc70d>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -1324,7 +1323,7 @@ v1 = {
   "variableName": "where"
 },
 v2 = [
-  (v1/*: any*/)
+  (v1/*:: as any*/)
 ],
 v3 = {
   "alias": null,
@@ -1347,7 +1346,7 @@ v4 = [
       "field": "DATETIME"
     }
   },
-  (v1/*: any*/)
+  (v1/*:: as any*/)
 ],
 v5 = {
   "alias": null,
@@ -1392,13 +1391,13 @@ v9 = {
       "name": "code",
       "storageKey": null
     },
-    (v3/*: any*/)
+    (v3/*:: as any*/)
   ],
   "storageKey": null
 };
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "transactionsQuery",
@@ -1412,7 +1411,7 @@ return {
         "plural": false,
         "selections": [
           {
-            "args": (v2/*: any*/),
+            "args": (v2/*:: as any*/),
             "kind": "FragmentSpread",
             "name": "transactionsPanelFragment"
           }
@@ -1425,7 +1424,7 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Operation",
     "name": "transactionsQuery",
     "selections": [
@@ -1439,7 +1438,7 @@ return {
         "selections": [
           {
             "alias": "filteredTransactions",
-            "args": (v2/*: any*/),
+            "args": (v2/*:: as any*/),
             "concreteType": "TransactionConnection",
             "kind": "LinkedField",
             "name": "transactions",
@@ -1455,10 +1454,10 @@ return {
             ],
             "storageKey": null
           },
-          (v3/*: any*/),
+          (v3/*:: as any*/),
           {
             "alias": null,
-            "args": (v4/*: any*/),
+            "args": (v4/*:: as any*/),
             "concreteType": "TransactionConnection",
             "kind": "LinkedField",
             "name": "transactions",
@@ -1480,7 +1479,7 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v3/*: any*/),
+                      (v3/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -1503,10 +1502,10 @@ return {
                         "name": "category",
                         "plural": false,
                         "selections": [
-                          (v5/*: any*/),
-                          (v3/*: any*/),
-                          (v6/*: any*/),
-                          (v7/*: any*/)
+                          (v5/*:: as any*/),
+                          (v3/*:: as any*/),
+                          (v6/*:: as any*/),
+                          (v7/*:: as any*/)
                         ],
                         "storageKey": null
                       },
@@ -1518,7 +1517,7 @@ return {
                         "name": "transactionEntries",
                         "plural": true,
                         "selections": [
-                          (v8/*: any*/),
+                          (v8/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -1535,17 +1534,17 @@ return {
                                 "name": "user",
                                 "plural": false,
                                 "selections": [
-                                  (v3/*: any*/)
+                                  (v3/*:: as any*/)
                                 ],
                                 "storageKey": null
                               },
-                              (v9/*: any*/),
-                              (v3/*: any*/),
-                              (v6/*: any*/)
+                              (v9/*:: as any*/),
+                              (v3/*:: as any*/),
+                              (v6/*:: as any*/)
                             ],
                             "storageKey": null
                           },
-                          (v3/*: any*/)
+                          (v3/*:: as any*/)
                         ],
                         "storageKey": null
                       },
@@ -1564,9 +1563,9 @@ return {
                         "name": "merchant",
                         "plural": false,
                         "selections": [
-                          (v3/*: any*/),
-                          (v6/*: any*/),
-                          (v7/*: any*/)
+                          (v3/*:: as any*/),
+                          (v6/*:: as any*/),
+                          (v7/*:: as any*/)
                         ],
                         "storageKey": null
                       },
@@ -1578,8 +1577,8 @@ return {
                         "name": "investmentLots",
                         "plural": true,
                         "selections": [
-                          (v3/*: any*/),
-                          (v8/*: any*/),
+                          (v3/*:: as any*/),
+                          (v8/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -1595,7 +1594,7 @@ return {
                             "name": "investment",
                             "plural": false,
                             "selections": [
-                              (v6/*: any*/),
+                              (v6/*:: as any*/),
                               {
                                 "alias": null,
                                 "args": null,
@@ -1603,7 +1602,7 @@ return {
                                 "name": "symbol",
                                 "storageKey": null
                               },
-                              (v5/*: any*/),
+                              (v5/*:: as any*/),
                               {
                                 "alias": null,
                                 "args": null,
@@ -1612,13 +1611,13 @@ return {
                                 "name": "account",
                                 "plural": false,
                                 "selections": [
-                                  (v6/*: any*/),
-                                  (v3/*: any*/)
+                                  (v6/*:: as any*/),
+                                  (v3/*:: as any*/)
                                 ],
                                 "storageKey": null
                               },
-                              (v9/*: any*/),
-                              (v3/*: any*/)
+                              (v9/*:: as any*/),
+                              (v3/*:: as any*/)
                             ],
                             "storageKey": null
                           }
@@ -1687,7 +1686,7 @@ return {
           },
           {
             "alias": null,
-            "args": (v4/*: any*/),
+            "args": (v4/*:: as any*/),
             "filters": [
               "where",
               "orderBy"

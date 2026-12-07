@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<95cdfcd4737c8c6e6beee25eac848bf2>>
+ * @generated SignedSource<<775364b9a4cab2239f8beae7838e603d>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -45,7 +44,7 @@ return {
   "metadata": null,
   "name": "editSubscriptionFragment",
   "selections": [
-    (v0/*: any*/),
+    (v0/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -96,7 +95,7 @@ return {
       "name": "householdCurrency",
       "plural": false,
       "selections": [
-        (v0/*: any*/),
+        (v0/*:: as any*/),
         {
           "alias": null,
           "args": null,

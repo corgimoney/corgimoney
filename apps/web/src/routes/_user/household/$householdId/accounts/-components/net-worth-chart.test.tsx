@@ -239,7 +239,9 @@ it('keeps the chart loading local and preserves all layout slots for empty histo
   const loading = heading.closest('[data-chart-layout]')!
   expect(loading.getAttribute('aria-busy')).toBe('true')
   expect(
-    screen.getByRole('button', { name: 'Property' }).hasAttribute('disabled'),
+    screen
+      .getByRole('button', { name: 'Property' })
+      .getAttribute('aria-disabled') === 'true',
   ).toBe(true)
   const slots = ['plot', 'controls', 'stats', 'older']
   for (const slot of slots)
@@ -256,7 +258,9 @@ it('keeps the chart loading local and preserves all layout slots for empty histo
   for (const slot of slots)
     expect(loaded.querySelector(`[data-chart-${slot}]`)).not.toBeNull()
   expect(
-    screen.getByRole('button', { name: 'Property' }).hasAttribute('disabled'),
+    screen
+      .getByRole('button', { name: 'Property' })
+      .getAttribute('aria-disabled') === 'true',
   ).toBe(false)
 })
 

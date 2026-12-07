@@ -1,5 +1,5 @@
 import { useLogTransaction } from '@/hooks/use-log-transaction'
-import { useHotkeySequence } from '@tanstack/react-hotkeys'
+import { useHotkey } from '@tanstack/react-hotkeys'
 import { useNavigate } from '@tanstack/react-router'
 import { identity } from 'lodash-es'
 
@@ -7,31 +7,31 @@ const Hotkeys = () => {
   const navigate = useNavigate()
   const { open } = useLogTransaction()
 
-  useHotkeySequence(['N', 'E'], () => {
+  useHotkey(['N', 'E'], () => {
     open('expense')
   })
 
-  useHotkeySequence(['N', 'I'], () => {
+  useHotkey(['N', 'I'], () => {
     open('income')
   })
 
-  useHotkeySequence(['N', 'T'], () => {
+  useHotkey(['N', 'T'], () => {
     open('transfer')
   })
 
-  useHotkeySequence(['N', 'B'], () => {
+  useHotkey(['N', 'B'], () => {
     open('buy')
   })
 
-  useHotkeySequence(['N', 'S'], () => {
+  useHotkey(['N', 'S'], () => {
     open('sell')
   })
 
-  useHotkeySequence(['N', 'M'], () => {
+  useHotkey(['N', 'M'], () => {
     open('move')
   })
 
-  useHotkeySequence(['G', 'H'], () => {
+  useHotkey(['G', 'H'], () => {
     navigate({
       from: '/household/$householdId',
       to: '/household/$householdId/home',
@@ -39,7 +39,7 @@ const Hotkeys = () => {
     })
   })
 
-  useHotkeySequence(['G', 'T'], () => {
+  useHotkey(['G', 'T'], () => {
     navigate({
       from: '/household/$householdId',
       to: '/household/$householdId/transactions',
@@ -52,7 +52,7 @@ const Hotkeys = () => {
     })
   })
 
-  useHotkeySequence(['G', 'A'], () => {
+  useHotkey(['G', 'A'], () => {
     navigate({
       from: '/household/$householdId',
       to: '/household/$householdId/accounts',
@@ -60,7 +60,7 @@ const Hotkeys = () => {
     })
   })
 
-  useHotkeySequence(['G', 'C'], () => {
+  useHotkey(['G', 'C'], () => {
     navigate({
       from: '/household/$householdId',
       to: '/household/$householdId/categories',
@@ -68,7 +68,7 @@ const Hotkeys = () => {
     })
   })
 
-  useHotkeySequence(['G', 'I'], () => {
+  useHotkey(['G', 'I'], () => {
     navigate({
       from: '/household/$householdId',
       to: '/household/$householdId/investments',
@@ -76,7 +76,7 @@ const Hotkeys = () => {
     })
   })
 
-  useHotkeySequence(['G', 'S'], () => {
+  useHotkey(['G', 'S'], () => {
     navigate({
       from: '/household/$householdId',
       to: '/household/$householdId/subscriptions',
@@ -84,7 +84,7 @@ const Hotkeys = () => {
     })
   })
 
-  useHotkeySequence(['G', ','], () => {
+  useHotkey(['G', ','], () => {
     navigate({
       from: '/household/$householdId',
       to: '/household/$householdId/settings/general',

@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<348fc09e2c7a0f2918764b802c355d87>>
+ * @generated SignedSource<<bf2b547d16c48cb64d51fc73b365b787>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -116,7 +115,7 @@ v3 = {
   "name": "user",
   "plural": false,
   "selections": [
-    (v1/*: any*/),
+    (v1/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -149,10 +148,10 @@ v6 = {
   "name": "account",
   "plural": false,
   "selections": [
-    (v0/*: any*/),
-    (v1/*: any*/),
-    (v2/*: any*/),
-    (v4/*: any*/),
+    (v0/*:: as any*/),
+    (v1/*:: as any*/),
+    (v2/*:: as any*/),
+    (v4/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -167,7 +166,7 @@ v6 = {
       "name": "balance",
       "storageKey": null
     },
-    (v3/*: any*/),
+    (v3/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -195,7 +194,7 @@ return {
   "metadata": null,
   "name": "mobileEditTransactionFragment",
   "selections": [
-    (v0/*: any*/),
+    (v0/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -211,9 +210,9 @@ return {
       "name": "merchant",
       "plural": false,
       "selections": [
-        (v0/*: any*/),
-        (v1/*: any*/),
-        (v2/*: any*/)
+        (v0/*:: as any*/),
+        (v1/*:: as any*/),
+        (v2/*:: as any*/)
       ],
       "storageKey": null
     },
@@ -238,7 +237,7 @@ return {
       "name": "pending",
       "storageKey": null
     },
-    (v3/*: any*/),
+    (v3/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -247,10 +246,10 @@ return {
       "name": "category",
       "plural": false,
       "selections": [
-        (v0/*: any*/),
-        (v1/*: any*/),
-        (v4/*: any*/),
-        (v2/*: any*/)
+        (v0/*:: as any*/),
+        (v1/*:: as any*/),
+        (v4/*:: as any*/),
+        (v2/*:: as any*/)
       ],
       "storageKey": null
     },
@@ -262,9 +261,9 @@ return {
       "name": "transactionEntries",
       "plural": true,
       "selections": [
-        (v0/*: any*/),
-        (v5/*: any*/),
-        (v6/*: any*/)
+        (v0/*:: as any*/),
+        (v5/*:: as any*/),
+        (v6/*:: as any*/)
       ],
       "storageKey": null
     },
@@ -276,8 +275,8 @@ return {
       "name": "investmentLots",
       "plural": true,
       "selections": [
-        (v0/*: any*/),
-        (v5/*: any*/),
+        (v0/*:: as any*/),
+        (v5/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -293,8 +292,8 @@ return {
           "name": "investment",
           "plural": false,
           "selections": [
-            (v0/*: any*/),
-            (v1/*: any*/),
+            (v0/*:: as any*/),
+            (v1/*:: as any*/),
             {
               "alias": null,
               "args": null,
@@ -302,8 +301,8 @@ return {
               "name": "symbol",
               "storageKey": null
             },
-            (v4/*: any*/),
-            (v6/*: any*/)
+            (v4/*:: as any*/),
+            (v6/*:: as any*/)
           ],
           "storageKey": null
         }

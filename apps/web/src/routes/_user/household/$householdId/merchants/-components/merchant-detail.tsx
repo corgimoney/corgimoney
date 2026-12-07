@@ -95,7 +95,7 @@ export function MerchantDetail({
   queryRef: PreloadedQuery<merchantDetailQuery>
 }) {
   const { t } = useLingui()
-  const data = usePreloadedQuery(query, queryRef)
+  const data = usePreloadedQuery<merchantDetailQuery>(query, queryRef)
   const goBack = useBackNavigation()
   const navigate = useNavigate()
   const [editing, setEditing] = useState(false)

@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<481cc253036bab364ead1e69d59c0882>>
+ * @generated SignedSource<<f8c10961418a69233d2d332064678a02>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -76,7 +75,7 @@ return {
         "name": "household",
         "plural": false,
         "selections": [
-          (v0/*: any*/),
+          (v0/*:: as any*/),
           {
             "alias": null,
             "args": null,
@@ -117,11 +116,11 @@ return {
             "name": "user",
             "plural": false,
             "selections": [
-              (v0/*: any*/)
+              (v0/*:: as any*/)
             ],
             "storageKey": null
           },
-          (v0/*: any*/)
+          (v0/*:: as any*/)
         ],
         "storageKey": null
       }

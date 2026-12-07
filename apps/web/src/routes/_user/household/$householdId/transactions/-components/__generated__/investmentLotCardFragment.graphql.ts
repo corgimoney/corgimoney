@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<2b19124d1272dae73a3583b13a32326d>>
+ * @generated SignedSource<<a214946235f5cbd66c59c8965216cd25>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -57,7 +56,7 @@ return {
   "metadata": null,
   "name": "investmentLotCardFragment",
   "selections": [
-    (v0/*: any*/),
+    (v0/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -80,7 +79,7 @@ return {
       "name": "investment",
       "plural": false,
       "selections": [
-        (v1/*: any*/),
+        (v1/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -117,7 +116,7 @@ return {
       "name": "transaction",
       "plural": false,
       "selections": [
-        (v0/*: any*/),
+        (v0/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -133,7 +132,7 @@ return {
           "name": "category",
           "plural": false,
           "selections": [
-            (v1/*: any*/)
+            (v1/*:: as any*/)
           ],
           "storageKey": null
         },

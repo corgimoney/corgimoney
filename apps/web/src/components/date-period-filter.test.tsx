@@ -134,7 +134,7 @@ it('shows months January to December with future months disabled and stops forwa
   expect(
     screen
       .getByRole('button', { name: 'Next period' })
-      .hasAttribute('disabled'),
+      .getAttribute('aria-disabled') === 'true',
   ).toBe(true)
   fireEvent.click(screen.getByRole('button', { name: 'November 2026' }))
   fireEvent.click(screen.getByRole('menuitem', { name: 'Month' }))
@@ -158,7 +158,7 @@ it('shows months January to December with future months disabled and stops forwa
   expect(
     screen
       .getByRole('button', { name: 'December 2026' })
-      .hasAttribute('disabled'),
+      .getAttribute('aria-disabled') === 'true',
   ).toBe(true)
 })
 

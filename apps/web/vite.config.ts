@@ -3,7 +3,8 @@ import { defineConfig } from 'vitest/config'
 import { lingui } from '@lingui/vite-plugin'
 import { devtools } from '@tanstack/devtools-vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
-import viteReact from '@vitejs/plugin-react'
+import viteReact, { reactCompilerPreset } from '@vitejs/plugin-react'
+import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 import relay from 'vite-plugin-relay'
 
@@ -44,13 +45,10 @@ const config = defineConfig({
       autoCodeSplitting: true,
       routeFileIgnorePattern: '^(__generated__|-)',
     }),
-    viteReact({
-      babel: {
-        plugins: [
-          '@lingui/babel-plugin-lingui-macro',
-          'babel-plugin-react-compiler',
-        ],
-      },
+    viteReact(),
+    babel({
+      plugins: ['@lingui/babel-plugin-lingui-macro'],
+      presets: [reactCompilerPreset()],
     }),
   ],
 })

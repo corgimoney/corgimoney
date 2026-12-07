@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<5c1e2391b3f216b54f4c0300a295c2e6>>
+ * @generated SignedSource<<db35e3d0bf8740031f006f61f2ecc309>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -77,7 +76,7 @@ return {
         "name": "household",
         "plural": false,
         "selections": [
-          (v0/*: any*/),
+          (v0/*:: as any*/),
           {
             "alias": null,
             "args": null,
@@ -86,7 +85,7 @@ return {
             "name": "userHouseholds",
             "plural": true,
             "selections": [
-              (v0/*: any*/),
+              (v0/*:: as any*/),
               {
                 "alias": null,
                 "args": null,
@@ -102,8 +101,8 @@ return {
                 "name": "householdCurrency",
                 "plural": false,
                 "selections": [
-                  (v1/*: any*/),
-                  (v0/*: any*/)
+                  (v1/*:: as any*/),
+                  (v0/*:: as any*/)
                 ],
                 "storageKey": null
               },
@@ -115,7 +114,7 @@ return {
                 "name": "user",
                 "plural": false,
                 "selections": [
-                  (v0/*: any*/),
+                  (v0/*:: as any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -151,8 +150,8 @@ return {
             "name": "householdCurrencies",
             "plural": true,
             "selections": [
-              (v0/*: any*/),
-              (v1/*: any*/)
+              (v0/*:: as any*/),
+              (v1/*:: as any*/)
             ],
             "storageKey": null
           }

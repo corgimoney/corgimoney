@@ -158,9 +158,12 @@ it('saves the live calculation once and closes only after confirmed success', as
   ).toEqual({ amount: '-5.00', accountID: 'account' })
   expect(mocks.close).not.toHaveBeenCalled()
   expect(
-    (screen.getByRole('button', { name: 'Save again' }) as HTMLButtonElement)
-      .disabled,
+    (
+      screen.getByRole('button', { name: 'Save again' }) as HTMLButtonElement
+    ).getAttribute('aria-disabled') === 'true',
   ).toBe(true)
+  fireEvent.click(screen.getByRole('button', { name: 'Save again' }))
+  expect(mocks.commit).toHaveBeenCalledTimes(1)
   finish(success)
   await waitFor(() => expect(mocks.close).toHaveBeenCalledTimes(1))
 })

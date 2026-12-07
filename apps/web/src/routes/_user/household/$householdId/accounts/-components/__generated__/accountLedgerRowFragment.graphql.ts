@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<7c9d33cab29c350eb16e6c7b8807b194>>
+ * @generated SignedSource<<db148d88a94dd89fbaa66f51027fb4d0>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -103,7 +102,7 @@ v5 = {
   "kind": "LinkedField",
   "name": "householdCurrency",
   "plural": false,
-  "selections": (v4/*: any*/),
+  "selections": (v4/*:: as any*/),
   "storageKey": null
 };
 return {
@@ -112,9 +111,9 @@ return {
   "metadata": null,
   "name": "accountLedgerRowFragment",
   "selections": [
-    (v0/*: any*/),
-    (v1/*: any*/),
-    (v2/*: any*/),
+    (v0/*:: as any*/),
+    (v1/*:: as any*/),
+    (v2/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -122,7 +121,7 @@ return {
       "name": "icon",
       "storageKey": null
     },
-    (v3/*: any*/),
+    (v3/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -138,9 +137,9 @@ return {
       "name": "investments",
       "plural": true,
       "selections": [
-        (v0/*: any*/),
-        (v1/*: any*/),
-        (v2/*: any*/),
+        (v0/*:: as any*/),
+        (v1/*:: as any*/),
+        (v2/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -155,8 +154,8 @@ return {
           "name": "amount",
           "storageKey": null
         },
-        (v3/*: any*/),
-        (v5/*: any*/)
+        (v3/*:: as any*/),
+        (v5/*:: as any*/)
       ],
       "storageKey": null
     },
@@ -190,7 +189,7 @@ return {
               "kind": "LinkedField",
               "name": "fromCurrency",
               "plural": false,
-              "selections": (v4/*: any*/),
+              "selections": (v4/*:: as any*/),
               "storageKey": null
             },
             {
@@ -200,7 +199,7 @@ return {
               "kind": "LinkedField",
               "name": "toCurrency",
               "plural": false,
-              "selections": (v4/*: any*/),
+              "selections": (v4/*:: as any*/),
               "storageKey": null
             }
           ],
@@ -227,7 +226,7 @@ return {
       ],
       "storageKey": null
     },
-    (v5/*: any*/),
+    (v5/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -236,7 +235,7 @@ return {
       "name": "user",
       "plural": false,
       "selections": [
-        (v1/*: any*/),
+        (v1/*:: as any*/),
         {
           "alias": null,
           "args": null,

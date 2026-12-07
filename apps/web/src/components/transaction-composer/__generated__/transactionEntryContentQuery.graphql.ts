@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<19f7ea921f99875cf4bbb99e7f332349>>
+ * @generated SignedSource<<255a276b32c6388c7cd4b29a0c8284a5>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -74,13 +73,13 @@ v5 = {
       "name": "datetime",
       "storageKey": null
     },
-    (v1/*: any*/)
+    (v1/*:: as any*/)
   ],
   "storageKey": null
 };
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "transactionEntryContentQuery",
@@ -113,7 +112,7 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Operation",
     "name": "transactionEntryContentQuery",
     "selections": [
@@ -166,10 +165,10 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v1/*: any*/),
-                      (v2/*: any*/),
-                      (v3/*: any*/),
-                      (v4/*: any*/),
+                      (v1/*:: as any*/),
+                      (v2/*:: as any*/),
+                      (v3/*:: as any*/),
+                      (v4/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -185,7 +184,7 @@ return {
                         "name": "user",
                         "plural": false,
                         "selections": [
-                          (v3/*: any*/),
+                          (v3/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -193,7 +192,7 @@ return {
                             "name": "isSynthetic",
                             "storageKey": null
                           },
-                          (v1/*: any*/)
+                          (v1/*:: as any*/)
                         ],
                         "storageKey": null
                       },
@@ -212,11 +211,11 @@ return {
                             "name": "code",
                             "storageKey": null
                           },
-                          (v1/*: any*/)
+                          (v1/*:: as any*/)
                         ],
                         "storageKey": null
                       },
-                      (v5/*: any*/),
+                      (v5/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -232,8 +231,8 @@ return {
                             "name": "archived",
                             "storageKey": null
                           },
-                          (v1/*: any*/),
-                          (v3/*: any*/),
+                          (v1/*:: as any*/),
+                          (v3/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -241,7 +240,7 @@ return {
                             "name": "symbol",
                             "storageKey": null
                           },
-                          (v2/*: any*/),
+                          (v2/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -249,7 +248,7 @@ return {
                             "name": "amount",
                             "storageKey": null
                           },
-                          (v5/*: any*/)
+                          (v5/*:: as any*/)
                         ],
                         "storageKey": null
                       },
@@ -293,10 +292,10 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v1/*: any*/),
-                      (v2/*: any*/),
-                      (v3/*: any*/),
-                      (v4/*: any*/)
+                      (v1/*:: as any*/),
+                      (v2/*:: as any*/),
+                      (v3/*:: as any*/),
+                      (v4/*:: as any*/)
                     ],
                     "storageKey": null
                   }
@@ -306,7 +305,7 @@ return {
             ],
             "storageKey": null
           },
-          (v1/*: any*/)
+          (v1/*:: as any*/)
         ],
         "storageKey": null
       }

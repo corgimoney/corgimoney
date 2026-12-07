@@ -34,7 +34,7 @@ export const Route = createFileRoute(
 const subscriptionIdQuery = graphql`
   query SubscriptionIdQuery($id: ID!) {
     node(id: $id) {
-      ... on RecurringSubscription {
+      ... on RecurringSubscription @alias(as: "subscription") {
         id
         ...editSubscriptionFragment
       }
@@ -63,7 +63,8 @@ function RouteComponent() {
 
   const goBack = useBackNavigation()
 
-  invariant(data.node, t`Subscription not found`)
+  const subscription = data.node?.subscription
+  invariant(subscription, t`Subscription not found`)
 
   return (
     <Stack direction="vertical" gap={4}>
@@ -84,7 +85,7 @@ function RouteComponent() {
         </Button>
       </Stack>
       <Stack direction="vertical" gap={4} className="max-w-2xl">
-        <EditSubscription key={data.node.id} fragmentRef={data.node} />
+        <EditSubscription key={subscription.id} fragmentRef={subscription} />
       </Stack>
     </Stack>
   )

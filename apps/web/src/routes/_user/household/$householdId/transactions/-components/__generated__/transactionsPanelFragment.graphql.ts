@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<4a1417064b9a7de6dbaea2c178ebbc27>>
+ * @generated SignedSource<<620f3cc6d4c6a6c70cff0a1d5471d42e>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -59,7 +58,7 @@ return {
   "selections": [
     {
       "alias": "filteredTransactions",
-      "args": (v0/*: any*/),
+      "args": (v0/*:: as any*/),
       "concreteType": "TransactionConnection",
       "kind": "LinkedField",
       "name": "transactions",
@@ -76,7 +75,7 @@ return {
       "storageKey": null
     },
     {
-      "args": (v0/*: any*/),
+      "args": (v0/*:: as any*/),
       "kind": "FragmentSpread",
       "name": "transactionsListFragment"
     },

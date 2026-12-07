@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<78784e813bd6787fcb238d6fa10b898d>>
+ * @generated SignedSource<<66d52366e74c94dc72a8dff913b89d84>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -112,7 +111,7 @@ v6 = {
   "name": "user",
   "plural": false,
   "selections": [
-    (v2/*: any*/),
+    (v2/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -131,7 +130,7 @@ return {
   "selections": [
     {
       "alias": null,
-      "args": (v0/*: any*/),
+      "args": (v0/*:: as any*/),
       "concreteType": "InvestmentConnection",
       "kind": "LinkedField",
       "name": "investments",
@@ -153,8 +152,8 @@ return {
               "name": "node",
               "plural": false,
               "selections": [
-                (v1/*: any*/),
-                (v2/*: any*/),
+                (v1/*:: as any*/),
+                (v2/*:: as any*/),
                 {
                   "alias": null,
                   "args": null,
@@ -162,8 +161,8 @@ return {
                   "name": "symbol",
                   "storageKey": null
                 },
-                (v3/*: any*/),
-                (v4/*: any*/),
+                (v3/*:: as any*/),
+                (v4/*:: as any*/),
                 {
                   "alias": null,
                   "args": null,
@@ -172,10 +171,10 @@ return {
                   "name": "account",
                   "plural": false,
                   "selections": [
-                    (v2/*: any*/),
-                    (v5/*: any*/),
-                    (v4/*: any*/),
-                    (v6/*: any*/)
+                    (v2/*:: as any*/),
+                    (v5/*:: as any*/),
+                    (v4/*:: as any*/),
+                    (v6/*:: as any*/)
                   ],
                   "storageKey": null
                 },
@@ -195,7 +194,7 @@ return {
     },
     {
       "alias": null,
-      "args": (v0/*: any*/),
+      "args": (v0/*:: as any*/),
       "concreteType": "AccountConnection",
       "kind": "LinkedField",
       "name": "accounts",
@@ -217,12 +216,12 @@ return {
               "name": "node",
               "plural": false,
               "selections": [
-                (v1/*: any*/),
-                (v2/*: any*/),
-                (v5/*: any*/),
-                (v3/*: any*/),
-                (v4/*: any*/),
-                (v6/*: any*/),
+                (v1/*:: as any*/),
+                (v2/*:: as any*/),
+                (v5/*:: as any*/),
+                (v3/*:: as any*/),
+                (v4/*:: as any*/),
+                (v6/*:: as any*/),
                 {
                   "alias": null,
                   "args": null,

@@ -51,7 +51,7 @@ it('does not carry an entered average into a different holding with the same qua
       screen.getByRole('button', {
         name: 'Confirm average cost',
       }) as HTMLButtonElement
-    ).disabled,
+    ).getAttribute('aria-disabled') === 'true',
   ).toBe(true)
 })
 
@@ -65,7 +65,7 @@ it('requires a fresh review when a trade changes even if the quantity stays the 
       screen.getByRole('button', {
         name: 'Confirm average cost',
       }) as HTMLButtonElement
-    ).disabled,
+    ).getAttribute('aria-disabled') === 'true',
   ).toBe(true)
   fireEvent.click(screen.getByRole('button', { name: 'Review latest holding' }))
   expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('')
@@ -75,7 +75,7 @@ it('requires a fresh review when a trade changes even if the quantity stays the 
       screen.getByRole('button', {
         name: 'Confirm average cost',
       }) as HTMLButtonElement
-    ).disabled,
+    ).getAttribute('aria-disabled') === 'true',
   ).toBe(false)
 })
 

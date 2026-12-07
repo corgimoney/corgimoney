@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<b4d3596b5f414983fe66506a08a68f00>>
+ * @generated SignedSource<<14c0c4c4cbc3143780feee39937526c1>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -73,19 +72,19 @@ v3 = {
   "storageKey": null
 },
 v4 = [
-  (v3/*: any*/),
-  (v2/*: any*/)
+  (v3/*:: as any*/),
+  (v2/*:: as any*/)
 ];
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "newInvestmentMutation",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v1/*:: as any*/),
         "concreteType": "InvestmentEdge",
         "kind": "LinkedField",
         "name": "createInvestment",
@@ -99,8 +98,8 @@ return {
             "name": "node",
             "plural": false,
             "selections": [
-              (v2/*: any*/),
-              (v3/*: any*/),
+              (v2/*:: as any*/),
+              (v3/*:: as any*/),
               {
                 "alias": null,
                 "args": null,
@@ -108,7 +107,7 @@ return {
                 "kind": "LinkedField",
                 "name": "account",
                 "plural": false,
-                "selections": (v4/*: any*/),
+                "selections": (v4/*:: as any*/),
                 "storageKey": null
               },
               {
@@ -128,13 +127,13 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Operation",
     "name": "newInvestmentMutation",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v1/*:: as any*/),
         "concreteType": "InvestmentEdge",
         "kind": "LinkedField",
         "name": "createInvestment",
@@ -148,8 +147,8 @@ return {
             "name": "node",
             "plural": false,
             "selections": [
-              (v2/*: any*/),
-              (v3/*: any*/),
+              (v2/*:: as any*/),
+              (v3/*:: as any*/),
               {
                 "alias": null,
                 "args": null,
@@ -158,8 +157,8 @@ return {
                 "name": "account",
                 "plural": false,
                 "selections": [
-                  (v3/*: any*/),
-                  (v2/*: any*/),
+                  (v3/*:: as any*/),
+                  (v2/*:: as any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -175,7 +174,7 @@ return {
                     "name": "user",
                     "plural": false,
                     "selections": [
-                      (v3/*: any*/),
+                      (v3/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -183,7 +182,7 @@ return {
                         "name": "isSynthetic",
                         "storageKey": null
                       },
-                      (v2/*: any*/)
+                      (v2/*:: as any*/)
                     ],
                     "storageKey": null
                   }
@@ -219,7 +218,7 @@ return {
                     "name": "code",
                     "storageKey": null
                   },
-                  (v2/*: any*/)
+                  (v2/*:: as any*/)
                 ],
                 "storageKey": null
               },
@@ -230,7 +229,7 @@ return {
                 "kind": "LinkedField",
                 "name": "user",
                 "plural": false,
-                "selections": (v4/*: any*/),
+                "selections": (v4/*:: as any*/),
                 "storageKey": null
               },
               {

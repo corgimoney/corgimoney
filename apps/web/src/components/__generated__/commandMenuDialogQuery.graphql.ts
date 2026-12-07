@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<54757b6dafd161e8a3b48c78cc9c94ae>>
+ * @generated SignedSource<<1c6db01057d15019a9d1192c661d28c5>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -134,9 +133,9 @@ v5 = {
           "name": "node",
           "plural": false,
           "selections": [
-            (v2/*: any*/),
-            (v3/*: any*/),
-            (v4/*: any*/)
+            (v2/*:: as any*/),
+            (v3/*:: as any*/),
+            (v4/*:: as any*/)
           ],
           "storageKey": null
         }
@@ -159,8 +158,8 @@ v7 = {
 v8 = [
   {
     "fields": [
-      (v6/*: any*/),
-      (v7/*: any*/)
+      (v6/*:: as any*/),
+      (v7/*:: as any*/)
     ],
     "kind": "ObjectValue",
     "name": "where"
@@ -181,8 +180,8 @@ v10 = {
   "name": "user",
   "plural": false,
   "selections": [
-    (v3/*: any*/),
-    (v9/*: any*/)
+    (v3/*:: as any*/),
+    (v9/*:: as any*/)
   ],
   "storageKey": null
 },
@@ -201,14 +200,14 @@ v12 = {
   "name": "householdCurrency",
   "plural": false,
   "selections": [
-    (v11/*: any*/)
+    (v11/*:: as any*/)
   ],
   "storageKey": null
 },
 v13 = [
   {
     "fields": [
-      (v6/*: any*/),
+      (v6/*:: as any*/),
       {
         "kind": "Literal",
         "name": "hasAccountWith",
@@ -216,7 +215,7 @@ v13 = [
           "archived": false
         }
       },
-      (v7/*: any*/)
+      (v7/*:: as any*/)
     ],
     "kind": "ObjectValue",
     "name": "where"
@@ -244,9 +243,9 @@ v16 = {
   "name": "user",
   "plural": false,
   "selections": [
-    (v3/*: any*/),
-    (v9/*: any*/),
-    (v2/*: any*/)
+    (v3/*:: as any*/),
+    (v9/*:: as any*/),
+    (v2/*:: as any*/)
   ],
   "storageKey": null
 },
@@ -258,21 +257,21 @@ v17 = {
   "name": "householdCurrency",
   "plural": false,
   "selections": [
-    (v11/*: any*/),
-    (v2/*: any*/)
+    (v11/*:: as any*/),
+    (v2/*:: as any*/)
   ],
   "storageKey": null
 };
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "commandMenuDialogQuery",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v1/*:: as any*/),
         "concreteType": null,
         "kind": "LinkedField",
         "name": "node",
@@ -281,10 +280,10 @@ return {
           {
             "kind": "InlineFragment",
             "selections": [
-              (v5/*: any*/),
+              (v5/*:: as any*/),
               {
                 "alias": null,
-                "args": (v8/*: any*/),
+                "args": (v8/*:: as any*/),
                 "concreteType": "AccountConnection",
                 "kind": "LinkedField",
                 "name": "accounts",
@@ -306,11 +305,11 @@ return {
                         "name": "node",
                         "plural": false,
                         "selections": [
-                          (v2/*: any*/),
-                          (v3/*: any*/),
-                          (v4/*: any*/),
-                          (v10/*: any*/),
-                          (v12/*: any*/)
+                          (v2/*:: as any*/),
+                          (v3/*:: as any*/),
+                          (v4/*:: as any*/),
+                          (v10/*:: as any*/),
+                          (v12/*:: as any*/)
                         ],
                         "storageKey": null
                       }
@@ -322,7 +321,7 @@ return {
               },
               {
                 "alias": null,
-                "args": (v13/*: any*/),
+                "args": (v13/*:: as any*/),
                 "concreteType": "InvestmentConnection",
                 "kind": "LinkedField",
                 "name": "investments",
@@ -344,10 +343,10 @@ return {
                         "name": "node",
                         "plural": false,
                         "selections": [
-                          (v2/*: any*/),
-                          (v3/*: any*/),
-                          (v14/*: any*/),
-                          (v15/*: any*/),
+                          (v2/*:: as any*/),
+                          (v3/*:: as any*/),
+                          (v14/*:: as any*/),
+                          (v15/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -356,10 +355,10 @@ return {
                             "name": "account",
                             "plural": false,
                             "selections": [
-                              (v3/*: any*/),
-                              (v4/*: any*/),
-                              (v10/*: any*/),
-                              (v12/*: any*/)
+                              (v3/*:: as any*/),
+                              (v4/*:: as any*/),
+                              (v10/*:: as any*/),
+                              (v12/*:: as any*/)
                             ],
                             "storageKey": null
                           }
@@ -385,13 +384,13 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Operation",
     "name": "commandMenuDialogQuery",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v1/*:: as any*/),
         "concreteType": null,
         "kind": "LinkedField",
         "name": "node",
@@ -407,10 +406,10 @@ return {
           {
             "kind": "InlineFragment",
             "selections": [
-              (v5/*: any*/),
+              (v5/*:: as any*/),
               {
                 "alias": null,
-                "args": (v8/*: any*/),
+                "args": (v8/*:: as any*/),
                 "concreteType": "AccountConnection",
                 "kind": "LinkedField",
                 "name": "accounts",
@@ -432,11 +431,11 @@ return {
                         "name": "node",
                         "plural": false,
                         "selections": [
-                          (v2/*: any*/),
-                          (v3/*: any*/),
-                          (v4/*: any*/),
-                          (v16/*: any*/),
-                          (v17/*: any*/)
+                          (v2/*:: as any*/),
+                          (v3/*:: as any*/),
+                          (v4/*:: as any*/),
+                          (v16/*:: as any*/),
+                          (v17/*:: as any*/)
                         ],
                         "storageKey": null
                       }
@@ -448,7 +447,7 @@ return {
               },
               {
                 "alias": null,
-                "args": (v13/*: any*/),
+                "args": (v13/*:: as any*/),
                 "concreteType": "InvestmentConnection",
                 "kind": "LinkedField",
                 "name": "investments",
@@ -470,10 +469,10 @@ return {
                         "name": "node",
                         "plural": false,
                         "selections": [
-                          (v2/*: any*/),
-                          (v3/*: any*/),
-                          (v14/*: any*/),
-                          (v15/*: any*/),
+                          (v2/*:: as any*/),
+                          (v3/*:: as any*/),
+                          (v14/*:: as any*/),
+                          (v15/*:: as any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -482,11 +481,11 @@ return {
                             "name": "account",
                             "plural": false,
                             "selections": [
-                              (v3/*: any*/),
-                              (v4/*: any*/),
-                              (v16/*: any*/),
-                              (v17/*: any*/),
-                              (v2/*: any*/)
+                              (v3/*:: as any*/),
+                              (v4/*:: as any*/),
+                              (v16/*:: as any*/),
+                              (v17/*:: as any*/),
+                              (v2/*:: as any*/)
                             ],
                             "storageKey": null
                           }
@@ -503,7 +502,7 @@ return {
             "type": "Household",
             "abstractKey": null
           },
-          (v2/*: any*/)
+          (v2/*:: as any*/)
         ],
         "storageKey": null
       }

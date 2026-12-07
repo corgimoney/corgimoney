@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<4ed4b362a6c5b5827877a20361f15d76>>
+ * @generated SignedSource<<411c1d984ba255afe8888a6cb7b4a4d0>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -15,7 +14,9 @@ export type routeAccountIdQuery$variables = {
 };
 export type routeAccountIdQuery$data = {
   readonly node: {
-    readonly " $fragmentSpreads": FragmentRefs<"accountCardFragment" | "routeAccountIdFragment">;
+    readonly account: {
+      readonly " $fragmentSpreads": FragmentRefs<"accountCardFragment" | "routeAccountIdFragment">;
+    } | null | undefined;
   } | null | undefined;
 };
 export type routeAccountIdQuery = {
@@ -54,35 +55,39 @@ v3 = {
 };
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "routeAccountIdQuery",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v1/*:: as any*/),
         "concreteType": null,
         "kind": "LinkedField",
         "name": "node",
         "plural": false,
         "selections": [
           {
-            "kind": "InlineFragment",
-            "selections": [
-              {
-                "args": null,
-                "kind": "FragmentSpread",
-                "name": "accountCardFragment"
-              },
-              {
-                "args": null,
-                "kind": "FragmentSpread",
-                "name": "routeAccountIdFragment"
-              }
-            ],
-            "type": "Account",
-            "abstractKey": null
+            "fragment": {
+              "kind": "InlineFragment",
+              "selections": [
+                {
+                  "args": null,
+                  "kind": "FragmentSpread",
+                  "name": "accountCardFragment"
+                },
+                {
+                  "args": null,
+                  "kind": "FragmentSpread",
+                  "name": "routeAccountIdFragment"
+                }
+              ],
+              "type": "Account",
+              "abstractKey": null
+            },
+            "kind": "AliasedInlineFragmentSpread",
+            "name": "account"
           }
         ],
         "storageKey": null
@@ -93,13 +98,13 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Operation",
     "name": "routeAccountIdQuery",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v1/*:: as any*/),
         "concreteType": null,
         "kind": "LinkedField",
         "name": "node",
@@ -112,11 +117,11 @@ return {
             "name": "__typename",
             "storageKey": null
           },
-          (v2/*: any*/),
+          (v2/*:: as any*/),
           {
             "kind": "InlineFragment",
             "selections": [
-              (v3/*: any*/),
+              (v3/*:: as any*/),
               {
                 "alias": null,
                 "args": null,
@@ -146,7 +151,7 @@ return {
                     "name": "datetime",
                     "storageKey": null
                   },
-                  (v2/*: any*/)
+                  (v2/*:: as any*/)
                 ],
                 "storageKey": null
               },
@@ -165,7 +170,7 @@ return {
                     "name": "code",
                     "storageKey": null
                   },
-                  (v2/*: any*/)
+                  (v2/*:: as any*/)
                 ],
                 "storageKey": null
               },
@@ -177,7 +182,7 @@ return {
                 "name": "user",
                 "plural": false,
                 "selections": [
-                  (v3/*: any*/),
+                  (v3/*:: as any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -185,7 +190,7 @@ return {
                     "name": "isSynthetic",
                     "storageKey": null
                   },
-                  (v2/*: any*/)
+                  (v2/*:: as any*/)
                 ],
                 "storageKey": null
               },
@@ -230,6 +235,6 @@ return {
 };
 })();
 
-(node as any).hash = "37861ad85c815383adb9a583fef140cb";
+(node as any).hash = "b7e79dbadf0502b2ee2bfa792cbe58b0";
 
 export default node;

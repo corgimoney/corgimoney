@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<c3de6b3a6a786b4604b938a487539bf6>>
+ * @generated SignedSource<<cdef031b8dbb17ba79e26815149ab3a6>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -120,8 +119,8 @@ return {
               "name": "node",
               "plural": false,
               "selections": [
-                (v0/*: any*/),
-                (v1/*: any*/),
+                (v0/*:: as any*/),
+                (v1/*:: as any*/),
                 {
                   "alias": null,
                   "args": null,
@@ -129,7 +128,7 @@ return {
                   "name": "icon",
                   "storageKey": null
                 },
-                (v2/*: any*/),
+                (v2/*:: as any*/),
                 {
                   "alias": null,
                   "args": null,
@@ -152,7 +151,7 @@ return {
                   "name": "user",
                   "plural": false,
                   "selections": [
-                    (v1/*: any*/),
+                    (v1/*:: as any*/),
                     {
                       "alias": null,
                       "args": null,
@@ -189,8 +188,8 @@ return {
                   "name": "investments",
                   "plural": true,
                   "selections": [
-                    (v0/*: any*/),
-                    (v1/*: any*/),
+                    (v0/*:: as any*/),
+                    (v1/*:: as any*/),
                     {
                       "alias": null,
                       "args": null,
@@ -198,7 +197,7 @@ return {
                       "name": "symbol",
                       "storageKey": null
                     },
-                    (v2/*: any*/)
+                    (v2/*:: as any*/)
                   ],
                   "storageKey": null
                 }

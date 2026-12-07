@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<0507744687394ff9a4c79137b4b73698>>
+ * @generated SignedSource<<a82c9dceec5738d9d16bda03b00d954a>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -167,9 +166,9 @@ return {
               "name": "node",
               "plural": false,
               "selections": [
-                (v0/*: any*/),
-                (v1/*: any*/),
-                (v2/*: any*/),
+                (v0/*:: as any*/),
+                (v1/*:: as any*/),
+                (v2/*:: as any*/),
                 {
                   "alias": null,
                   "args": null,
@@ -181,7 +180,7 @@ return {
                   "kind": "InlineDataFragmentSpread",
                   "name": "transactionAccountPickerFragment",
                   "selections": [
-                    (v1/*: any*/),
+                    (v1/*:: as any*/),
                     {
                       "alias": null,
                       "args": null,
@@ -204,7 +203,7 @@ return {
                       "name": "user",
                       "plural": false,
                       "selections": [
-                        (v1/*: any*/),
+                        (v1/*:: as any*/),
                         {
                           "alias": null,
                           "args": null,
@@ -215,13 +214,13 @@ return {
                       ],
                       "storageKey": null
                     },
-                    (v3/*: any*/),
-                    (v4/*: any*/)
+                    (v3/*:: as any*/),
+                    (v4/*:: as any*/)
                   ],
                   "args": null,
                   "argumentDefinitions": []
                 },
-                (v3/*: any*/),
+                (v3/*:: as any*/),
                 {
                   "alias": null,
                   "args": null,
@@ -237,15 +236,15 @@ return {
                       "name": "archived",
                       "storageKey": null
                     },
-                    (v0/*: any*/),
-                    (v5/*: any*/),
+                    (v0/*:: as any*/),
+                    (v5/*:: as any*/),
                     {
                       "kind": "InlineDataFragmentSpread",
                       "name": "transactionInvestmentPickerFragment",
                       "selections": [
-                        (v1/*: any*/),
-                        (v5/*: any*/),
-                        (v2/*: any*/),
+                        (v1/*:: as any*/),
+                        (v5/*:: as any*/),
+                        (v2/*:: as any*/),
                         {
                           "alias": null,
                           "args": null,
@@ -253,7 +252,7 @@ return {
                           "name": "amount",
                           "storageKey": null
                         },
-                        (v4/*: any*/)
+                        (v4/*:: as any*/)
                       ],
                       "args": null,
                       "argumentDefinitions": []
@@ -294,9 +293,9 @@ return {
               "name": "node",
               "plural": false,
               "selections": [
-                (v0/*: any*/),
-                (v1/*: any*/),
-                (v2/*: any*/)
+                (v0/*:: as any*/),
+                (v1/*:: as any*/),
+                (v2/*:: as any*/)
               ],
               "storageKey": null
             }

@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<9ffd175ca9c2c66dff54ba3fe05cda81>>
+ * @generated SignedSource<<ab73247040e887434f43f1707c4d22cd>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -38,13 +37,13 @@ v1 = [
 ];
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "newInvestmentCryptoQuoteQuery",
     "selections": [
       {
-        "args": (v1/*: any*/),
+        "args": (v1/*:: as any*/),
         "kind": "FragmentSpread",
         "name": "newInvestmentCryptoQuoteFragment"
       }
@@ -54,13 +53,13 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Operation",
     "name": "newInvestmentCryptoQuoteQuery",
     "selections": [
       {
         "alias": null,
-        "args": (v1/*: any*/),
+        "args": (v1/*:: as any*/),
         "concreteType": "CryptoQuoteResult",
         "kind": "LinkedField",
         "name": "cryptoQuote",

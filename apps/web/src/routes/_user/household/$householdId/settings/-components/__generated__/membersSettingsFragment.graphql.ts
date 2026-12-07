@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<00646fb5185120633d10e61d185d42de>>
+ * @generated SignedSource<<8d274ee675ad71da5cea9f795e32b69a>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -48,7 +47,7 @@ return {
   "metadata": null,
   "name": "membersSettingsFragment",
   "selections": [
-    (v0/*: any*/),
+    (v0/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -57,7 +56,7 @@ return {
       "name": "userHouseholds",
       "plural": true,
       "selections": [
-        (v0/*: any*/),
+        (v0/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -91,7 +90,7 @@ return {
           "name": "user",
           "plural": false,
           "selections": [
-            (v0/*: any*/),
+            (v0/*:: as any*/),
             {
               "alias": null,
               "args": null,

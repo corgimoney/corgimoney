@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<0b09e42c3a1a3cc6a064d3938fe2c53a>>
+ * @generated SignedSource<<6695172ca460faebf492c66035a50ae2>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -59,7 +58,7 @@ return {
   "metadata": null,
   "name": "transactionEntryCardFragment",
   "selections": [
-    (v0/*: any*/),
+    (v0/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -75,7 +74,7 @@ return {
       "name": "account",
       "plural": false,
       "selections": [
-        (v1/*: any*/),
+        (v1/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -105,7 +104,7 @@ return {
       "name": "transaction",
       "plural": false,
       "selections": [
-        (v0/*: any*/),
+        (v0/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -128,7 +127,7 @@ return {
           "name": "category",
           "plural": false,
           "selections": [
-            (v1/*: any*/),
+            (v1/*:: as any*/),
             {
               "alias": null,
               "args": null,

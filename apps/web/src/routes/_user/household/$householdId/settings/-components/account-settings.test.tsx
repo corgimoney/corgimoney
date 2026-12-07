@@ -105,7 +105,7 @@ describe('Account settings', () => {
       name: 'Unarchive Old savings',
     })
     fireEvent.click(button)
-    expect(button.hasAttribute('disabled')).toBe(true)
+    expect(button.getAttribute('aria-disabled') === 'true').toBe(true)
     expect(screen.getByText('Unarchiving…')).toBeTruthy()
     request.succeed()
     await waitFor(() =>
@@ -128,7 +128,9 @@ describe('Account settings', () => {
     })
     fireEvent.click(button)
     request.fail()
-    await waitFor(() => expect(button.hasAttribute('disabled')).toBe(false))
+    await waitFor(() =>
+      expect(button.getAttribute('aria-disabled') === 'true').toBe(false),
+    )
     expect(
       screen.getByRole('button', { name: 'Unarchive Old savings' }),
     ).toBeTruthy()

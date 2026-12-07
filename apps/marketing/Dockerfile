@@ -1,5 +1,5 @@
-FROM node:24-bookworm-slim AS build
-RUN npm install -g pnpm@10.33.0
+FROM node:26-bookworm-slim AS build
+RUN npm install -g pnpm@12.26.0
 WORKDIR /repo
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/web/package.json apps/web/package.json

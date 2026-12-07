@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<621b843a878877928db0b7da10f5723a>>
+ * @generated SignedSource<<bde0a713778e93ba1c4debe8f5c4f490>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -99,7 +98,7 @@ return {
           "kind": "LinkedField",
           "name": "fromCurrency",
           "plural": false,
-          "selections": (v0/*: any*/),
+          "selections": (v0/*:: as any*/),
           "storageKey": null
         },
         {
@@ -109,7 +108,7 @@ return {
           "kind": "LinkedField",
           "name": "toCurrency",
           "plural": false,
-          "selections": (v0/*: any*/),
+          "selections": (v0/*:: as any*/),
           "storageKey": null
         }
       ],
@@ -147,8 +146,8 @@ return {
               "name": "node",
               "plural": false,
               "selections": [
-                (v1/*: any*/),
-                (v2/*: any*/),
+                (v1/*:: as any*/),
+                (v2/*:: as any*/),
                 {
                   "alias": null,
                   "args": null,
@@ -164,8 +163,8 @@ return {
                   "name": "investments",
                   "plural": true,
                   "selections": [
-                    (v1/*: any*/),
-                    (v2/*: any*/),
+                    (v1/*:: as any*/),
+                    (v2/*:: as any*/),
                     {
                       "alias": null,
                       "args": null,
@@ -197,7 +196,7 @@ return {
                   "kind": "LinkedField",
                   "name": "householdCurrency",
                   "plural": false,
-                  "selections": (v0/*: any*/),
+                  "selections": (v0/*:: as any*/),
                   "storageKey": null
                 }
               ],

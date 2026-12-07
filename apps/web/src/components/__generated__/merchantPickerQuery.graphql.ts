@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<c69a020b68fd1ea23c85900fba78d6f7>>
+ * @generated SignedSource<<4ec29a2df8e9c3a98406df604feb58df>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -60,7 +59,7 @@ v2 = {
   "name": "merchantSearch",
   "plural": true,
   "selections": [
-    (v1/*: any*/),
+    (v1/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -80,7 +79,7 @@ v2 = {
 };
 return {
   "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "merchantPickerQuery",
@@ -93,7 +92,7 @@ return {
         "name": "household",
         "plural": false,
         "selections": [
-          (v2/*: any*/)
+          (v2/*:: as any*/)
         ],
         "storageKey": null
       }
@@ -103,7 +102,7 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": (v0/*: any*/),
+    "argumentDefinitions": (v0/*:: as any*/),
     "kind": "Operation",
     "name": "merchantPickerQuery",
     "selections": [
@@ -115,8 +114,8 @@ return {
         "name": "household",
         "plural": false,
         "selections": [
-          (v2/*: any*/),
-          (v1/*: any*/)
+          (v2/*:: as any*/),
+          (v1/*:: as any*/)
         ],
         "storageKey": null
       }

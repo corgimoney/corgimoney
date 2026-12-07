@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<5a77c7582a1655517ee453749c99ddd0>>
+ * @generated SignedSource<<5e20ba819ab135de63a9393c947e2cdc>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -102,7 +101,7 @@ v3 = {
   "name": "user",
   "plural": false,
   "selections": [
-    (v1/*: any*/),
+    (v1/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -146,7 +145,7 @@ return {
   },
   "name": "transactionsTableFragment",
   "selections": [
-    (v0/*: any*/),
+    (v0/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -169,9 +168,9 @@ return {
       "name": "merchant",
       "plural": false,
       "selections": [
-        (v0/*: any*/),
-        (v1/*: any*/),
-        (v2/*: any*/)
+        (v0/*:: as any*/),
+        (v1/*:: as any*/),
+        (v2/*:: as any*/)
       ],
       "storageKey": null
     },
@@ -197,7 +196,7 @@ return {
       "name": "category",
       "plural": false,
       "selections": [
-        (v2/*: any*/),
+        (v2/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -205,11 +204,11 @@ return {
           "name": "type",
           "storageKey": null
         },
-        (v1/*: any*/)
+        (v1/*:: as any*/)
       ],
       "storageKey": null
     },
-    (v3/*: any*/),
+    (v3/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -218,8 +217,8 @@ return {
       "name": "transactionEntries",
       "plural": true,
       "selections": [
-        (v0/*: any*/),
-        (v4/*: any*/),
+        (v0/*:: as any*/),
+        (v4/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -228,10 +227,10 @@ return {
           "name": "account",
           "plural": false,
           "selections": [
-            (v2/*: any*/),
-            (v1/*: any*/),
-            (v3/*: any*/),
-            (v5/*: any*/)
+            (v2/*:: as any*/),
+            (v1/*:: as any*/),
+            (v3/*:: as any*/),
+            (v5/*:: as any*/)
           ],
           "storageKey": null
         }
@@ -246,8 +245,8 @@ return {
       "name": "investmentLots",
       "plural": true,
       "selections": [
-        (v0/*: any*/),
-        (v4/*: any*/),
+        (v0/*:: as any*/),
+        (v4/*:: as any*/),
         {
           "alias": null,
           "args": null,
@@ -278,13 +277,13 @@ return {
               "name": "account",
               "plural": false,
               "selections": [
-                (v2/*: any*/),
-                (v1/*: any*/),
-                (v3/*: any*/)
+                (v2/*:: as any*/),
+                (v1/*:: as any*/),
+                (v3/*:: as any*/)
               ],
               "storageKey": null
             },
-            (v5/*: any*/)
+            (v5/*:: as any*/)
           ],
           "storageKey": null
         }

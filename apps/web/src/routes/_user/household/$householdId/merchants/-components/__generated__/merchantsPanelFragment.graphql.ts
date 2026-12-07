@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<06660d7586e3367138ea5d65ed6aff5f>>
+ * @generated SignedSource<<4b672802f302748dad422acb3ba3c593>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -119,7 +118,7 @@ return {
           "kind": "LinkedField",
           "name": "unassigned",
           "plural": false,
-          "selections": (v0/*: any*/),
+          "selections": (v0/*:: as any*/),
           "storageKey": null
         },
         {
@@ -169,7 +168,7 @@ return {
               "kind": "LinkedField",
               "name": "summary",
               "plural": false,
-              "selections": (v0/*: any*/),
+              "selections": (v0/*:: as any*/),
               "storageKey": null
             }
           ],

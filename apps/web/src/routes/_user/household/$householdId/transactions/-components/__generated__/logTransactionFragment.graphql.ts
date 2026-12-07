@@ -1,7 +1,6 @@
 /**
- * @generated SignedSource<<37e680a4ed4a9bfaf22e1a961a2d28f6>>
+ * @generated SignedSource<<efe425e2d7e69efc795e7df3180ddad9>>
  * @lightSyntaxTransform
- * @nogrep
  */
 
 /* tslint:disable */
@@ -40,32 +39,32 @@ return {
   "name": "logTransactionFragment",
   "selections": [
     {
-      "args": (v0/*: any*/),
+      "args": (v0/*:: as any*/),
       "kind": "FragmentSpread",
       "name": "newExpenseFragment"
     },
     {
-      "args": (v0/*: any*/),
+      "args": (v0/*:: as any*/),
       "kind": "FragmentSpread",
       "name": "newIncomeFragment"
     },
     {
-      "args": (v0/*: any*/),
+      "args": (v0/*:: as any*/),
       "kind": "FragmentSpread",
       "name": "newTransferFragment"
     },
     {
-      "args": (v0/*: any*/),
+      "args": (v0/*:: as any*/),
       "kind": "FragmentSpread",
       "name": "newBuyFragment"
     },
     {
-      "args": (v0/*: any*/),
+      "args": (v0/*:: as any*/),
       "kind": "FragmentSpread",
       "name": "newSellFragment"
     },
     {
-      "args": (v0/*: any*/),
+      "args": (v0/*:: as any*/),
       "kind": "FragmentSpread",
       "name": "newMoveFragment"
     }

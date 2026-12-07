@@ -3,11 +3,17 @@ packages:
   - 'apps/marketing'
 
 allowBuilds:
+  '@astryxdesign/core': true
+  '@astryxdesign/cli': true
   esbuild: true
   msw: false
 
-# TanStack devtools pins Solid 1.9.10, which pins a vulnerable serializer.
+minimumReleaseAgeExclude:
+  - '@fontsource-variable/figtree@5.3.1'
+
+# Keep older transitive serializer versions on the patched release.
 overrides:
   'seroval@<=1.5.2': ^1.6.4
+
 patchedDependencies:
-  '@astryxdesign/core@0.7.11': patches/@astryxdesign__core@0.7.11.patch
+  '@astryxdesign/core@0.7.19': patches/@astryxdesign__core@0.7.19.patch

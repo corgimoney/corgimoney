@@ -173,11 +173,13 @@ const editTransactionDialogHouseholdFragment = graphql`
   }
 `
 
+// The shared Relay query stays colocated with the fragments consumed here.
+// eslint-disable-next-line react-refresh/only-export-components
 export const EditTransactionDialogQuery = graphql`
   query editTransactionDialogQuery($transactionId: ID!, $viewUserIds: [ID!]) {
     node(id: $transactionId) {
       __typename
-      ... on Transaction {
+      ... on Transaction @alias(as: "transaction") {
         ...editTransactionDialogTransactionFragment
       }
     }
@@ -257,10 +259,10 @@ function EditTransactionContent({
   const isMobile = useIsMobile()
   const showToast = useToast()
 
-  invariant(queryData.node?.__typename === 'Transaction')
+  invariant(queryData.node?.transaction)
   const transaction = useFragment<editTransactionDialogTransactionFragment$key>(
     editTransactionDialogTransactionFragment,
-    queryData.node,
+    queryData.node.transaction,
   )
   const categoriesData =
     useFragment<editTransactionDialogCategoriesFragment$key>(

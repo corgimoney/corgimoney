@@ -51,7 +51,7 @@ const CategoryIdQuery = graphql`
     $where: TransactionWhereInput
   ) {
     node(id: $id) {
-      ... on TransactionCategory {
+      ... on TransactionCategory @alias(as: "category") {
         id
         ...categoryCardCategoryFragment
         ...editCategoryFragment
@@ -96,7 +96,8 @@ function RouteComponent() {
     ).subscribe({})
   })
 
-  invariant(data.node, t`Category not found`)
+  const category = data.node?.category
+  invariant(category, t`Category not found`)
 
   const goBack = useBackNavigation()
 
@@ -121,10 +122,10 @@ function RouteComponent() {
         </Stack>
         <Stack direction="vertical" gap={4} className="max-w-2xl">
           <CategoryCard
-            categoryRef={data.node}
+            categoryRef={category}
             financialReportRef={data.household.financialReport}
           />
-          <EditCategory key={data.node.id} fragmentRef={data.node} />
+          <EditCategory key={category.id} fragmentRef={category} />
         </Stack>
         <TransactionsList fragmentRef={data.household} />
       </Stack>

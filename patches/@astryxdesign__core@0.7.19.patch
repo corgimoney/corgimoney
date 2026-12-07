@@ -1,0 +1,22 @@
+--- a/dist/Tokenizer/Tokenizer.js
++++ b/dist/Tokenizer/Tokenizer.js
+@@ -1506,7 +1506,7 @@
+       // maxEntries. A collapsed overflow row keeps it too, since a search
+       // started while focused can settle after focus leaves.
+       ,
+-      hasBusySlot: value.length > 0 && !isDisabled && !isAtMax,
++      hasBusySlot: !isDisabled && !isAtMax,
+       children: [endContent, hasClearButton && /*#__PURE__*/_jsx(InputClearButton, {
+         label: t('@astryx.tokenizer.clearAll'),
+         onClick: e => {
+--- a/src/Tokenizer/Tokenizer.tsx
++++ b/src/Tokenizer/Tokenizer.tsx
+@@ -2166,7 +2166,7 @@
+         // Wherever a search can run beside tokens: enabled and below
+         // maxEntries. A collapsed overflow row keeps it too, since a search
+         // started while focused can settle after focus leaves.
+-        hasBusySlot={value.length > 0 && !isDisabled && !isAtMax}>
++        hasBusySlot={!isDisabled && !isAtMax}>
+         {endContent}
+         {hasClearButton && (
+           <InputClearButton

@@ -156,9 +156,14 @@ it('keeps transfer legs and investment quantities separate with their currencies
   render(<TransactionsTable {...defaults} />)
   const transfer = screen.getByText('Currency transfer').closest('tr')!
   const cells = within(transfer).getAllByRole('cell')
-  expect(within(cells[2]).getByText('Checking', { exact: true })).toBeTruthy()
-  expect(within(cells[2]).getByText('Savings', { exact: true })).toBeTruthy()
-  expect(cells[3].textContent).toBe('-100 CAD72 USD')
+  expect(within(cells[2]).getByRole('img', { name: 'Checking' })).toBeTruthy()
+  expect(within(cells[2]).getByRole('img', { name: 'Savings' })).toBeTruthy()
+  expect(within(cells[3]).getByText('-100', { exact: true }).textContent).toBe(
+    '-100 CAD',
+  )
+  expect(within(cells[3]).getByText('72', { exact: true }).textContent).toBe(
+    '72 USD',
+  )
   expect(within(cells[3]).getByRole('img', { name: 'Pending' })).toBeTruthy()
   expect(
     within(transfer).getByRole('img', { name: 'Excluded from reports' }),
@@ -169,7 +174,7 @@ it('keeps transfer legs and investment quantities separate with their currencies
   )
   fireEvent.pointerEnter(transfer)
   expect(defaults.onPreloadTransaction).toHaveBeenCalledWith('transfer')
-  fireEvent.click(within(transfer).getByText('Checking'))
+  fireEvent.click(within(transfer).getByRole('img', { name: 'Checking' }))
   expect(defaults.onOpenTransaction).toHaveBeenCalledWith('transfer')
 })
 
@@ -202,7 +207,7 @@ it('loads near the scroll boundary and pauses while sorting or loading', () => {
   expect(
     screen
       .getByRole('button', { name: /Date, newest/ })
-      .hasAttribute('disabled'),
+      .getAttribute('aria-disabled') === 'true',
   ).toBe(true)
   expect(defaults.onLoadMore).toHaveBeenCalledOnce()
   view.rerender(<TransactionsTable {...defaults} isLoadingNext />)

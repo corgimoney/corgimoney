@@ -19,7 +19,6 @@ void retireOfflineCache().catch(() => {
 
 Sentry.init({
   dsn: env.VITE_SENTRY_DSN,
-  sendDefaultPii: true,
 })
 
 const router = createRouter({
