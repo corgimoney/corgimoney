@@ -6,6 +6,7 @@ import { TextInput } from '@astryxdesign/core/TextInput'
 import { Text } from '@astryxdesign/core/Text'
 import { IconButton } from '@astryxdesign/core/IconButton'
 import { Button } from '@astryxdesign/core/Button'
+import { ScrollableArea } from '@astryxdesign/core/ScrollableArea'
 import { CategoryIcon } from './category-icon'
 import { iconsData } from './icons-data'
 const suggested = [
@@ -79,28 +80,30 @@ export function CategoryIconGrid({
         hasAutoFocus
         width="100%"
       />
-      <Stack gap={2} className="max-h-64 overflow-y-auto">
-        <Text type="supporting">
-          {needle ? t`Search results` : t`Suggested icons`}
-        </Text>
-        <Grid columns={6} gap={1}>
-          {matches.map((name) => (
-            <IconButton
-              key={name}
-              label={name.replaceAll('-', ' ')}
-              tooltip={name.replaceAll('-', ' ')}
-              icon={<CategoryIcon type="expense" icon={name} />}
-              size="lg"
-              variant={value === name ? 'secondary' : 'ghost'}
-              aria-pressed={value === name}
-              onClick={() => onChange(name)}
-            />
-          ))}
-        </Grid>
-        {!matches.length && (
-          <Text role="status" type="supporting">{t`No matching icons.`}</Text>
-        )}
-      </Stack>
+      <ScrollableArea label={t`Category icons`} className="max-h-64">
+        <Stack gap={2}>
+          <Text type="supporting">
+            {needle ? t`Search results` : t`Suggested icons`}
+          </Text>
+          <Grid columns={6} gap={1}>
+            {matches.map((name) => (
+              <IconButton
+                key={name}
+                label={name.replaceAll('-', ' ')}
+                tooltip={name.replaceAll('-', ' ')}
+                icon={<CategoryIcon type="expense" icon={name} />}
+                size="lg"
+                variant={value === name ? 'secondary' : 'ghost'}
+                aria-pressed={value === name}
+                onClick={() => onChange(name)}
+              />
+            ))}
+          </Grid>
+          {!matches.length && (
+            <Text role="status" type="supporting">{t`No matching icons.`}</Text>
+          )}
+        </Stack>
+      </ScrollableArea>
       <Button label={t`No icon`} variant="ghost" onClick={() => onChange('')} />
     </Stack>
   )

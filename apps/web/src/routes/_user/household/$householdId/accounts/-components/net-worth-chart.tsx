@@ -17,6 +17,7 @@ import { Button } from '@astryxdesign/core/Button'
 import { Spinner } from '@astryxdesign/core/Spinner'
 import { Stack } from '@astryxdesign/core/Stack'
 import { Card } from '@astryxdesign/core/Card'
+import { ScrollableArea } from '@astryxdesign/core/ScrollableArea'
 import { ACCOUNT_TYPE_ACCENT_CLASSES } from './account-ledger-utils'
 import { Text } from '@astryxdesign/core/Text'
 import currency from 'currency.js'
@@ -386,14 +387,14 @@ function NetWorthChartContent({
       }
       plot={
         <>
-          <Stack className={styles.notices}>
+          <ScrollableArea label={t`Chart notices`} className={styles.notices}>
             {incompleteHistory && (
               <Text color="secondary">{t`Some reviews cover only part of your accounts. Totals reflect the accounts reviewed so far.`}</Text>
             )}
             {unavailableValues && (
               <Text color="secondary">{t`Some values are unavailable because the saved average cost or exchange rate is missing or needs review.`}</Text>
             )}
-          </Stack>
+          </ScrollableArea>
           <Stack className={styles.canvas}>
             {chartData.length === 0 ? (
               <Text color="secondary">

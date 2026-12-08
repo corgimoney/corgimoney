@@ -2,6 +2,7 @@ import { useLingui } from '@lingui/react/macro'
 import { HStack } from '@astryxdesign/core/Layout'
 import { Text } from '@astryxdesign/core/Text'
 import { Typeahead } from '@astryxdesign/core/Typeahead'
+import { typeaheadScrollMenu } from './typeahead-scroll-menu'
 import type { LucideProps } from 'lucide-react'
 import {
   DynamicIcon,
@@ -39,6 +40,7 @@ export function IconPicker({
     <Typeahead
       id={id}
       label={t`Icon`}
+      menu={typeaheadScrollMenu}
       placeholder={t`Search icons`}
       value={options.find((icon) => icon.id === value) ?? null}
       onChange={(icon) => {

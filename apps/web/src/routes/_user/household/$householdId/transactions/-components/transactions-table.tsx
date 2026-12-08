@@ -402,7 +402,7 @@ export function TransactionsTable({
         </DropdownMenu>
       </Stack>
       <ScrollableArea
-        label={t`Scrollable content`}
+        label={t`Transaction table`}
         ref={scrollRef}
         data-scroll-restoration-id="transaction-table"
         axis="block"

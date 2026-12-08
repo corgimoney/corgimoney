@@ -1,4 +1,5 @@
 import selectedStyles from '@/components/selected-typeahead.module.css'
+import { typeaheadScrollMenu } from './typeahead-scroll-menu'
 import composerStyles from '@/components/transaction-composer/composer.module.css'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { useLingui } from '@lingui/react/macro'
@@ -193,6 +194,7 @@ function MerchantSearch({
     <Stack gap={3} className="min-w-0">
       <Typeahead<MerchantItem>
         controlClassName={selectedStyles.control}
+        menu={typeaheadScrollMenu}
         label={label ?? t`Merchant`}
         isOptional
         placeholder={

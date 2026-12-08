@@ -84,6 +84,15 @@ msgstr "{count, plural, other {每 # 年}}"
 msgid "{daysUntil, plural, one {in # day} other {in # days}}"
 msgstr "{daysUntil, plural, other {# 天后}}"
 
+#: src/components/grouped-search-choices.tsx
+#: src/components/grouped-search-typeahead.tsx
+msgid "{label} choices"
+msgstr "{label}选项"
+
+#: src/components/transaction-composer/controls.tsx
+msgid "{label} options"
+msgstr "{label}选项"
+
 #: src/routes/_user/household/$householdId/settings/-components/account-settings.tsx
 msgid "{name} is active again. You can find it in Accounts."
 msgstr "{name} 已恢复使用，可在“账户”中找到。"
@@ -583,6 +592,10 @@ msgstr "分类（可选）"
 msgid "Category deleted!"
 msgstr "分类已删除！"
 
+#: src/components/category-icon-grid.tsx
+msgid "Category icons"
+msgstr "分类图标"
+
 #: src/components/category-create-dialog.tsx
 msgid "Category name"
 msgstr "分类名称"
@@ -628,6 +641,14 @@ msgstr "按周扣费"
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
 msgid "Charged yearly"
 msgstr "按年扣费"
+
+#: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart.tsx
+msgid "Chart notices"
+msgstr "图表提示"
+
+#: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart-layout.tsx
+msgid "Chart statistics"
+msgstr "图表统计"
 
 #: src/components/transaction-composer/composer.tsx
 msgid "Check the highlighted fields before saving."
@@ -2434,11 +2455,6 @@ msgstr "结余"
 msgid "Savings rate"
 msgstr "结余率"
 
-#: src/routes/_user/household/$householdId/transactions/-components/transactions-list.tsx
-#: src/routes/_user/household/$householdId/transactions/-components/transactions-table.tsx
-msgid "Scrollable content"
-msgstr "可滚动内容"
-
 #: src/components/app-sidebar.tsx
 msgid "Search"
 msgstr "搜索"
@@ -2896,6 +2912,10 @@ msgstr "交易已保存。请输入更新后的每股平均成本。"
 msgid "Transaction"
 msgstr "交易"
 
+#: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
+msgid "Transaction categories"
+msgstr "交易分类"
+
 #: src/routes/_user/household/$householdId/transactions/-components/edit-transaction-dialog.tsx
 msgid "Transaction deleted successfully!"
 msgstr "交易已删除！"
@@ -2904,10 +2924,18 @@ msgstr "交易已删除！"
 msgid "Transaction details"
 msgstr "交易详情"
 
+#: src/components/transaction-composer/composer.tsx
+msgid "Transaction editor"
+msgstr "交易编辑器"
+
 #: src/routes/_user/household/$householdId/home/-components/home-panel.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-panel.tsx
 msgid "Transaction filters"
 msgstr "交易筛选"
+
+#: src/routes/_user/household/$householdId/transactions/-components/transactions-list.tsx
+msgid "Transaction history"
+msgstr "交易历史"
 
 #: src/routes/_user/household/$householdId/transactions/-components/log-transaction.tsx
 msgid "Transaction kind"
@@ -2920,6 +2948,14 @@ msgstr "未找到交易"
 #: src/routes/_user/household/$householdId/transactions/-components/edit-transaction-dialog.tsx
 msgid "Transaction note"
 msgstr "交易备注"
+
+#: src/components/transaction-composer/composer.tsx
+msgid "Transaction shortcuts"
+msgstr "交易快捷入口"
+
+#: src/routes/_user/household/$householdId/transactions/-components/transactions-table.tsx
+msgid "Transaction table"
+msgstr "交易表格"
 
 #: src/routes/_user/household/$householdId/transactions/-components/log-transaction.tsx
 msgid "Transaction types"

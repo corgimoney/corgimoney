@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react/macro'
 import { Heading } from '@astryxdesign/core/Heading'
+import { ScrollableArea } from '@astryxdesign/core/ScrollableArea'
 import { Stack } from '@astryxdesign/core/Stack'
 import { Skeleton } from '@astryxdesign/core/Skeleton'
 import { Button } from '@astryxdesign/core/Button'
@@ -48,9 +49,14 @@ export function NetWorthChartLayout({
           <Stack className={styles.older} data-chart-older>
             {older}
           </Stack>
-          <Stack className={styles.stats} data-chart-stats>
+          <ScrollableArea
+            axis="inline"
+            label={t`Chart statistics`}
+            className={styles.stats}
+            data-chart-stats
+          >
             {stats}
-          </Stack>
+          </ScrollableArea>
         </Stack>
       </Stack>
     </Stack>

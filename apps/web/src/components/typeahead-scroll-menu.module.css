@@ -1,0 +1,8 @@
+.menu {
+  overflow: hidden;
+  border-radius: var(--radius-container);
+}
+
+.menu :global(.astryx-typeahead-dropdown) {
+  scrollbar-color: var(--color-neutral) transparent;
+}

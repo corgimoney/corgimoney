@@ -27,6 +27,7 @@ import { Button } from '@astryxdesign/core/Button'
 import { List, ListItem } from '@astryxdesign/core/List'
 import { Grid } from '@astryxdesign/core/Grid'
 import { Icon } from '@astryxdesign/core/Icon'
+import { ScrollableArea } from '@astryxdesign/core/ScrollableArea'
 import { Stack } from '@astryxdesign/core/Stack'
 import { Text } from '@astryxdesign/core/Text'
 import { addDays, addMonths, addWeeks, addYears, parseISO } from 'date-fns'
@@ -259,11 +260,11 @@ export function DatePeriodFilter({
             </Grid>
           )}
           {view === 'week' && (
-            <Stack
+            <ScrollableArea
               height={isMobile ? '50dvh' : '16rem'}
-              isScrollable
-              className="overscroll-contain pe-2"
-              aria-label={titles[view]}
+              label={titles[view]}
+              overscroll="contain"
+              paddingInlineEnd={2}
             >
               <List density={isMobile ? 'balanced' : 'compact'}>
                 {Array.from({ length: 209 }, (_, i) => {
@@ -290,14 +291,14 @@ export function DatePeriodFilter({
                   )
                 })}
               </List>
-            </Stack>
+            </ScrollableArea>
           )}
           {view === 'year' && (
-            <Stack
+            <ScrollableArea
               height={isMobile ? '40dvh' : '16rem'}
-              isScrollable
-              className="overscroll-contain pe-2"
-              aria-label={titles.year}
+              label={titles.year}
+              overscroll="contain"
+              paddingInlineEnd={2}
             >
               <Grid columns={3} gap={2}>
                 {Array.from({ length: 101 }, (_, index) => {
@@ -332,7 +333,7 @@ export function DatePeriodFilter({
                   )
                 })}
               </Grid>
-            </Stack>
+            </ScrollableArea>
           )}
           {view === 'custom' && (
             <>

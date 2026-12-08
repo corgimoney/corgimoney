@@ -1,5 +1,6 @@
 import railStyles from '@/components/horizontal-chip-rail.module.css'
 import { Icon } from '@astryxdesign/core/Icon'
+import { ScrollableArea } from '@astryxdesign/core/ScrollableArea'
 import { Stack } from '@astryxdesign/core/Stack'
 import { ChevronRightIcon } from 'lucide-react'
 import { useCallback, useState, type ReactNode } from 'react'
@@ -9,7 +10,7 @@ export function HorizontalChipRail({
   label,
 }: {
   children: ReactNode
-  label?: string
+  label: string
 }) {
   const [hasMore, setHasMore] = useState(false)
 
@@ -40,18 +41,18 @@ export function HorizontalChipRail({
 
   return (
     <Stack className={railStyles.rail} data-has-more={hasMore}>
-      <Stack
+      <ScrollableArea
         ref={attachRail}
-        role="group"
-        aria-label={label}
-        tabIndex={label ? 0 : undefined}
-        direction="horizontal"
-        gap={2}
+        axis="inline"
+        label={label}
+        overscroll="contain"
+        paddingBlockEnd={1}
         className={railStyles.track}
-        isScrollable
       >
-        {children}
-      </Stack>
+        <Stack direction="horizontal" gap={2} className={railStyles.content}>
+          {children}
+        </Stack>
+      </ScrollableArea>
       {hasMore && (
         <Stack
           className={railStyles.hint}

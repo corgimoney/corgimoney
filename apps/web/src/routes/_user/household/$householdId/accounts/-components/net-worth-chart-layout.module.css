@@ -23,7 +23,6 @@
   align-items: flex-end;
   justify-content: center;
   min-width: 0;
-  overflow: auto;
   white-space: nowrap;
 }
 .older {
@@ -32,7 +31,6 @@
 .notices {
   flex-shrink: 0;
   max-height: 50%;
-  overflow: auto;
 }
 .canvas {
   flex: 1;

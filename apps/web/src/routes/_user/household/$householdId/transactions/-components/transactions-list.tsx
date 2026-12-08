@@ -166,7 +166,7 @@ export function TransactionsList({ fragmentRef }: TransactionsListProps) {
         headingLevel={2}
       />
     ) : (
-      <ScrollableArea label={t`Scrollable content`}>
+      <ScrollableArea label={t`Transaction history`}>
         <Stack direction="vertical" gap={4}>
           {groups.map((group, groupIndex) => (
             <Card
