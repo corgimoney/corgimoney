@@ -2,6 +2,7 @@ import styles from './grouped-search-typeahead.module.css'
 import { useRef, useState, type ReactNode } from 'react'
 import { useLingui } from '@lingui/react/macro'
 import { Stack } from '@astryxdesign/core/Stack'
+import { ScrollableArea } from '@astryxdesign/core/ScrollableArea'
 import { Text } from '@astryxdesign/core/Text'
 import { TextInput } from '@astryxdesign/core/TextInput'
 import { Collapsible } from '@astryxdesign/core/Collapsible'
@@ -71,11 +72,11 @@ export function GroupedSearchChoices<T>({
         isDisabled={disabled}
         width="100%"
       />
-      <Stack
+      <ScrollableArea
         ref={choices}
-        gap={3}
+        label={t`${label} choices`}
         padding={2}
-        className={`${styles.choices} max-h-80 scroll-p-2 overflow-y-auto`}
+        className={`${styles.choices} max-h-80 scroll-p-2`}
         onKeyDownCapture={(event) => {
           if (
             !event.nativeEvent.isComposing &&
@@ -86,37 +87,41 @@ export function GroupedSearchChoices<T>({
           }
         }}
       >
-        {[...groups].map(([group, entries]) => (
-          <Collapsible
-            chevronPosition="start"
-            key={`${needle}:${group}`}
-            trigger={
-              <Stack paddingBlock={2}>
-                <Text type="label" color="secondary">
-                  {group}
-                </Text>
-              </Stack>
-            }
-            defaultIsOpen
-            isDisabled={disabled}
-          >
-            <List density="spacious" className="overflow-visible!">
-              {entries.map((item) => (
-                <ListItem
-                  key={getKey(item)}
-                  label={renderOption?.(item) ?? getLabel(item)}
-                  isSelected={value != null && getKey(value) === getKey(item)}
-                  isDisabled={disabled}
-                  onClick={() => onChange(item)}
-                />
-              ))}
-            </List>
-          </Collapsible>
-        ))}
-        {!groups.size && (
-          <Text type="supporting">{emptyText ?? t`No matching options.`}</Text>
-        )}
-      </Stack>
+        <Stack gap={3}>
+          {[...groups].map(([group, entries]) => (
+            <Collapsible
+              chevronPosition="start"
+              key={`${needle}:${group}`}
+              trigger={
+                <Stack paddingBlock={2}>
+                  <Text type="label" color="secondary">
+                    {group}
+                  </Text>
+                </Stack>
+              }
+              defaultIsOpen
+              isDisabled={disabled}
+            >
+              <List density="spacious" className="overflow-visible!">
+                {entries.map((item) => (
+                  <ListItem
+                    key={getKey(item)}
+                    label={renderOption?.(item) ?? getLabel(item)}
+                    isSelected={value != null && getKey(value) === getKey(item)}
+                    isDisabled={disabled}
+                    onClick={() => onChange(item)}
+                  />
+                ))}
+              </List>
+            </Collapsible>
+          ))}
+          {!groups.size && (
+            <Text type="supporting">
+              {emptyText ?? t`No matching options.`}
+            </Text>
+          )}
+        </Stack>
+      </ScrollableArea>
     </Stack>
   )
 }

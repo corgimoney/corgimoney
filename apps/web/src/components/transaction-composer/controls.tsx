@@ -6,6 +6,7 @@ import type { PendingCalculation } from './amount-entry'
 import { Button } from '@astryxdesign/core/Button'
 import { Card } from '@astryxdesign/core/Card'
 import { Item } from '@astryxdesign/core/Item'
+import { ScrollableArea } from '@astryxdesign/core/ScrollableArea'
 import { Stack } from '@astryxdesign/core/Stack'
 import { Text } from '@astryxdesign/core/Text'
 import { TextInput } from '@astryxdesign/core/TextInput'
@@ -153,7 +154,11 @@ export function ComposerChoice<T>({
                   onChange={setQuery}
                 />
               )}
-              <Stack className={composerStyles['composer-choice-results']}>
+              <ScrollableArea
+                label={t`${label} options`}
+                overscroll="contain"
+                className={composerStyles['composer-choice-results']}
+              >
                 <Stack gap={2}>
                   {matches.map((item) => (
                     <Card key={getKey(item)} padding={0}>
@@ -176,7 +181,7 @@ export function ComposerChoice<T>({
                     </Text>
                   )}
                 </Stack>
-              </Stack>
+              </ScrollableArea>
             </>
           )}
         </Stack>

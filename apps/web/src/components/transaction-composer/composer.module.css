@@ -41,14 +41,10 @@
 .composer-choice-results {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
 }
 
 .composer-category-results {
   min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
 }
 
 .composer-transfer-row > * {

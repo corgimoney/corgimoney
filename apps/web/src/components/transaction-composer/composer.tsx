@@ -5,6 +5,7 @@ import { useFinanceLabel } from '@/hooks/use-finance-label'
 import { Trans } from '@lingui/react/macro'
 import { CategoryIcon } from '@/components/category-icon'
 import { BottomSheet } from '@astryxdesign/core/BottomSheet'
+import { useScrollableArea } from '@astryxdesign/core/ScrollableArea'
 import { IconButton } from '@astryxdesign/core/IconButton'
 import { RotateCcw } from 'lucide-react'
 import { Button } from '@astryxdesign/core/Button'
@@ -62,6 +63,11 @@ export function MobileTransactionComposer({
   onSave: (again: boolean) => Promise<boolean>
 }) {
   const { t } = useLingui()
+  const editorScroll = useScrollableArea({
+    axis: 'block',
+    keyboardAccess: { owner: 'viewport', label: t`Transaction editor` },
+    overscroll: 'contain',
+  })
   const financeLabel = useFinanceLabel()
   const [isOpen, setOpen] = useState(mode === 'edit' || !category)
   const [selectedCategory, setSelectedCategory] = useState<{
@@ -207,7 +213,7 @@ export function MobileTransactionComposer({
                   {amounts}
                 </Stack>
               )}
-              <HorizontalChipRail>
+              <HorizontalChipRail label={t`Transaction shortcuts`}>
                 {chips}
                 <Button
                   type="button"
@@ -306,10 +312,18 @@ export function MobileTransactionComposer({
               }
             >
               <Stack
-                ref={setTarget}
-                gap={3}
-                className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
-              />
+                {...editorScroll.getViewportProps({
+                  className: 'min-h-0 flex-1',
+                })}
+              >
+                <Stack
+                  {...editorScroll.getContentProps({
+                    ref: setTarget,
+                    className: 'min-h-0 flex-1',
+                  })}
+                  gap={3}
+                />
+              </Stack>
               <Button
                 label={t`Done`}
                 size="lg"

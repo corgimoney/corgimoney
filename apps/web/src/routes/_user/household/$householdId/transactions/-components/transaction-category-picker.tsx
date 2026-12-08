@@ -1,4 +1,5 @@
 import selectedStyles from '@/components/selected-typeahead.module.css'
+import { typeaheadScrollMenu } from '@/components/typeahead-scroll-menu'
 import { CategoryCreateDialog } from '@/components/category-create-dialog'
 import { PlusIcon } from 'lucide-react'
 import composerStyles from '@/components/transaction-composer/composer.module.css'
@@ -13,6 +14,7 @@ import type { transactionCategoryPickerCreateMutation } from './__generated__/tr
 import { TextInput } from '@astryxdesign/core/TextInput'
 import { useComposer } from '@/components/transaction-composer/context'
 import { Grid } from '@astryxdesign/core/Grid'
+import { ScrollableArea } from '@astryxdesign/core/ScrollableArea'
 import { Stack } from '@astryxdesign/core/Stack'
 import { Text } from '@astryxdesign/core/Text'
 import { Button } from '@astryxdesign/core/Button'
@@ -191,64 +193,79 @@ export function TransactionCategoryPicker({
         value={query}
         onChange={setQuery}
       />
-      <Stack className={composerStyles['composer-category-results']}>
-        <Grid columns={3} gap={3}>
-          {matches.map((category) => {
-            const data = categoryData(category)
-            const choose = () => {
-              onValueChange(category.id)
-              onBlur()
-              composer.chooseCategory(data.name, category.type, data.icon)
-            }
-            return (
-              <Button
-                key={category.id}
-                type="button"
-                width="100%"
-                size="lg"
-                className={composerStyles['composer-category']}
-                label={data.name}
-                aria-pressed={value === category.id}
-                variant={value === category.id ? 'primary' : 'secondary'}
-                onClick={choose}
-              >
-                <Stack gap={2} hAlign="center" width="100%" className="min-w-0">
-                  <CategoryIcon type={category.type} icon={data.icon} />
-                  <ScrollingName centered>{data.name}</ScrollingName>
-                </Stack>
-              </Button>
-            )
-          })}
-          {canCreate &&
-            normalizedName(query) &&
-            !items.some(
-              (item) =>
-                item.label.toLocaleLowerCase() ===
-                normalizedName(query).toLocaleLowerCase(),
-            ) && (
-              <Button
-                label={t`Add “${label}”`}
-                type="button"
-                size="lg"
-                width="100%"
-                className={composerStyles['composer-category']}
-                onClick={() => openCreation(query)}
-              >
-                <Stack gap={2} hAlign="center">
-                  <PlusIcon aria-hidden="true" />
-                  <Text>{t`Add “${label}”`}</Text>
-                </Stack>
-              </Button>
-            )}
-        </Grid>
-        {matches.length === 0 && (
-          <Text type="supporting">
-            {categories.length
-              ? t`No matching categories.`
-              : t`No categories available.`}
-          </Text>
-        )}
-      </Stack>
+      <ScrollableArea
+        label={
+          composer.compactCategories
+            ? t`Transfer type`
+            : t`Transaction categories`
+        }
+        overscroll="contain"
+        className={composerStyles['composer-category-results']}
+      >
+        <Stack gap={3}>
+          <Grid columns={3} gap={3}>
+            {matches.map((category) => {
+              const data = categoryData(category)
+              const choose = () => {
+                onValueChange(category.id)
+                onBlur()
+                composer.chooseCategory(data.name, category.type, data.icon)
+              }
+              return (
+                <Button
+                  key={category.id}
+                  type="button"
+                  width="100%"
+                  size="lg"
+                  className={composerStyles['composer-category']}
+                  label={data.name}
+                  aria-pressed={value === category.id}
+                  variant={value === category.id ? 'primary' : 'secondary'}
+                  onClick={choose}
+                >
+                  <Stack
+                    gap={2}
+                    hAlign="center"
+                    width="100%"
+                    className="min-w-0"
+                  >
+                    <CategoryIcon type={category.type} icon={data.icon} />
+                    <ScrollingName centered>{data.name}</ScrollingName>
+                  </Stack>
+                </Button>
+              )
+            })}
+            {canCreate &&
+              normalizedName(query) &&
+              !items.some(
+                (item) =>
+                  item.label.toLocaleLowerCase() ===
+                  normalizedName(query).toLocaleLowerCase(),
+              ) && (
+                <Button
+                  label={t`Add “${label}”`}
+                  type="button"
+                  size="lg"
+                  width="100%"
+                  className={composerStyles['composer-category']}
+                  onClick={() => openCreation(query)}
+                >
+                  <Stack gap={2} hAlign="center">
+                    <PlusIcon aria-hidden="true" />
+                    <Text>{t`Add “${label}”`}</Text>
+                  </Stack>
+                </Button>
+              )}
+          </Grid>
+          {matches.length === 0 && (
+            <Text type="supporting">
+              {categories.length
+                ? t`No matching categories.`
+                : t`No categories available.`}
+            </Text>
+          )}
+        </Stack>
+      </ScrollableArea>
       {invalid && (
         <Text role="alert">
           <Trans>Choose a category.</Trans>
@@ -270,6 +287,7 @@ export function TransactionCategoryPicker({
       placeholder={
         canCreate ? t`Search or add a category` : t`Search categories`
       }
+      menu={typeaheadScrollMenu}
       searchSource={source}
       value={items.find((item) => item.id === value) ?? null}
       onChange={(item) => {
