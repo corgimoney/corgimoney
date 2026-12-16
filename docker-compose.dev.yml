@@ -15,7 +15,7 @@ services:
     ports:
       - 6379:6379
   frankfurter:
-    image: lineofflight/frankfurter:v2.6.1
+    image: lineofflight/frankfurter:v2.7.0
     ports:
       - 8080:8080
 

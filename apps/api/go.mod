@@ -1,6 +1,6 @@
 module corgimoney.com
 
-go 1.27.4
+go 1.27.5
 
 require (
 	entgo.io/contrib v0.7.0
@@ -9,9 +9,9 @@ require (
 	github.com/caarlos0/env/v11 v11.4.2
 	github.com/charmbracelet/log v1.0.1
 	github.com/corgimoney/finance-go v0.1.4
-	github.com/getsentry/sentry-go v0.50.0
-	github.com/getsentry/sentry-go/otel v0.50.0
-	github.com/getsentry/sentry-go/otel/otlp v0.50.0
+	github.com/getsentry/sentry-go v0.50.1
+	github.com/getsentry/sentry-go/otel v0.50.1
+	github.com/getsentry/sentry-go/otel/otlp v0.50.1
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/go-chi/cors v1.2.2
 	github.com/go-chi/httprate v0.16.1
@@ -23,16 +23,16 @@ require (
 	github.com/joho/godotenv v1.5.1
 	github.com/lib/pq v1.12.3
 	github.com/markbates/goth v1.82.0
-	github.com/mattn/go-sqlite3 v1.14.44
+	github.com/mattn/go-sqlite3 v1.14.55
 	github.com/oapi-codegen/runtime v1.10.0
 	github.com/samber/lo v1.53.0
 	github.com/shopspring/decimal v1.6.0
-	github.com/vektah/gqlparser/v2 v2.5.64
+	github.com/vektah/gqlparser/v2 v2.5.66
 	github.com/zhevron/gqlgen-opentelemetry v1.0.4
 	go.opentelemetry.io/otel v1.48.0
 	go.opentelemetry.io/otel/sdk v1.48.0
 	go.opentelemetry.io/otel/trace v1.48.0
-	golang.org/x/text v0.44.0
+	golang.org/x/text v0.45.0
 )
 
 require (
@@ -105,7 +105,7 @@ require (
 	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
 	golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf // indirect
 	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
