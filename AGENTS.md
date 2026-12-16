@@ -173,7 +173,7 @@ ports 3000 or 5173, and do not start a second app process outside `just worktree
 - Market data: EODHD provider when `EODHD_API_KEY` is set, otherwise Yahoo Finance fallback (see `apps/api/internal/market`)
 - Dev login shortcut: `/auth/local/callback` issues a JWT for `joey@corgimoney.com` when `!cfg.IsProd` (uses `PrivacyBypass` context)
 - Tests: 3 Go test files in `apps/api/gql/` (member mutations, aggregations, view-user resolvers) + `apps/api/ent/rules/privacy_test.go`. Frontend: Vitest configured, minimal coverage today (`apps/web/src/lib/date-range.test.ts`).
-- CI (`.github/workflows/ci.yml`): frontend Vitest + Prettier + ESLint + TSC + Vite build, server `golangci-lint v2.11.4` + `go mod tidy` + `go build ./...`
+- CI (`.github/workflows/ci.yml`): frontend Vitest + Prettier + ESLint + TSC + Vite build, server `golangci-lint v2.15.0` + `go mod tidy` + `go build ./...`
 - Not implemented (by design today): GraphQL subscriptions, WebSocket/SSE push, background job queue, cron jobs, feature flags, A/B tests
 - `apps/web/src/components/ui/icons-data.ts` is 17k lines of icon metadata — expected, not a bug
 - Migration generation requires `MIGRATION_DATABASE_URL` pointing at a dedicated disposable PostgreSQL database. Never use the application database for Atlas replay.
