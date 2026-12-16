@@ -61,8 +61,12 @@ function loadIcon(name: IconName) {
         : null,
     )
     .then((module) => {
-      if (!module) return
-      icons.set(name, module.__iconNode)
+      // lucide-react 1.x exposes the node as __iconData.node at runtime.
+      // The old __iconNode export is gone, and caching its undefined value
+      // left every category stuck on the fallback icon.
+      const iconNode = module?.__iconData?.node
+      if (!iconNode?.length) return
+      icons.set(name, iconNode)
       listeners.get(name)?.forEach((listener) => listener())
     })
     .catch(() => {
