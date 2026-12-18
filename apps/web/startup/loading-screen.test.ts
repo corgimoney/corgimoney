@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { expect, it } from 'vitest'
 
+// Spawns a Node subprocess importing Astryx; give it room beyond the 5s default.
 it('builds a small Astryx loading surface without application scripts or stylesheets', () => {
   // Exercise the build-time Node entry, not Vite's browser URL rewriting.
   const { markup, css } = JSON.parse(
@@ -37,4 +38,4 @@ it('builds a small Astryx loading surface without application scripts or stylesh
   expect(css).toContain('light-dark(')
   expect(css).toContain('--spacing-6:')
   expect(Buffer.byteLength(markup + css)).toBeLessThan(25000)
-})
+}, 20000)
