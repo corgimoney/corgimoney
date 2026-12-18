@@ -14,7 +14,9 @@ it('builds a small Astryx loading surface without application scripts or stylesh
       { encoding: 'utf8' },
     ),
   )
-  expect(markup).toContain('astryx-spinner')
+  expect(markup).not.toContain('astryx-spinner')
+  expect(markup).toContain('id="app-startup-tagline"')
+  expect(markup).toContain('Know where your money goes.')
   expect(markup).toContain('astryx-heading')
   expect(markup).toContain('astryx-button')
   expect(markup).toContain('id="app-startup-status"')

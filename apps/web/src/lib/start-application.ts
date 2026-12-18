@@ -9,6 +9,7 @@ export async function startApplication(load: () => Promise<ApplicationModule>) {
   const startup = document.getElementById('app-startup')
   const status = document.getElementById('app-startup-status')
   const retry = document.getElementById('app-startup-retry')
+  const tagline = document.getElementById('app-startup-tagline')
   let chinese = false
   try {
     const language = localStorage.getItem('corgi-language')
@@ -22,11 +23,24 @@ export async function startApplication(load: () => Promise<ApplicationModule>) {
     /* Storage is optional. */
   }
   if (status) status.textContent = chinese ? '正在加载…' : 'Loading…'
+  if (tagline && chinese) tagline.textContent = '清楚知道钱花在哪里。'
   try {
     const app = await load()
     await app.mountApp(() => {
-      startup?.remove()
-      document.getElementById('app-startup-style')?.remove()
+      const remove = () => {
+        startup?.remove()
+        document.getElementById('app-startup-style')?.remove()
+      }
+      // Fade into the app instead of cutting; skip the wait for reduced motion.
+      if (
+        !startup ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        remove()
+        return
+      }
+      startup.setAttribute('data-leaving', '')
+      window.setTimeout(remove, 240)
     })
   } catch {
     startup?.setAttribute('data-failed', '')
