@@ -7,7 +7,6 @@ import postcss from 'postcss'
 import { Stack } from '@astryxdesign/core/Stack'
 import { Heading } from '@astryxdesign/core/Heading'
 import { Text } from '@astryxdesign/core/Text'
-import { Spinner } from '@astryxdesign/core/Spinner'
 import { Button } from '@astryxdesign/core/Button'
 
 // Render real Astryx components at build time. Neither React nor the full theme
@@ -27,20 +26,24 @@ export function loadingScreen() {
         h('img', {
           id: 'app-startup-logo',
           src: '/android-chrome-192x192.png',
-          width: 80,
-          height: 80,
+          width: 96,
+          height: 96,
           alt: '',
           fetchPriority: 'high',
         }),
         h(
-          'section',
-          { id: 'app-startup-indicator', 'aria-hidden': true },
-          h(Spinner, { size: 'xl', shade: 'subtle' }),
-        ),
-        h(
           Heading,
           { level: 2, accessibilityLevel: 1, justify: 'center' },
           'Corgi Money',
+        ),
+        h(
+          Text,
+          {
+            id: 'app-startup-tagline',
+            type: 'supporting',
+            justify: 'center',
+          },
+          'Know where your money goes.',
         ),
         h(
           'section',

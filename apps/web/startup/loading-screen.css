@@ -15,6 +15,7 @@
   text-align: center;
   /* Bootstrap text must not move when the application font becomes available. */
   font-family: system-ui, sans-serif;
+  transition: opacity 240ms ease-out;
 }
 #app-startup[data-theme='light'] {
   color-scheme: light;
@@ -22,12 +23,60 @@
 #app-startup[data-theme='dark'] {
   color-scheme: dark;
 }
+/* Optical centering: a centered group reads low, so lift it slightly. */
+#app-startup > * {
+  transform: translateY(-3vh);
+}
 #app-startup-logo {
   border-radius: var(--radius-container);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  /* The one loading signal: a gentle breath instead of a spinner. */
+  animation: app-startup-breathe 2.4s ease-in-out infinite;
+}
+@keyframes app-startup-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+#app-startup-tagline {
+  color: var(--color-text-secondary);
+}
+/* Status text only earns its place on a slow load; fast loads stay silent. */
+#app-startup-status {
+  opacity: 0;
+  animation: app-startup-status-in 400ms ease-out 2.5s forwards;
+}
+@keyframes app-startup-status-in {
+  to {
+    opacity: 1;
+  }
+}
+#app-startup[data-failed] #app-startup-logo {
+  animation: none;
+}
+#app-startup[data-failed] #app-startup-status {
+  opacity: 1;
+  animation: none;
+}
+#app-startup[data-leaving] {
+  opacity: 0;
+  pointer-events: none;
 }
 #app-startup [hidden] {
   display: none !important;
 }
-#app-startup[data-failed] #app-startup-indicator {
-  visibility: hidden;
+@media (prefers-reduced-motion: reduce) {
+  #app-startup {
+    transition: none;
+  }
+  #app-startup-logo {
+    animation: none;
+  }
+  #app-startup-status {
+    animation-delay: 0s;
+  }
 }

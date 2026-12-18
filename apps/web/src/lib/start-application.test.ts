@@ -5,7 +5,7 @@ import { startApplication } from './start-application'
 beforeEach(() => {
   localStorage.clear()
   document.body.innerHTML =
-    '<style id="app-startup-style"></style><section id="app-startup"><p id="app-startup-status">Loading…</p><section id="app-startup-retry" hidden><button><span class="astryx-text">Reload</span></button></section></section><div id="app"></div>'
+    '<style id="app-startup-style"></style><section id="app-startup"><p id="app-startup-tagline">Know where your money goes.</p><p id="app-startup-status">Loading…</p><section id="app-startup-retry" hidden><button><span class="astryx-text">Reload</span></button></section></section><div id="app"></div>'
 })
 afterEach(() => vi.restoreAllMocks())
 
@@ -27,7 +27,14 @@ it('keeps the HTML loading screen until React commits, not just until JS downloa
   })
   await task
   expect(document.getElementById('app-startup')).not.toBeNull()
+  vi.useFakeTimers()
   commit!()
+  // Fades out over the committed app, then removes itself.
+  expect(
+    document.getElementById('app-startup')?.hasAttribute('data-leaving'),
+  ).toBe(true)
+  vi.advanceTimersByTime(240)
+  vi.useRealTimers()
   expect(document.getElementById('app-startup')).toBeNull()
   expect(document.getElementById('app-startup-style')).toBeNull()
   expect(document.getElementById('app')).not.toBeNull()
@@ -52,6 +59,9 @@ it('uses the saved language and appearance before the application loads', async 
   await startApplication(async () => ({ mountApp: () => {} }))
   expect(document.getElementById('app-startup-status')?.textContent).toBe(
     '正在加载…',
+  )
+  expect(document.getElementById('app-startup-tagline')?.textContent).toBe(
+    '清楚知道钱花在哪里。',
   )
   expect(
     document.getElementById('app-startup')?.getAttribute('data-theme'),
