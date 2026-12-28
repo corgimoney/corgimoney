@@ -2,6 +2,7 @@ import { AccountAvatar } from '@/components/account-avatar'
 import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
 import { FormError } from '@/components/form-error'
+import { firstFieldErrorMessage, useInvalidSubmitToast } from '@/lib/form-validation'
 import { Button } from '@astryxdesign/core/Button'
 import { Card } from '@astryxdesign/core/Card'
 import { FormLayout } from '@astryxdesign/core/FormLayout'
@@ -69,6 +70,7 @@ export function EditAccount({ fragmentRef }: EditAccountProps) {
   const [commitUpdateMutation, isUpdateMutationInFlight] =
     useMutation<editAccountMutation>(editAccountMutation)
 
+  const invalidSubmitToast = useInvalidSubmitToast()
   const form = useForm({
     defaultValues: {
       name: data.name,
@@ -76,6 +78,10 @@ export function EditAccount({ fragmentRef }: EditAccountProps) {
     },
     validators: {
       onSubmit: formSchema,
+    },
+    onSubmitInvalid: ({ formApi }) => {
+      const message = firstFieldErrorMessage(formApi.state.fieldMeta)
+      if (message) invalidSubmitToast(message)
     },
     onSubmit: async ({ value }) => {
       const formData = formSchema.parse(value)

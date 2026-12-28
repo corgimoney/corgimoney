@@ -11,7 +11,7 @@ import {
   MerchantPicker,
   type MerchantSelection,
 } from '@/components/merchant-picker'
-import { FormError } from '@/components/form-error'
+import { useInvalidSubmitToast } from '@/lib/form-validation'
 import { useHousehold } from '@/hooks/use-household'
 import { commitMutationResult } from '@/lib/relay'
 import type { mergeMerchantMutation } from './__generated__/mergeMerchantMutation.graphql'
@@ -45,12 +45,11 @@ export function MergeMerchant({
   const toast = useToast()
   const saving = useRef(false)
   const [target, setTarget] = useState<MerchantSelection | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const invalidSubmitToast = useInvalidSubmitToast()
   const [commit, pending] = useMutation<mergeMerchantMutation>(mutation)
   const merge = async () => {
     if (!target?.id || target.id === merchant.id || pending || saving.current)
       return
-    setError(null)
     saving.current = true
     const result = await commitMutationResult<mergeMerchantMutation>(commit, {
       variables: { sourceID: merchant.id, targetID: target.id },
@@ -60,7 +59,7 @@ export function MergeMerchant({
     })
     saving.current = false
     if (result.status === 'error') {
-      setError(t`Could not merge these merchants. Please try again.`)
+      invalidSubmitToast(t`Could not merge these merchants. Please try again.`)
       return
     }
     const count = i18n.number(result.data.mergeMerchant.reassignedCount)
@@ -94,7 +93,6 @@ export function MergeMerchant({
               {target?.id && (
                 <Text color="secondary">{t`${target.name} will keep its name and logo. ${merchant.name} will be removed. This cannot be undone.`}</Text>
               )}
-              {error && <FormError>{error}</FormError>}
             </Stack>
           </LayoutContent>
         }

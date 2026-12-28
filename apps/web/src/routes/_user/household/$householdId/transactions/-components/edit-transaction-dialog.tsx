@@ -13,6 +13,7 @@ import { MobileEditTransaction } from './mobile-edit-transaction'
 import { Layout, LayoutContent, LayoutFooter } from '@astryxdesign/core/Layout'
 import { FinanceDateInput } from '@/components/finance-date-input'
 import { FormError } from '@/components/form-error'
+import { firstFieldErrorMessage, useInvalidSubmitToast } from '@/lib/form-validation'
 import { Button } from '@astryxdesign/core/Button'
 import {
   TransactionOption,
@@ -267,7 +268,7 @@ function EditTransactionContent({
     description: z
       .string()
       .max(256, t`Description must be at most 256 characters.`),
-    datetime: z.date(),
+    datetime: z.date({ error: t`Choose a date` }),
     categoryId: z.string().min(1, t`Please select a category`),
     excludeFromReports: z.boolean(),
     pending: z.boolean(),
@@ -375,6 +376,7 @@ function EditTransactionContent({
         return cat.type === transaction.category.type
       }) ?? []
 
+  const invalidSubmitToast = useInvalidSubmitToast()
   const form = useForm({
     defaultValues: {
       merchant: (transaction.merchant ?? null) as MerchantSelection | null,
@@ -387,6 +389,10 @@ function EditTransactionContent({
     },
     validators: {
       onSubmit: formSchema,
+    },
+    onSubmitInvalid: ({ formApi }) => {
+      const message = firstFieldErrorMessage(formApi.state.fieldMeta)
+      if (message) invalidSubmitToast(message)
     },
     onSubmit: async ({ value }) => {
       const formData = formSchema.parse(value)

@@ -15,6 +15,7 @@ import { useRef } from 'react'
 import { Grid } from '@astryxdesign/core/Grid'
 import { FinanceDateInput } from '@/components/finance-date-input'
 import { FormError } from '@/components/form-error'
+import { firstFieldErrorMessage } from '@/lib/form-validation'
 import { Button } from '@astryxdesign/core/Button'
 import { TransactionFormFields } from '@/components/transaction-form-fields'
 import { NumberInput } from '@astryxdesign/core/NumberInput'
@@ -106,8 +107,10 @@ export function NewMove({ fragmentRef }: NewMoveProps) {
     description: z
       .string()
       .max(256, t`Description must be at most 256 characters.`),
-    shares: z.number().positive(t`Shares must be positive`),
-    datetime: z.date(),
+    shares: z
+      .number({ error: t`Enter shares` })
+      .positive(t`Shares must be positive`),
+    datetime: z.date({ error: t`Choose a date` }),
     ownerUserID: z.string().min(1, t`Please select an owner`),
     fromInvestmentId: z.string().min(1, t`Please select a from investment`),
     toInvestmentId: z.string().min(1, t`Please select a to investment`),
@@ -292,6 +295,8 @@ export function NewMove({ fragmentRef }: NewMoveProps) {
     try {
       await form.handleSubmit()
       return form.state.isValid
+        ? true
+        : (firstFieldErrorMessage(form.state.fieldMeta) ?? false)
     } finally {
       submissionIntent.current = null
     }

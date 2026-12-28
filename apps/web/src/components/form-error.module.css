@@ -1,0 +1,24 @@
+/* Subtle shake for the first invalid field on a failed save. Transform
+   only, so it never shifts layout. */
+@keyframes form-error-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.shake {
+  animation: form-error-shake 240ms ease-in-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake {
+    animation: none;
+  }
+}

@@ -16,6 +16,7 @@ import { useState, type ReactNode } from 'react'
 import { ComposerContext } from './context'
 import { ComposerEditor } from './controls'
 import { HorizontalChipRail } from '@/components/horizontal-chip-rail'
+import { useInvalidSubmitToast } from '@/lib/form-validation'
 
 export function MobileTransactionComposer({
   kind,
@@ -60,7 +61,7 @@ export function MobileTransactionComposer({
   firstAmount: string
   pending: boolean
   onReset?: () => void
-  onSave: (again: boolean) => Promise<boolean>
+  onSave: (again: boolean) => Promise<boolean | string>
 }) {
   const { t } = useLingui()
   const editorScroll = useScrollableArea({
@@ -80,7 +81,7 @@ export function MobileTransactionComposer({
   const [target, setTarget] = useState<HTMLElement | null>(null)
   const [keypadTarget, setKeypadTarget] = useState<HTMLElement | null>(null)
   const [saving, setSaving] = useState(false)
-  const [error, setError] = useState('')
+  const invalidSubmitToast = useInvalidSubmitToast()
   const busy = saving || pending
   // A currency change can swap the single amount for debit/credit inputs.
   const [lastFirstAmount, setLastFirstAmount] = useState(firstAmount)
@@ -92,12 +93,18 @@ export function MobileTransactionComposer({
     if (busy) return
     onPendingChange?.(true)
     setSaving(true)
-    setError('')
     try {
-      const valid = await onSave(again)
-      if (!valid) setError(t`Check the highlighted fields before saving.`)
+      const result = await onSave(again)
+      if (result !== true)
+        invalidSubmitToast(
+          typeof result === 'string'
+            ? result
+            : t`Check the highlighted fields before saving.`,
+        )
     } catch {
-      setError(t`Could not save. Your entry is still here—please try again.`)
+      invalidSubmitToast(
+        t`Could not save. Your entry is still here—please try again.`,
+      )
     } finally {
       setSaving(false)
       onPendingChange?.(false)
@@ -248,7 +255,6 @@ export function MobileTransactionComposer({
               </ComposerEditor>
               <Stack gap={4}>
                 <Stack ref={setKeypadTarget} />
-                {error && <Text role="alert">{error}</Text>}
                 <Stack direction="horizontal" gap={3} align="center">
                   {mode === 'create' && onReset && (
                     <IconButton
@@ -260,7 +266,6 @@ export function MobileTransactionComposer({
                       isDisabled={busy}
                       onClick={() => {
                         onReset()
-                        setError('')
                         setEditor(null)
                         setActiveAmount(firstAmount)
                         setSelectedCategory(null)

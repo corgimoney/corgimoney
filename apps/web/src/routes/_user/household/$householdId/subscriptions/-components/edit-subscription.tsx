@@ -4,6 +4,7 @@ import { Trans } from '@lingui/react/macro'
 import { Layout, LayoutContent } from '@astryxdesign/core/Layout'
 import { FinanceDateInput } from '@/components/finance-date-input'
 import { FormError } from '@/components/form-error'
+import { firstFieldErrorMessage, useInvalidSubmitToast } from '@/lib/form-validation'
 import { SearchSelect } from '@/components/search-select'
 import { Avatar } from '@astryxdesign/core/Avatar'
 import { Button } from '@astryxdesign/core/Button'
@@ -113,7 +114,7 @@ export function EditSubscription({ fragmentRef }: EditSubscriptionProps) {
       .int()
       .min(1, t`Interval count must be at least 1.`)
       .max(100, t`Interval count must be at most 100.`),
-    startDate: z.date(),
+    startDate: z.date({ error: t`Choose a date` }),
     cost: z.string(),
     currencyCode: z.string(),
     active: z.boolean(),
@@ -138,6 +139,7 @@ export function EditSubscription({ fragmentRef }: EditSubscriptionProps) {
 
   const { household } = useHousehold()
 
+  const invalidSubmitToast = useInvalidSubmitToast()
   const form = useForm({
     defaultValues: {
       name: data.name,
@@ -151,6 +153,10 @@ export function EditSubscription({ fragmentRef }: EditSubscriptionProps) {
     },
     validators: {
       onSubmit: formSchema,
+    },
+    onSubmitInvalid: ({ formApi }) => {
+      const message = firstFieldErrorMessage(formApi.state.fieldMeta)
+      if (message) invalidSubmitToast(message)
     },
     onSubmit: async ({ value }) => {
       const formData = formSchema.parse(value)

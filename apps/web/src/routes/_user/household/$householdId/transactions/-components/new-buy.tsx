@@ -14,6 +14,7 @@ import { useIsMobile } from '@/hooks/use-mobile'
 import { Grid } from '@astryxdesign/core/Grid'
 import { FinanceDateInput } from '@/components/finance-date-input'
 import { FormError } from '@/components/form-error'
+import { firstFieldErrorMessage } from '@/lib/form-validation'
 import { useLogTransaction } from '@/hooks/use-log-transaction'
 import { Button } from '@astryxdesign/core/Button'
 import { TransactionFormFields } from '@/components/transaction-form-fields'
@@ -102,10 +103,16 @@ export function NewBuy({ fragmentRef }: NewBuyProps) {
     description: z
       .string()
       .max(256, t`Description must be at most 256 characters.`),
-    shares: z.number().positive(t`Shares must be positive`),
-    pricePerShare: z.number().positive(t`Price per share must be positive`),
-    totalPaid: z.number().positive(t`Total paid must be positive`),
-    datetime: z.date(),
+    shares: z
+      .number({ error: t`Enter shares` })
+      .positive(t`Shares must be positive`),
+    pricePerShare: z
+      .number({ error: t`Enter a price per share` })
+      .positive(t`Price per share must be positive`),
+    totalPaid: z
+      .number({ error: t`Enter the total paid` })
+      .positive(t`Total paid must be positive`),
+    datetime: z.date({ error: t`Choose a date` }),
     ownerUserID: z.string().min(1, t`Please select an owner`),
     accountId: z.string().min(1, t`Please select an account`),
     investmentId: z.string().min(1, t`Please select an investment`),
@@ -269,6 +276,8 @@ export function NewBuy({ fragmentRef }: NewBuyProps) {
     try {
       await form.handleSubmit()
       return form.state.isValid
+        ? true
+        : (firstFieldErrorMessage(form.state.fieldMeta) ?? false)
     } finally {
       submissionIntent.current = null
     }

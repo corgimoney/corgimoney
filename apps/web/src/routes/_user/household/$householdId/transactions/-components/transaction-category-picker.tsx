@@ -5,7 +5,6 @@ import { PlusIcon } from 'lucide-react'
 import composerStyles from '@/components/transaction-composer/composer.module.css'
 import { ScrollingName } from '@/components/scrolling-name'
 import { useLingui } from '@lingui/react/macro'
-import { Trans } from '@lingui/react/macro'
 import { useMemo, useState } from 'react'
 import { Typeahead, type SearchSource } from '@astryxdesign/core/Typeahead'
 import { useHousehold } from '@/hooks/use-household'
@@ -266,11 +265,6 @@ export function TransactionCategoryPicker({
           )}
         </Stack>
       </ScrollableArea>
-      {invalid && (
-        <Text role="alert">
-          <Trans>Choose a category.</Trans>
-        </Text>
-      )}
     </Stack>
   ) : (
     <Typeahead<CategoryItem>

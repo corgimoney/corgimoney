@@ -92,7 +92,7 @@ export function ComposerChoice<T>({
           setQuery('')
           composer.setEditor(name)
         }}
-        variant={invalid ? 'primary' : 'secondary'}
+        variant={invalid ? 'destructive' : 'secondary'}
       >
         <Stack
           direction="horizontal"
@@ -232,7 +232,7 @@ export function ComposerAmount({
         isDisabled={disabled}
         aria-pressed={active}
         aria-invalid={invalid}
-        variant={active ? 'primary' : 'secondary'}
+        variant={invalid ? 'destructive' : active ? 'primary' : 'secondary'}
         onClick={() => {
           composer.setActiveAmount(name)
           composer.setEditor(null)

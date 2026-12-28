@@ -5,6 +5,7 @@ import { Trans } from '@lingui/react/macro'
 import { environment } from '@/environment'
 import type { newInvestmentQuoteLookupQuery } from './__generated__/newInvestmentQuoteLookupQuery.graphql'
 import { FormError } from '@/components/form-error'
+import { firstFieldErrorMessage, useInvalidSubmitToast } from '@/lib/form-validation'
 import { SearchSelect } from '@/components/search-select'
 import { Avatar } from '@astryxdesign/core/Avatar'
 import { Button } from '@astryxdesign/core/Button'
@@ -150,8 +151,10 @@ export function NewInvestment({
       .min(1, t`Investment symbol must be at least 1 character.`)
       .max(32, t`Investment symbol must be at most 32 characters.`),
     type: z.literal(['stock', 'crypto']),
-    amount: z.number(),
-    costBasis: z.number().nonnegative(t`Average cost cannot be negative`),
+    amount: z.number({ error: t`Enter an amount` }),
+    costBasis: z
+      .number({ error: t`Enter an average cost` })
+      .nonnegative(t`Average cost cannot be negative`),
     accountId: z.string(),
   })
 
@@ -197,6 +200,7 @@ export function NewInvestment({
       })
       .filter((account) => account.type === 'investment') ?? []
 
+  const invalidSubmitToast = useInvalidSubmitToast()
   const form = useForm({
     defaultValues: {
       name: '',
@@ -208,6 +212,10 @@ export function NewInvestment({
     },
     validators: {
       onSubmit: formSchema,
+    },
+    onSubmitInvalid: ({ formApi }) => {
+      const message = firstFieldErrorMessage(formApi.state.fieldMeta)
+      if (message) invalidSubmitToast(message)
     },
     onSubmit: async ({ value }) => {
       const formData = formSchema.parse(value)

@@ -258,7 +258,23 @@ it('shows validation instead of submitting an incomplete entry', async () => {
   render(<NewExpense fragmentRef={fixture as never} />)
   fireEvent.click(screen.getByRole('button', { name: 'Food' }))
   fireEvent.click(await screen.findByRole('button', { name: 'Save' }))
-  await screen.findByText('Check the highlighted fields before saving.')
+  await waitFor(() =>
+    expect(mocks.toast).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: 'error',
+        body: 'Enter an amount',
+        uniqueID: 'form-validation',
+        collisionBehavior: 'overwrite',
+      }),
+    ),
+  )
+  // No inline error box: nothing is inserted into the form layout.
+  expect(screen.queryByText(/Invalid input/)).toBeNull()
+  expect(
+    screen
+      .getByRole('button', { name: 'Edit Amount: $0' })
+      .getAttribute('aria-invalid'),
+  ).toBe('true')
   expect(mocks.commit).not.toHaveBeenCalled()
   expect(mocks.close).not.toHaveBeenCalled()
 })
@@ -589,7 +605,14 @@ it('keeps the draft but clears a removed account before submission', async () =>
   )
   expect(screen.queryByRole('button', { name: 'Account: Checking' })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
-  await screen.findByRole('alert')
+  await waitFor(() =>
+    expect(mocks.toast).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: 'error',
+        body: 'Please select an account',
+      }),
+    ),
+  )
   expect(mocks.commit).not.toHaveBeenCalled()
   fireEvent.click(
     screen.getByRole('button', { name: /^(Note|Keep this draft)$/ }),

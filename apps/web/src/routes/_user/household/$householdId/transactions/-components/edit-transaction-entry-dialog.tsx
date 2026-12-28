@@ -4,6 +4,7 @@ import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
 import { Layout, LayoutContent } from '@astryxdesign/core/Layout'
 import { FormError } from '@/components/form-error'
+import { firstFieldErrorMessage, useInvalidSubmitToast } from '@/lib/form-validation'
 import { SearchSelect } from '@/components/search-select'
 import { Button } from '@astryxdesign/core/Button'
 import { DialogHeader } from '@astryxdesign/core/Dialog'
@@ -77,7 +78,9 @@ export function EditTransactionEntryDialog({
   const { t } = useLingui()
   const financeLabel = useFinanceLabel()
   const formSchema = z.object({
-    amount: z.number().positive(t`Amount must be positive`),
+    amount: z
+      .number({ error: t`Enter an amount` })
+      .positive(t`Amount must be positive`),
     accountId: z.string().min(1, t`Please select an account`),
   })
 
@@ -94,6 +97,7 @@ export function EditTransactionEntryDialog({
 
   const originalSign = parseFloat(currentAmount) < 0 ? -1 : 1
 
+  const invalidSubmitToast = useInvalidSubmitToast()
   const form = useForm({
     defaultValues: {
       amount: Math.abs(parseFloat(currentAmount)),
@@ -101,6 +105,10 @@ export function EditTransactionEntryDialog({
     },
     validators: {
       onSubmit: formSchema,
+    },
+    onSubmitInvalid: ({ formApi }) => {
+      const message = firstFieldErrorMessage(formApi.state.fieldMeta)
+      if (message) invalidSubmitToast(message)
     },
     onSubmit: async ({ value }) => {
       const formData = formSchema.parse(value)

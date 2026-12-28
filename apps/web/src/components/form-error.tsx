@@ -1,21 +1,16 @@
-import { FieldStatus } from '@astryxdesign/core/FieldStatus'
 import type { ReactNode } from 'react'
 
-export function FormError({
-  errors,
-  children,
-  id,
-}: {
+/**
+ * Formerly rendered an Astryx FieldStatus box under the field, which shoved
+ * everything below it down when an error appeared. Errors now highlight the
+ * field in place and surface via useInvalidSubmitToast
+ * (@/lib/form-validation), so this renders nothing and exists only to keep
+ * call sites stable.
+ */
+export function FormError(_props: {
   errors?: readonly ({ message?: string } | undefined)[]
   children?: ReactNode
   id?: string
 }) {
-  const message =
-    children ??
-    [...new Set(errors?.map((error) => error?.message).filter(Boolean))].join(
-      '. ',
-    )
-  return message ? (
-    <FieldStatus id={id} type="error" message={String(message)} />
-  ) : null
+  return null
 }

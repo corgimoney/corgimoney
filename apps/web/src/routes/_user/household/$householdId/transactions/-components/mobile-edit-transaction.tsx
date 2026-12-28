@@ -384,7 +384,19 @@ export function MobileEditTransaction({
           !l.investmentId,
       )
     )
-      return false
+      return !categoryId
+        ? t`Please select a category`
+        : description.length > 256
+          ? t`Description must be at most 256 characters.`
+          : entries.some((e) => !isPositive(e.amount))
+            ? t`Enter an amount`
+            : entries.some((e) => !accountMap.has(e.accountId))
+              ? t`Please select an account`
+              : lots.some((l) => !isPositive(l.amount))
+                ? t`Enter shares`
+                : lots.some((l) => !/^\d+(\.\d+)?$/.test(l.price))
+                  ? t`Enter a price per share`
+                  : t`Please select an investment`
     const entryInput = (index: number) => {
       const e = entries[index],
         original = originalEntries[index]
