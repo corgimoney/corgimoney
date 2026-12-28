@@ -39,13 +39,15 @@ const MAIN_NAV = NAV.filter(
     item.link.to !== '/household/$householdId/settings' &&
     item.link.to !== '/household/$householdId/subscriptions' &&
     item.link.to !== '/household/$householdId/categories' &&
-    item.link.to !== '/household/$householdId/merchants',
+    item.link.to !== '/household/$householdId/merchants' &&
+    item.link.to !== '/household/$householdId/tags',
 )
 
 const INSIGHTS_NAV = NAV.filter(
   (item) =>
     item.link.to === '/household/$householdId/categories' ||
-    item.link.to === '/household/$householdId/merchants',
+    item.link.to === '/household/$householdId/merchants' ||
+    item.link.to === '/household/$householdId/tags',
 )
 
 const TOOLS_NAV = NAV.filter(

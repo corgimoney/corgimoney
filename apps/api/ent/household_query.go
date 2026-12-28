@@ -23,6 +23,7 @@ import (
 	"corgimoney.com/ent/snapshotentry"
 	"corgimoney.com/ent/snapshotinvestment"
 	"corgimoney.com/ent/snapshotrate"
+	"corgimoney.com/ent/tag"
 	"corgimoney.com/ent/transaction"
 	"corgimoney.com/ent/transactioncategory"
 	"corgimoney.com/ent/transactionentry"
@@ -42,6 +43,7 @@ type HouseholdQuery struct {
 	inters                          []Interceptor
 	predicates                      []predicate.Household
 	withMerchants                   *MerchantQuery
+	withTags                        *TagQuery
 	withSnapshotAccounts            *SnapshotAccountQuery
 	withSnapshotInvestments         *SnapshotInvestmentQuery
 	withUsers                       *UserQuery
@@ -61,6 +63,7 @@ type HouseholdQuery struct {
 	loadTotal                       []func(context.Context, []*Household) error
 	modifiers                       []func(*sql.Selector)
 	withNamedMerchants              map[string]*MerchantQuery
+	withNamedTags                   map[string]*TagQuery
 	withNamedSnapshotAccounts       map[string]*SnapshotAccountQuery
 	withNamedSnapshotInvestments    map[string]*SnapshotInvestmentQuery
 	withNamedUsers                  map[string]*UserQuery
@@ -128,6 +131,28 @@ func (_q *HouseholdQuery) QueryMerchants() *MerchantQuery {
 			sqlgraph.From(household.Table, household.FieldID, selector),
 			sqlgraph.To(merchant.Table, merchant.FieldID),
 			sqlgraph.Edge(sqlgraph.O2M, false, household.MerchantsTable, household.MerchantsColumn),
+		)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
+		return fromU, nil
+	}
+	return query
+}
+
+// QueryTags chains the current query on the "tags" edge.
+func (_q *HouseholdQuery) QueryTags() *TagQuery {
+	query := (&TagClient{config: _q.config}).Query()
+	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
+		if err := _q.prepareQuery(ctx); err != nil {
+			return nil, err
+		}
+		selector := _q.sqlQuery(ctx)
+		if err := selector.Err(); err != nil {
+			return nil, err
+		}
+		step := sqlgraph.NewStep(
+			sqlgraph.From(household.Table, household.FieldID, selector),
+			sqlgraph.To(tag.Table, tag.FieldID),
+			sqlgraph.Edge(sqlgraph.O2M, false, household.TagsTable, household.TagsColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -680,6 +705,7 @@ func (_q *HouseholdQuery) Clone() *HouseholdQuery {
 		inters:                     append([]Interceptor{}, _q.inters...),
 		predicates:                 append([]predicate.Household{}, _q.predicates...),
 		withMerchants:              _q.withMerchants.Clone(),
+		withTags:                   _q.withTags.Clone(),
 		withSnapshotAccounts:       _q.withSnapshotAccounts.Clone(),
 		withSnapshotInvestments:    _q.withSnapshotInvestments.Clone(),
 		withUsers:                  _q.withUsers.Clone(),
@@ -711,6 +737,17 @@ func (_q *HouseholdQuery) WithMerchants(opts ...func(*MerchantQuery)) *Household
 		opt(query)
 	}
 	_q.withMerchants = query
+	return _q
+}
+
+// WithTags tells the query-builder to eager-load the nodes that are connected to
+// the "tags" edge. The optional arguments are used to configure the query builder of the edge.
+func (_q *HouseholdQuery) WithTags(opts ...func(*TagQuery)) *HouseholdQuery {
+	query := (&TagClient{config: _q.config}).Query()
+	for _, opt := range opts {
+		opt(query)
+	}
+	_q.withTags = query
 	return _q
 }
 
@@ -974,8 +1011,9 @@ func (_q *HouseholdQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Ho
 	var (
 		nodes       = []*Household{}
 		_spec       = _q.querySpec()
-		loadedTypes = [17]bool{
+		loadedTypes = [18]bool{
 			_q.withMerchants != nil,
+			_q.withTags != nil,
 			_q.withSnapshotAccounts != nil,
 			_q.withSnapshotInvestments != nil,
 			_q.withUsers != nil,
@@ -1019,6 +1057,13 @@ func (_q *HouseholdQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Ho
 		if err := _q.loadMerchants(ctx, query, nodes,
 			func(n *Household) { n.Edges.Merchants = []*Merchant{} },
 			func(n *Household, e *Merchant) { n.Edges.Merchants = append(n.Edges.Merchants, e) }); err != nil {
+			return nil, err
+		}
+	}
+	if query := _q.withTags; query != nil {
+		if err := _q.loadTags(ctx, query, nodes,
+			func(n *Household) { n.Edges.Tags = []*Tag{} },
+			func(n *Household, e *Tag) { n.Edges.Tags = append(n.Edges.Tags, e) }); err != nil {
 			return nil, err
 		}
 	}
@@ -1148,6 +1193,13 @@ func (_q *HouseholdQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Ho
 		if err := _q.loadMerchants(ctx, query, nodes,
 			func(n *Household) { n.appendNamedMerchants(name) },
 			func(n *Household, e *Merchant) { n.appendNamedMerchants(name, e) }); err != nil {
+			return nil, err
+		}
+	}
+	for name, query := range _q.withNamedTags {
+		if err := _q.loadTags(ctx, query, nodes,
+			func(n *Household) { n.appendNamedTags(name) },
+			func(n *Household, e *Tag) { n.appendNamedTags(name, e) }); err != nil {
 			return nil, err
 		}
 	}
@@ -1286,6 +1338,36 @@ func (_q *HouseholdQuery) loadMerchants(ctx context.Context, query *MerchantQuer
 	}
 	query.Where(predicate.Merchant(func(s *sql.Selector) {
 		s.Where(sql.InValues(s.C(household.MerchantsColumn), fks...))
+	}))
+	neighbors, err := query.All(ctx)
+	if err != nil {
+		return err
+	}
+	for _, n := range neighbors {
+		fk := n.HouseholdID
+		node, ok := nodeids[fk]
+		if !ok {
+			return fmt.Errorf(`unexpected referenced foreign-key "household_id" returned %v for node %v`, fk, n.ID)
+		}
+		assign(node, n)
+	}
+	return nil
+}
+func (_q *HouseholdQuery) loadTags(ctx context.Context, query *TagQuery, nodes []*Household, init func(*Household), assign func(*Household, *Tag)) error {
+	fks := make([]driver.Value, 0, len(nodes))
+	nodeids := make(map[int]*Household)
+	for i := range nodes {
+		fks = append(fks, nodes[i].ID)
+		nodeids[nodes[i].ID] = nodes[i]
+		if init != nil {
+			init(nodes[i])
+		}
+	}
+	if len(query.ctx.Fields) > 0 {
+		query.ctx.AppendFieldOnce(tag.FieldHouseholdID)
+	}
+	query.Where(predicate.Tag(func(s *sql.Selector) {
+		s.Where(sql.InValues(s.C(household.TagsColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -1917,6 +1999,20 @@ func (_q *HouseholdQuery) WithNamedMerchants(name string, opts ...func(*Merchant
 		_q.withNamedMerchants = make(map[string]*MerchantQuery)
 	}
 	_q.withNamedMerchants[name] = query
+	return _q
+}
+
+// WithNamedTags tells the query-builder to eager-load the nodes that are connected to the "tags"
+// edge with the given name. The optional arguments are used to configure the query builder of the edge.
+func (_q *HouseholdQuery) WithNamedTags(name string, opts ...func(*TagQuery)) *HouseholdQuery {
+	query := (&TagClient{config: _q.config}).Query()
+	for _, opt := range opts {
+		opt(query)
+	}
+	if _q.withNamedTags == nil {
+		_q.withNamedTags = make(map[string]*TagQuery)
+	}
+	_q.withNamedTags[name] = query
 	return _q
 }
 

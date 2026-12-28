@@ -72,6 +72,12 @@ const transactions = [
     id: 'transfer',
     datetime: '2026-09-07T12:00:00Z',
     description: 'Currency transfer',
+    tags: {
+      edges: [
+        { node: { name: 'furnishing' } },
+        { node: { name: 'tokyo-trip' } },
+      ],
+    },
     excludeFromReports: true,
     pending: true,
     category: { name: 'Transfer', type: 'transfer', icon: null },
@@ -165,6 +171,8 @@ it('keeps transfer legs and investment quantities separate with their currencies
     '72 USD',
   )
   expect(within(cells[3]).getByRole('img', { name: 'Pending' })).toBeTruthy()
+  expect(within(transfer).getByText('#furnishing')).toBeTruthy()
+  expect(within(transfer).getByText('#tokyo-trip')).toBeTruthy()
   expect(
     within(transfer).getByRole('img', { name: 'Excluded from reports' }),
   ).toBeTruthy()

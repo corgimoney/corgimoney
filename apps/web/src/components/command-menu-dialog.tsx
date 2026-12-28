@@ -117,6 +117,7 @@ export default function CommandMenuDialog({
     { label: t`Investments`, to: '/household/$householdId/investments' },
     { label: t`Categories`, to: '/household/$householdId/categories' },
     { label: t`Merchants`, to: '/household/$householdId/merchants' },
+    { label: t`Tags`, to: '/household/$householdId/tags' },
     { label: t`Subscriptions`, to: '/household/$householdId/subscriptions' },
     { label: t`New Account`, to: '/household/$householdId/accounts/new' },
     { label: t`New Investment`, to: '/household/$householdId/investments/new' },

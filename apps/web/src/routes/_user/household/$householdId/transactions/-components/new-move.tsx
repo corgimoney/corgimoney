@@ -1,5 +1,6 @@
 import { requestAverageReview } from '@/hooks/average-cost-review-store'
 import { TransactionFormActions } from '@/components/transaction-form-actions'
+import { TagPicker } from '@/components/tag-picker'
 import { TransactionOption } from '@/components/transaction-options'
 import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
@@ -101,6 +102,7 @@ export function NewMove({ fragmentRef }: NewMoveProps) {
   const { t } = useLingui()
   const formSchema = z.object({
     pending: z.boolean(),
+    tagNames: z.array(z.string()),
     description: z
       .string()
       .max(256, t`Description must be at most 256 characters.`),
@@ -184,6 +186,7 @@ export function NewMove({ fragmentRef }: NewMoveProps) {
     defaultValues: {
       description: '',
       pending: false,
+      tagNames: [] as string[],
       shares: undefined as unknown as number,
       datetime: initialDatetime,
       ownerUserID: defaultOwnerUserID,
@@ -218,6 +221,7 @@ export function NewMove({ fragmentRef }: NewMoveProps) {
         {
           variables: {
             input: {
+              tagNames: value.tagNames,
               transaction: {
                 description: value.description,
                 pending: value.pending,
@@ -263,6 +267,7 @@ export function NewMove({ fragmentRef }: NewMoveProps) {
               {
                 description: '',
                 pending: false,
+                tagNames: value.tagNames,
                 shares: undefined as unknown as number,
                 datetime: value.datetime,
                 ownerUserID: value.ownerUserID,
@@ -334,6 +339,17 @@ export function NewMove({ fragmentRef }: NewMoveProps) {
   const selectedOptions = [...(optionValues.pending ? [t`Pending`] : [])]
 
   const fields = {
+    tagNames: (
+      <form.Field name="tagNames">
+        {(field) => (
+          <TagPicker
+            value={field.state.value}
+            onChange={field.handleChange}
+            disabled={isMutationInFlight}
+          />
+        )}
+      </form.Field>
+    ),
     pending: (
       <form.Field name="pending">
         {(field) => (
@@ -724,7 +740,12 @@ export function NewMove({ fragmentRef }: NewMoveProps) {
         }
         firstAmount={'shares'}
         amounts={<>{fields.shares}</>}
-        chips={<>{ownerOptions.length > 1 && fields.ownerUserID}</>}
+        chips={
+          <>
+            {fields.tagNames}
+            {ownerOptions.length > 1 && fields.ownerUserID}
+          </>
+        }
         date={fields.datetime}
         note={fields.description}
         noteText={optionValues.description}
@@ -822,6 +843,7 @@ export function NewMove({ fragmentRef }: NewMoveProps) {
             >
               {fields.shares}
             </Grid>
+            {fields.tagNames}
           </TransactionFormFields>
         </Stack>
       </Stack>

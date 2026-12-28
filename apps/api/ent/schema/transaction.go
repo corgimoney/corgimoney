@@ -40,6 +40,13 @@ func (Transaction) Fields() []ent.Field {
 func (Transaction) Edges() []ent.Edge {
 	return []ent.Edge{
 		edge.From("merchant", Merchant.Type).Ref("transactions").Field("merchant_id").Unique().Annotations(entgql.Skip(entgql.SkipMutationCreateInput)),
+		// Tags are written only via the custom tagNames arguments
+		// (get-or-create by name in the active household); tag IDs are
+		// never accepted from the client.
+		edge.From("tags", Tag.Type).Ref("transactions").Annotations(
+			entgql.RelayConnection(),
+			entgql.Skip(entgql.SkipMutationCreateInput, entgql.SkipMutationUpdateInput),
+		),
 		edge.From("user", User.Type).
 			Field("user_id").
 			Ref("transactions").

@@ -45,6 +45,9 @@ type SnapshotInvestment func(*sql.Selector)
 // SnapshotRate is the predicate function for snapshotrate builders.
 type SnapshotRate func(*sql.Selector)
 
+// Tag is the predicate function for tag builders.
+type Tag func(*sql.Selector)
+
 // Transaction is the predicate function for transaction builders.
 type Transaction func(*sql.Selector)
 

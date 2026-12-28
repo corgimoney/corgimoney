@@ -1,4 +1,5 @@
 import { TransactionFormActions } from '@/components/transaction-form-actions'
+import { TagPicker } from '@/components/tag-picker'
 import { TransactionOption } from '@/components/transaction-options'
 import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
@@ -90,6 +91,7 @@ export function NewTransfer({ fragmentRef }: NewTransferProps) {
   const { t } = useLingui()
   const formSchema = z.object({
     pending: z.boolean(),
+    tagNames: z.array(z.string()),
     description: z
       .string()
       .max(256, t`Description must be at most 256 characters.`),
@@ -139,6 +141,7 @@ export function NewTransfer({ fragmentRef }: NewTransferProps) {
   const defaultValues: z.infer<typeof formSchema> = {
     description: '',
     pending: false,
+    tagNames: [],
     amount: undefined,
     debitAmount: undefined,
     creditAmount: undefined,
@@ -183,6 +186,7 @@ export function NewTransfer({ fragmentRef }: NewTransferProps) {
         {
           variables: {
             input: {
+              tagNames: value.tagNames,
               transaction: {
                 description: value.description,
                 pending: value.pending,
@@ -224,6 +228,7 @@ export function NewTransfer({ fragmentRef }: NewTransferProps) {
               {
                 description: '',
                 pending: false,
+                tagNames: value.tagNames,
                 amount: undefined,
                 debitAmount: undefined,
                 creditAmount: undefined,
@@ -283,6 +288,17 @@ export function NewTransfer({ fragmentRef }: NewTransferProps) {
   const selectedOptions = [...(optionValues.pending ? [t`Pending`] : [])]
 
   const fields = {
+    tagNames: (
+      <form.Field name="tagNames">
+        {(field) => (
+          <TagPicker
+            value={field.state.value}
+            onChange={field.handleChange}
+            disabled={isMutationInFlight}
+          />
+        )}
+      </form.Field>
+    ),
     pending: (
       <form.Field name="pending">
         {(field) => (
@@ -680,7 +696,12 @@ export function NewTransfer({ fragmentRef }: NewTransferProps) {
             toAmount={isDifferentCurrency ? fields.creditAmount : undefined}
           />
         }
-        chips={ownerOptions.length > 1 && fields.ownerUserID}
+        chips={
+          <>
+            {fields.tagNames}
+            {ownerOptions.length > 1 && fields.ownerUserID}
+          </>
+        }
         date={fields.datetime}
         note={fields.description}
         noteText={optionValues.description}
@@ -730,6 +751,7 @@ export function NewTransfer({ fragmentRef }: NewTransferProps) {
               {fields.toAccountId}
               {isDifferentCurrency && fields.creditAmount}
             </Grid>
+            {fields.tagNames}
           </TransactionFormFields>
         </Stack>
       </Stack>

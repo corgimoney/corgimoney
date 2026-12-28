@@ -4,6 +4,7 @@ import {
   type MerchantSelection,
 } from '@/components/merchant-picker'
 import { TransactionFormActions } from '@/components/transaction-form-actions'
+import { TagPicker } from '@/components/tag-picker'
 import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
 import { useCallback, useRef, useState } from 'react'
@@ -101,6 +102,7 @@ export function NewExpense({ fragmentRef }: NewExpenseProps) {
       })
       .nullable(),
     pending: z.boolean(),
+    tagNames: z.array(z.string()),
     description: z
       .string()
       .max(256, t`Description must be at most 256 characters.`),
@@ -156,6 +158,7 @@ export function NewExpense({ fragmentRef }: NewExpenseProps) {
       merchant: null as MerchantSelection | null,
       description: '',
       pending: false,
+      tagNames: [] as string[],
       amount: undefined as unknown as number,
       datetime: initialDatetime,
       ownerUserID: defaultOwnerUserID,
@@ -177,6 +180,7 @@ export function NewExpense({ fragmentRef }: NewExpenseProps) {
         {
           variables: {
             input: {
+              tagNames: formData.tagNames,
               merchantID: formData.merchant?.id,
               merchantName:
                 formData.merchant && !formData.merchant.id
@@ -218,6 +222,7 @@ export function NewExpense({ fragmentRef }: NewExpenseProps) {
                 merchant: value.merchant,
                 description: '',
                 pending: false,
+                tagNames: value.tagNames,
                 amount: undefined as unknown as number,
                 datetime: value.datetime,
                 ownerUserID: value.ownerUserID,
@@ -275,6 +280,17 @@ export function NewExpense({ fragmentRef }: NewExpenseProps) {
   ]
 
   const fields = {
+    tagNames: (
+      <form.Field name="tagNames">
+        {(field) => (
+          <TagPicker
+            value={field.state.value}
+            onChange={field.handleChange}
+            disabled={isMutationInFlight}
+          />
+        )}
+      </form.Field>
+    ),
     merchant: (
       <form.Field name="merchant">
         {(field) => (
@@ -520,6 +536,7 @@ export function NewExpense({ fragmentRef }: NewExpenseProps) {
           chips={
             <>
               {fields.accountId}
+              {fields.tagNames}
               {ownerOptions.length > 1 && fields.ownerUserID}
             </>
           }
@@ -577,6 +594,7 @@ export function NewExpense({ fragmentRef }: NewExpenseProps) {
               {fields.amount}
               {fields.merchant}
             </Grid>
+            {fields.tagNames}
           </TransactionFormFields>
         </Stack>
       </Stack>

@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<dfba8deb2dcad54a42461cb9060768fa>>
+ * @generated SignedSource<<4b6a05ecf449388abaa4a4d8448c28eb>>
  * @lightSyntaxTransform
  */
 
@@ -39,6 +39,14 @@ export type editTransactionDialogTransactionFragment$data = {
     readonly name: string;
   } | null | undefined;
   readonly pending: boolean;
+  readonly tags: {
+    readonly edges: ReadonlyArray<{
+      readonly node: {
+        readonly id: string;
+        readonly name: string;
+      } | null | undefined;
+    } | null | undefined> | null | undefined;
+  };
   readonly transactionEntries: ReadonlyArray<{
     readonly account: {
       readonly id: string;
@@ -115,6 +123,41 @@ return {
           "args": null,
           "kind": "ScalarField",
           "name": "icon",
+          "storageKey": null
+        }
+      ],
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "concreteType": "TagConnection",
+      "kind": "LinkedField",
+      "name": "tags",
+      "plural": false,
+      "selections": [
+        {
+          "alias": null,
+          "args": null,
+          "concreteType": "TagEdge",
+          "kind": "LinkedField",
+          "name": "edges",
+          "plural": true,
+          "selections": [
+            {
+              "alias": null,
+              "args": null,
+              "concreteType": "Tag",
+              "kind": "LinkedField",
+              "name": "node",
+              "plural": false,
+              "selections": [
+                (v0/*:: as any*/),
+                (v1/*:: as any*/)
+              ],
+              "storageKey": null
+            }
+          ],
           "storageKey": null
         }
       ],
@@ -239,6 +282,6 @@ return {
 };
 })();
 
-(node as any).hash = "8aab326b05444092accfe99b8dec7630";
+(node as any).hash = "5744f22d1ba5bd351f893644e760eb9e";
 
 export default node;

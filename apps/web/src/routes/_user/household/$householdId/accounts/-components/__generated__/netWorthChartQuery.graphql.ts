@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<b9c10b000578233d5b8d63fab89c60d7>>
+ * @generated SignedSource<<edbae23a36441ee334383e72cc4f5d6b>>
  * @lightSyntaxTransform
  */
 
@@ -107,6 +107,8 @@ export type HouseholdWhereInput = {
   hasSnapshotRatesWith?: ReadonlyArray<SnapshotRateWhereInput> | null | undefined;
   hasSnapshots?: boolean | null | undefined;
   hasSnapshotsWith?: ReadonlyArray<SnapshotWhereInput> | null | undefined;
+  hasTags?: boolean | null | undefined;
+  hasTagsWith?: ReadonlyArray<TagWhereInput> | null | undefined;
   hasTransactionCategories?: boolean | null | undefined;
   hasTransactionCategoriesWith?: ReadonlyArray<TransactionCategoryWhereInput> | null | undefined;
   hasTransactionEntries?: boolean | null | undefined;
@@ -276,6 +278,8 @@ export type TransactionWhereInput = {
   hasInvestmentLotsWith?: ReadonlyArray<InvestmentLotWhereInput> | null | undefined;
   hasMerchant?: boolean | null | undefined;
   hasMerchantWith?: ReadonlyArray<MerchantWhereInput> | null | undefined;
+  hasTags?: boolean | null | undefined;
+  hasTagsWith?: ReadonlyArray<TagWhereInput> | null | undefined;
   hasTransactionEntries?: boolean | null | undefined;
   hasTransactionEntriesWith?: ReadonlyArray<TransactionEntryWhereInput> | null | undefined;
   hasUser?: boolean | null | undefined;
@@ -314,6 +318,56 @@ export type TransactionWhereInput = {
   userIDIn?: ReadonlyArray<string> | null | undefined;
   userIDNEQ?: string | null | undefined;
   userIDNotIn?: ReadonlyArray<string> | null | undefined;
+};
+export type TagWhereInput = {
+  and?: ReadonlyArray<TagWhereInput> | null | undefined;
+  createTime?: any | null | undefined;
+  createTimeGT?: any | null | undefined;
+  createTimeGTE?: any | null | undefined;
+  createTimeIn?: ReadonlyArray<any> | null | undefined;
+  createTimeLT?: any | null | undefined;
+  createTimeLTE?: any | null | undefined;
+  createTimeNEQ?: any | null | undefined;
+  createTimeNotIn?: ReadonlyArray<any> | null | undefined;
+  hasHousehold?: boolean | null | undefined;
+  hasHouseholdWith?: ReadonlyArray<HouseholdWhereInput> | null | undefined;
+  hasTransactions?: boolean | null | undefined;
+  hasTransactionsWith?: ReadonlyArray<TransactionWhereInput> | null | undefined;
+  householdID?: string | null | undefined;
+  householdIDIn?: ReadonlyArray<string> | null | undefined;
+  householdIDNEQ?: string | null | undefined;
+  householdIDNotIn?: ReadonlyArray<string> | null | undefined;
+  id?: string | null | undefined;
+  idGT?: string | null | undefined;
+  idGTE?: string | null | undefined;
+  idIn?: ReadonlyArray<string> | null | undefined;
+  idLT?: string | null | undefined;
+  idLTE?: string | null | undefined;
+  idNEQ?: string | null | undefined;
+  idNotIn?: ReadonlyArray<string> | null | undefined;
+  name?: string | null | undefined;
+  nameContains?: string | null | undefined;
+  nameContainsFold?: string | null | undefined;
+  nameEqualFold?: string | null | undefined;
+  nameGT?: string | null | undefined;
+  nameGTE?: string | null | undefined;
+  nameHasPrefix?: string | null | undefined;
+  nameHasSuffix?: string | null | undefined;
+  nameIn?: ReadonlyArray<string> | null | undefined;
+  nameLT?: string | null | undefined;
+  nameLTE?: string | null | undefined;
+  nameNEQ?: string | null | undefined;
+  nameNotIn?: ReadonlyArray<string> | null | undefined;
+  not?: TagWhereInput | null | undefined;
+  or?: ReadonlyArray<TagWhereInput> | null | undefined;
+  updateTime?: any | null | undefined;
+  updateTimeGT?: any | null | undefined;
+  updateTimeGTE?: any | null | undefined;
+  updateTimeIn?: ReadonlyArray<any> | null | undefined;
+  updateTimeLT?: any | null | undefined;
+  updateTimeLTE?: any | null | undefined;
+  updateTimeNEQ?: any | null | undefined;
+  updateTimeNotIn?: ReadonlyArray<any> | null | undefined;
 };
 export type UserWhereInput = {
   and?: ReadonlyArray<UserWhereInput> | null | undefined;

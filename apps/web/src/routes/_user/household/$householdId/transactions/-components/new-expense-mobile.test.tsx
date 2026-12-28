@@ -78,8 +78,19 @@ vi.mock('react-relay', async (original) => ({
   fetchQuery: (
     _environment: unknown,
     _query: unknown,
-    variables: { query: string },
-  ) => ({ toPromise: () => mocks.search(variables.query) }),
+    variables: { query?: string },
+  ) => ({
+    toPromise: () =>
+      variables.query === undefined
+        ? Promise.resolve({
+            household: {
+              tags: {
+                edges: [{ node: { id: 'tag-1', name: 'furnishing' } }],
+              },
+            },
+          })
+        : mocks.search(variables.query),
+  }),
   useFragment: (_: unknown, data: unknown) => data,
   useMutation: () => [vi.fn(), false],
 }))
@@ -896,4 +907,28 @@ it('a failed merchant search never offers to create an unknown duplicate', async
   await screen.findByText('Could not load merchants. Type to retry.')
   expect(screen.queryByRole('button', { name: /Add “/ })).toBeNull()
   expect(mocks.commit).not.toHaveBeenCalled()
+})
+
+it('sends selected existing and newly created tags as tagNames on create', async () => {
+  await enter()
+  fireEvent.click(screen.getByRole('button', { name: 'Tags' }))
+  fireEvent.click(await screen.findByRole('button', { name: '#furnishing' }))
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Search tags' }), {
+    target: { value: 'kitchen-reno' },
+  })
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Add #kitchen-reno' }),
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Done' }))
+  expect(
+    screen.getByRole('button', {
+      name: 'Tags: #furnishing #kitchen-reno',
+    }),
+  ).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+  await waitFor(() => expect(mocks.commit).toHaveBeenCalledTimes(1))
+  expect(mocks.commit.mock.calls[0][1].variables.input.tagNames).toEqual([
+    'furnishing',
+    'kitchen-reno',
+  ])
 })

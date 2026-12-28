@@ -41,26 +41,26 @@ func TestMerchantExpenseLifecycleAndPrivacy(t *testing.T) {
 		t.Fatalf("normalized name not reused: %v %v", existing, err)
 	}
 	replacement := "Second"
-	updated, err := mr.UpdateTransaction(ctx, first.ID, ent.UpdateTransactionInput{}, &replacement)
+	updated, err := mr.UpdateTransaction(ctx, first.ID, ent.UpdateTransactionInput{}, &replacement, nil)
 	if err != nil || updated.Node.MerchantID == nil || *updated.Node.MerchantID == m.ID {
 		t.Fatalf("new name edit: %v", err)
 	}
-	if _, err := mr.UpdateTransaction(ctx, first.ID, ent.UpdateTransactionInput{ClearMerchant: true}, nil); err != nil {
+	if _, err := mr.UpdateTransaction(ctx, first.ID, ent.UpdateTransactionInput{ClearMerchant: true}, nil, nil); err != nil {
 		t.Fatal(err)
 	}
 	if c.Transaction.GetX(ctx, first.ID).MerchantID != nil {
 		t.Fatal("clear failed")
 	}
-	if _, err := mr.UpdateTransaction(ctx, first.ID, ent.UpdateTransactionInput{MerchantID: &m.ID}, nil); err != nil {
+	if _, err := mr.UpdateTransaction(ctx, first.ID, ent.UpdateTransactionInput{MerchantID: &m.ID}, nil, nil); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := mr.UpdateTransaction(ctx, first.ID, ent.UpdateTransactionInput{CategoryID: &income.ID}, nil); err != nil {
+	if _, err := mr.UpdateTransaction(ctx, first.ID, ent.UpdateTransactionInput{CategoryID: &income.ID}, nil, nil); err != nil {
 		t.Fatal(err)
 	}
 	if c.Transaction.GetX(ctx, first.ID).MerchantID != nil {
 		t.Fatal("nonexpense retained merchant")
 	}
-	if _, err := mr.UpdateTransaction(ctx, first.ID, ent.UpdateTransactionInput{MerchantID: &m.ID}, nil); err == nil {
+	if _, err := mr.UpdateTransaction(ctx, first.ID, ent.UpdateTransactionInput{MerchantID: &m.ID}, nil, nil); err == nil {
 		t.Fatal("nonexpense assignment allowed")
 	}
 	other := memberCallCtx(c, f.adminUser.ID, f.otherHousehold.ID)

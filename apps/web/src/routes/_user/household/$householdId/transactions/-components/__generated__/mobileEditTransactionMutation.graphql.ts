@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<80d26735df1100c166e403f7ab03c987>>
+ * @generated SignedSource<<5c774c2d29cd89309d6bda3cd4c59e49>>
  * @lightSyntaxTransform
  */
 
@@ -44,6 +44,7 @@ export type mobileEditTransactionMutation$variables = {
   lot1: string;
   lot1Input: UpdateInvestmentLotInput;
   merchantName?: string | null | undefined;
+  tagNames?: ReadonlyArray<string> | null | undefined;
 };
 export type mobileEditTransactionMutation$data = {
   readonly entry0?: {
@@ -200,7 +201,12 @@ v14 = {
   "kind": "LocalArgument",
   "name": "merchantName"
 },
-v15 = [
+v15 = {
+  "defaultValue": null,
+  "kind": "LocalArgument",
+  "name": "tagNames"
+},
+v16 = [
   {
     "kind": "Variable",
     "name": "id",
@@ -212,56 +218,56 @@ v15 = [
     "variableName": "entry0Input"
   }
 ],
-v16 = {
+v17 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "id",
   "storageKey": null
 },
-v17 = {
+v18 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "amount",
   "storageKey": null
 },
-v18 = {
+v19 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "accountID",
   "storageKey": null
 },
-v19 = {
+v20 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "balance",
   "storageKey": null
 },
-v20 = {
+v21 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "name",
   "storageKey": null
 },
-v21 = {
+v22 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "isSynthetic",
   "storageKey": null
 },
-v22 = {
+v23 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "value",
   "storageKey": null
 },
-v23 = [
+v24 = [
   {
     "alias": null,
     "args": null,
@@ -270,9 +276,9 @@ v23 = [
     "name": "node",
     "plural": false,
     "selections": [
-      (v16/*:: as any*/),
       (v17/*:: as any*/),
       (v18/*:: as any*/),
+      (v19/*:: as any*/),
       {
         "alias": null,
         "args": null,
@@ -281,8 +287,8 @@ v23 = [
         "name": "account",
         "plural": false,
         "selections": [
-          (v16/*:: as any*/),
-          (v19/*:: as any*/),
+          (v17/*:: as any*/),
+          (v20/*:: as any*/),
           {
             "alias": null,
             "args": null,
@@ -291,12 +297,12 @@ v23 = [
             "name": "user",
             "plural": false,
             "selections": [
-              (v20/*:: as any*/),
-              (v21/*:: as any*/)
+              (v21/*:: as any*/),
+              (v22/*:: as any*/)
             ],
             "storageKey": null
           },
-          (v22/*:: as any*/)
+          (v23/*:: as any*/)
         ],
         "storageKey": null
       }
@@ -304,7 +310,7 @@ v23 = [
     "storageKey": null
   }
 ],
-v24 = [
+v25 = [
   {
     "kind": "Variable",
     "name": "id",
@@ -316,14 +322,14 @@ v24 = [
     "variableName": "entry1Input"
   }
 ],
-v25 = {
+v26 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "price",
   "storageKey": null
 },
-v26 = [
+v27 = [
   {
     "alias": null,
     "args": null,
@@ -332,9 +338,9 @@ v26 = [
     "name": "node",
     "plural": false,
     "selections": [
-      (v16/*:: as any*/),
       (v17/*:: as any*/),
-      (v25/*:: as any*/),
+      (v18/*:: as any*/),
+      (v26/*:: as any*/),
       {
         "alias": null,
         "args": null,
@@ -350,9 +356,9 @@ v26 = [
         "name": "investment",
         "plural": false,
         "selections": [
-          (v16/*:: as any*/),
           (v17/*:: as any*/),
-          (v22/*:: as any*/),
+          (v18/*:: as any*/),
+          (v23/*:: as any*/),
           {
             "alias": null,
             "args": null,
@@ -361,8 +367,8 @@ v26 = [
             "name": "account",
             "plural": false,
             "selections": [
-              (v16/*:: as any*/),
-              (v22/*:: as any*/)
+              (v17/*:: as any*/),
+              (v23/*:: as any*/)
             ],
             "storageKey": null
           }
@@ -373,7 +379,7 @@ v26 = [
     "storageKey": null
   }
 ],
-v27 = {
+v28 = {
   "condition": "editLot0",
   "kind": "Condition",
   "passingValue": true,
@@ -396,12 +402,12 @@ v27 = {
       "kind": "LinkedField",
       "name": "updateInvestmentLot",
       "plural": false,
-      "selections": (v26/*:: as any*/),
+      "selections": (v27/*:: as any*/),
       "storageKey": null
     }
   ]
 },
-v28 = {
+v29 = {
   "condition": "editLot1",
   "kind": "Condition",
   "passingValue": true,
@@ -424,12 +430,12 @@ v28 = {
       "kind": "LinkedField",
       "name": "updateInvestmentLot",
       "plural": false,
-      "selections": (v26/*:: as any*/),
+      "selections": (v27/*:: as any*/),
       "storageKey": null
     }
   ]
 },
-v29 = [
+v30 = [
   {
     "kind": "Variable",
     "name": "id",
@@ -444,9 +450,14 @@ v29 = [
     "kind": "Variable",
     "name": "merchantName",
     "variableName": "merchantName"
+  },
+  {
+    "kind": "Variable",
+    "name": "tagNames",
+    "variableName": "tagNames"
   }
 ],
-v30 = {
+v31 = {
   "alias": null,
   "args": null,
   "concreteType": "User",
@@ -454,13 +465,13 @@ v30 = {
   "name": "user",
   "plural": false,
   "selections": [
-    (v20/*:: as any*/),
     (v21/*:: as any*/),
-    (v16/*:: as any*/)
+    (v22/*:: as any*/),
+    (v17/*:: as any*/)
   ],
   "storageKey": null
 },
-v31 = [
+v32 = [
   {
     "alias": null,
     "args": null,
@@ -469,9 +480,9 @@ v31 = [
     "name": "node",
     "plural": false,
     "selections": [
-      (v16/*:: as any*/),
       (v17/*:: as any*/),
       (v18/*:: as any*/),
+      (v19/*:: as any*/),
       {
         "alias": null,
         "args": null,
@@ -480,10 +491,10 @@ v31 = [
         "name": "account",
         "plural": false,
         "selections": [
-          (v16/*:: as any*/),
-          (v19/*:: as any*/),
-          (v30/*:: as any*/),
-          (v22/*:: as any*/)
+          (v17/*:: as any*/),
+          (v20/*:: as any*/),
+          (v31/*:: as any*/),
+          (v23/*:: as any*/)
         ],
         "storageKey": null
       }
@@ -491,42 +502,42 @@ v31 = [
     "storageKey": null
   }
 ],
-v32 = {
+v33 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "icon",
   "storageKey": null
 },
-v33 = {
+v34 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "datetime",
   "storageKey": null
 },
-v34 = {
+v35 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "excludeFromReports",
   "storageKey": null
 },
-v35 = {
+v36 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "pending",
   "storageKey": null
 },
-v36 = {
+v37 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "type",
   "storageKey": null
 },
-v37 = {
+v38 = {
   "alias": null,
   "args": null,
   "concreteType": "HouseholdCurrency",
@@ -541,11 +552,11 @@ v37 = {
       "name": "code",
       "storageKey": null
     },
-    (v16/*:: as any*/)
+    (v17/*:: as any*/)
   ],
   "storageKey": null
 },
-v38 = {
+v39 = {
   "alias": null,
   "args": null,
   "concreteType": "Account",
@@ -553,10 +564,10 @@ v38 = {
   "name": "account",
   "plural": false,
   "selections": [
-    (v16/*:: as any*/),
-    (v20/*:: as any*/),
-    (v32/*:: as any*/),
-    (v36/*:: as any*/),
+    (v17/*:: as any*/),
+    (v21/*:: as any*/),
+    (v33/*:: as any*/),
+    (v37/*:: as any*/),
     {
       "alias": null,
       "args": null,
@@ -564,9 +575,9 @@ v38 = {
       "name": "archived",
       "storageKey": null
     },
-    (v19/*:: as any*/),
-    (v30/*:: as any*/),
-    (v37/*:: as any*/)
+    (v20/*:: as any*/),
+    (v31/*:: as any*/),
+    (v38/*:: as any*/)
   ],
   "storageKey": null
 };
@@ -587,7 +598,8 @@ return {
       (v11/*:: as any*/),
       (v12/*:: as any*/),
       (v13/*:: as any*/),
-      (v14/*:: as any*/)
+      (v14/*:: as any*/),
+      (v15/*:: as any*/)
     ],
     "kind": "Fragment",
     "metadata": null,
@@ -600,12 +612,12 @@ return {
         "selections": [
           {
             "alias": "entry0",
-            "args": (v15/*:: as any*/),
+            "args": (v16/*:: as any*/),
             "concreteType": "TransactionEntryEdge",
             "kind": "LinkedField",
             "name": "updateTransactionEntry",
             "plural": false,
-            "selections": (v23/*:: as any*/),
+            "selections": (v24/*:: as any*/),
             "storageKey": null
           }
         ]
@@ -617,21 +629,21 @@ return {
         "selections": [
           {
             "alias": "entry1",
-            "args": (v24/*:: as any*/),
+            "args": (v25/*:: as any*/),
             "concreteType": "TransactionEntryEdge",
             "kind": "LinkedField",
             "name": "updateTransactionEntry",
             "plural": false,
-            "selections": (v23/*:: as any*/),
+            "selections": (v24/*:: as any*/),
             "storageKey": null
           }
         ]
       },
-      (v27/*:: as any*/),
       (v28/*:: as any*/),
+      (v29/*:: as any*/),
       {
         "alias": null,
-        "args": (v29/*:: as any*/),
+        "args": (v30/*:: as any*/),
         "concreteType": "TransactionEdge",
         "kind": "LinkedField",
         "name": "updateTransaction",
@@ -645,7 +657,7 @@ return {
             "name": "node",
             "plural": false,
             "selections": [
-              (v16/*:: as any*/),
+              (v17/*:: as any*/),
               {
                 "args": null,
                 "kind": "FragmentSpread",
@@ -677,6 +689,7 @@ return {
       (v8/*:: as any*/),
       (v9/*:: as any*/),
       (v14/*:: as any*/),
+      (v15/*:: as any*/),
       (v4/*:: as any*/),
       (v5/*:: as any*/),
       (v0/*:: as any*/),
@@ -700,12 +713,12 @@ return {
         "selections": [
           {
             "alias": "entry0",
-            "args": (v15/*:: as any*/),
+            "args": (v16/*:: as any*/),
             "concreteType": "TransactionEntryEdge",
             "kind": "LinkedField",
             "name": "updateTransactionEntry",
             "plural": false,
-            "selections": (v31/*:: as any*/),
+            "selections": (v32/*:: as any*/),
             "storageKey": null
           }
         ]
@@ -717,21 +730,21 @@ return {
         "selections": [
           {
             "alias": "entry1",
-            "args": (v24/*:: as any*/),
+            "args": (v25/*:: as any*/),
             "concreteType": "TransactionEntryEdge",
             "kind": "LinkedField",
             "name": "updateTransactionEntry",
             "plural": false,
-            "selections": (v31/*:: as any*/),
+            "selections": (v32/*:: as any*/),
             "storageKey": null
           }
         ]
       },
-      (v27/*:: as any*/),
       (v28/*:: as any*/),
+      (v29/*:: as any*/),
       {
         "alias": null,
-        "args": (v29/*:: as any*/),
+        "args": (v30/*:: as any*/),
         "concreteType": "TransactionEdge",
         "kind": "LinkedField",
         "name": "updateTransaction",
@@ -745,7 +758,7 @@ return {
             "name": "node",
             "plural": false,
             "selections": [
-              (v16/*:: as any*/),
+              (v17/*:: as any*/),
               {
                 "alias": null,
                 "args": null,
@@ -761,16 +774,51 @@ return {
                 "name": "merchant",
                 "plural": false,
                 "selections": [
-                  (v16/*:: as any*/),
-                  (v20/*:: as any*/),
-                  (v32/*:: as any*/)
+                  (v17/*:: as any*/),
+                  (v21/*:: as any*/),
+                  (v33/*:: as any*/)
                 ],
                 "storageKey": null
               },
-              (v33/*:: as any*/),
+              {
+                "alias": null,
+                "args": null,
+                "concreteType": "TagConnection",
+                "kind": "LinkedField",
+                "name": "tags",
+                "plural": false,
+                "selections": [
+                  {
+                    "alias": null,
+                    "args": null,
+                    "concreteType": "TagEdge",
+                    "kind": "LinkedField",
+                    "name": "edges",
+                    "plural": true,
+                    "selections": [
+                      {
+                        "alias": null,
+                        "args": null,
+                        "concreteType": "Tag",
+                        "kind": "LinkedField",
+                        "name": "node",
+                        "plural": false,
+                        "selections": [
+                          (v17/*:: as any*/),
+                          (v21/*:: as any*/)
+                        ],
+                        "storageKey": null
+                      }
+                    ],
+                    "storageKey": null
+                  }
+                ],
+                "storageKey": null
+              },
               (v34/*:: as any*/),
               (v35/*:: as any*/),
-              (v30/*:: as any*/),
+              (v36/*:: as any*/),
+              (v31/*:: as any*/),
               {
                 "alias": null,
                 "args": null,
@@ -779,10 +827,10 @@ return {
                 "name": "category",
                 "plural": false,
                 "selections": [
-                  (v16/*:: as any*/),
-                  (v20/*:: as any*/),
-                  (v36/*:: as any*/),
-                  (v32/*:: as any*/)
+                  (v17/*:: as any*/),
+                  (v21/*:: as any*/),
+                  (v37/*:: as any*/),
+                  (v33/*:: as any*/)
                 ],
                 "storageKey": null
               },
@@ -794,9 +842,9 @@ return {
                 "name": "transactionEntries",
                 "plural": true,
                 "selections": [
-                  (v16/*:: as any*/),
                   (v17/*:: as any*/),
-                  (v38/*:: as any*/),
+                  (v18/*:: as any*/),
+                  (v39/*:: as any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -805,9 +853,9 @@ return {
                     "name": "transaction",
                     "plural": false,
                     "selections": [
-                      (v16/*:: as any*/),
+                      (v17/*:: as any*/),
+                      (v36/*:: as any*/),
                       (v35/*:: as any*/),
-                      (v34/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -816,14 +864,14 @@ return {
                         "name": "category",
                         "plural": false,
                         "selections": [
-                          (v20/*:: as any*/),
-                          (v36/*:: as any*/),
-                          (v32/*:: as any*/),
-                          (v16/*:: as any*/)
+                          (v21/*:: as any*/),
+                          (v37/*:: as any*/),
+                          (v33/*:: as any*/),
+                          (v17/*:: as any*/)
                         ],
                         "storageKey": null
                       },
-                      (v33/*:: as any*/)
+                      (v34/*:: as any*/)
                     ],
                     "storageKey": null
                   }
@@ -838,9 +886,9 @@ return {
                 "name": "investmentLots",
                 "plural": true,
                 "selections": [
-                  (v16/*:: as any*/),
                   (v17/*:: as any*/),
-                  (v25/*:: as any*/),
+                  (v18/*:: as any*/),
+                  (v26/*:: as any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -849,8 +897,8 @@ return {
                     "name": "investment",
                     "plural": false,
                     "selections": [
-                      (v16/*:: as any*/),
-                      (v20/*:: as any*/),
+                      (v17/*:: as any*/),
+                      (v21/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -858,9 +906,9 @@ return {
                         "name": "symbol",
                         "storageKey": null
                       },
-                      (v36/*:: as any*/),
-                      (v38/*:: as any*/),
-                      (v37/*:: as any*/)
+                      (v37/*:: as any*/),
+                      (v39/*:: as any*/),
+                      (v38/*:: as any*/)
                     ],
                     "storageKey": null
                   },
@@ -872,8 +920,8 @@ return {
                     "name": "transaction",
                     "plural": false,
                     "selections": [
-                      (v16/*:: as any*/),
-                      (v35/*:: as any*/),
+                      (v17/*:: as any*/),
+                      (v36/*:: as any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -882,12 +930,12 @@ return {
                         "name": "category",
                         "plural": false,
                         "selections": [
-                          (v20/*:: as any*/),
-                          (v16/*:: as any*/)
+                          (v21/*:: as any*/),
+                          (v17/*:: as any*/)
                         ],
                         "storageKey": null
                       },
-                      (v33/*:: as any*/)
+                      (v34/*:: as any*/)
                     ],
                     "storageKey": null
                   }
@@ -910,16 +958,16 @@ return {
     ]
   },
   "params": {
-    "cacheID": "b4014eea7e13ed07dbcd071d2924ca21",
+    "cacheID": "6844aec86190baad3d050d58e80fcebb",
     "id": null,
     "metadata": {},
     "name": "mobileEditTransactionMutation",
     "operationKind": "mutation",
-    "text": "mutation mobileEditTransactionMutation(\n  $id: ID!\n  $input: UpdateTransactionInput!\n  $merchantName: String\n  $entry0: ID!\n  $entry0Input: UpdateTransactionEntryInput!\n  $editEntry0: Boolean!\n  $entry1: ID!\n  $entry1Input: UpdateTransactionEntryInput!\n  $editEntry1: Boolean!\n  $lot0: ID!\n  $lot0Input: UpdateInvestmentLotInput!\n  $editLot0: Boolean!\n  $lot1: ID!\n  $lot1Input: UpdateInvestmentLotInput!\n  $editLot1: Boolean!\n) {\n  entry0: updateTransactionEntry(id: $entry0, input: $entry0Input) @include(if: $editEntry0) {\n    node {\n      id\n      amount\n      accountID\n      account {\n        id\n        balance\n        user {\n          name\n          isSynthetic\n          id\n        }\n        value\n      }\n    }\n  }\n  entry1: updateTransactionEntry(id: $entry1, input: $entry1Input) @include(if: $editEntry1) {\n    node {\n      id\n      amount\n      accountID\n      account {\n        id\n        balance\n        user {\n          name\n          isSynthetic\n          id\n        }\n        value\n      }\n    }\n  }\n  lot0: updateInvestmentLot(id: $lot0, input: $lot0Input) @include(if: $editLot0) {\n    node {\n      id\n      amount\n      price\n      investmentID\n      investment {\n        id\n        amount\n        value\n        account {\n          id\n          value\n        }\n      }\n    }\n  }\n  lot1: updateInvestmentLot(id: $lot1, input: $lot1Input) @include(if: $editLot1) {\n    node {\n      id\n      amount\n      price\n      investmentID\n      investment {\n        id\n        amount\n        value\n        account {\n          id\n          value\n        }\n      }\n    }\n  }\n  updateTransaction(id: $id, input: $input, merchantName: $merchantName) {\n    node {\n      id\n      ...mobileEditTransactionFragment\n      ...transactionCardFragment\n      ...editTransactionDialogTransactionFragment\n    }\n  }\n}\n\nfragment editTransactionDialogTransactionFragment on Transaction {\n  ...mobileEditTransactionFragment\n  merchant {\n    id\n    name\n    icon\n  }\n  id\n  description\n  datetime\n  categoryID\n  excludeFromReports\n  pending\n  category {\n    id\n    name\n    type\n  }\n  investmentLots {\n    ...investmentLotCardFragment\n    id\n    amount\n    price\n    investment {\n      id\n      account {\n        id\n      }\n    }\n  }\n  transactionEntries {\n    ...transactionEntryCardFragment\n    id\n    amount\n    account {\n      id\n    }\n  }\n}\n\nfragment investmentLotCardFragment on InvestmentLot {\n  id\n  amount\n  price\n  investment {\n    name\n    symbol\n    householdCurrency {\n      code\n      id\n    }\n    id\n  }\n  transaction {\n    id\n    pending\n    category {\n      name\n      id\n    }\n    datetime\n  }\n}\n\nfragment mobileEditTransactionFragment on Transaction {\n  id\n  description\n  merchant {\n    id\n    name\n    icon\n  }\n  datetime\n  excludeFromReports\n  pending\n  user {\n    name\n    isSynthetic\n    id\n  }\n  category {\n    id\n    name\n    type\n    icon\n  }\n  transactionEntries {\n    id\n    amount\n    account {\n      id\n      name\n      icon\n      type\n      archived\n      balance\n      user {\n        name\n        isSynthetic\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n    }\n  }\n  investmentLots {\n    id\n    amount\n    price\n    investment {\n      id\n      name\n      symbol\n      type\n      account {\n        id\n        name\n        icon\n        type\n        archived\n        balance\n        user {\n          name\n          isSynthetic\n          id\n        }\n        householdCurrency {\n          code\n          id\n        }\n      }\n    }\n  }\n}\n\nfragment transactionCardFragment on Transaction {\n  id\n  excludeFromReports\n  pending\n  merchant {\n    id\n    name\n    icon\n  }\n  transactionEntries {\n    id\n    amount\n    account {\n      name\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  investmentLots {\n    id\n    amount\n    price\n    investment {\n      name\n      symbol\n      type\n      account {\n        name\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  category {\n    name\n    type\n    icon\n    id\n  }\n}\n\nfragment transactionEntryCardFragment on TransactionEntry {\n  id\n  amount\n  account {\n    name\n    householdCurrency {\n      code\n      id\n    }\n    id\n  }\n  transaction {\n    id\n    pending\n    excludeFromReports\n    category {\n      name\n      type\n      icon\n      id\n    }\n    datetime\n  }\n}\n"
+    "text": "mutation mobileEditTransactionMutation(\n  $id: ID!\n  $input: UpdateTransactionInput!\n  $merchantName: String\n  $tagNames: [String!]\n  $entry0: ID!\n  $entry0Input: UpdateTransactionEntryInput!\n  $editEntry0: Boolean!\n  $entry1: ID!\n  $entry1Input: UpdateTransactionEntryInput!\n  $editEntry1: Boolean!\n  $lot0: ID!\n  $lot0Input: UpdateInvestmentLotInput!\n  $editLot0: Boolean!\n  $lot1: ID!\n  $lot1Input: UpdateInvestmentLotInput!\n  $editLot1: Boolean!\n) {\n  entry0: updateTransactionEntry(id: $entry0, input: $entry0Input) @include(if: $editEntry0) {\n    node {\n      id\n      amount\n      accountID\n      account {\n        id\n        balance\n        user {\n          name\n          isSynthetic\n          id\n        }\n        value\n      }\n    }\n  }\n  entry1: updateTransactionEntry(id: $entry1, input: $entry1Input) @include(if: $editEntry1) {\n    node {\n      id\n      amount\n      accountID\n      account {\n        id\n        balance\n        user {\n          name\n          isSynthetic\n          id\n        }\n        value\n      }\n    }\n  }\n  lot0: updateInvestmentLot(id: $lot0, input: $lot0Input) @include(if: $editLot0) {\n    node {\n      id\n      amount\n      price\n      investmentID\n      investment {\n        id\n        amount\n        value\n        account {\n          id\n          value\n        }\n      }\n    }\n  }\n  lot1: updateInvestmentLot(id: $lot1, input: $lot1Input) @include(if: $editLot1) {\n    node {\n      id\n      amount\n      price\n      investmentID\n      investment {\n        id\n        amount\n        value\n        account {\n          id\n          value\n        }\n      }\n    }\n  }\n  updateTransaction(id: $id, input: $input, merchantName: $merchantName, tagNames: $tagNames) {\n    node {\n      id\n      ...mobileEditTransactionFragment\n      ...transactionCardFragment\n      ...editTransactionDialogTransactionFragment\n    }\n  }\n}\n\nfragment editTransactionDialogTransactionFragment on Transaction {\n  ...mobileEditTransactionFragment\n  merchant {\n    id\n    name\n    icon\n  }\n  tags {\n    edges {\n      node {\n        id\n        name\n      }\n    }\n  }\n  id\n  description\n  datetime\n  categoryID\n  excludeFromReports\n  pending\n  category {\n    id\n    name\n    type\n  }\n  investmentLots {\n    ...investmentLotCardFragment\n    id\n    amount\n    price\n    investment {\n      id\n      account {\n        id\n      }\n    }\n  }\n  transactionEntries {\n    ...transactionEntryCardFragment\n    id\n    amount\n    account {\n      id\n    }\n  }\n}\n\nfragment investmentLotCardFragment on InvestmentLot {\n  id\n  amount\n  price\n  investment {\n    name\n    symbol\n    householdCurrency {\n      code\n      id\n    }\n    id\n  }\n  transaction {\n    id\n    pending\n    category {\n      name\n      id\n    }\n    datetime\n  }\n}\n\nfragment mobileEditTransactionFragment on Transaction {\n  id\n  description\n  merchant {\n    id\n    name\n    icon\n  }\n  tags {\n    edges {\n      node {\n        id\n        name\n      }\n    }\n  }\n  datetime\n  excludeFromReports\n  pending\n  user {\n    name\n    isSynthetic\n    id\n  }\n  category {\n    id\n    name\n    type\n    icon\n  }\n  transactionEntries {\n    id\n    amount\n    account {\n      id\n      name\n      icon\n      type\n      archived\n      balance\n      user {\n        name\n        isSynthetic\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n    }\n  }\n  investmentLots {\n    id\n    amount\n    price\n    investment {\n      id\n      name\n      symbol\n      type\n      account {\n        id\n        name\n        icon\n        type\n        archived\n        balance\n        user {\n          name\n          isSynthetic\n          id\n        }\n        householdCurrency {\n          code\n          id\n        }\n      }\n    }\n  }\n}\n\nfragment transactionCardFragment on Transaction {\n  id\n  excludeFromReports\n  pending\n  merchant {\n    id\n    name\n    icon\n  }\n  ...transactionTagsFragment\n  transactionEntries {\n    id\n    amount\n    account {\n      name\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  investmentLots {\n    id\n    amount\n    price\n    investment {\n      name\n      symbol\n      type\n      account {\n        name\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  category {\n    name\n    type\n    icon\n    id\n  }\n}\n\nfragment transactionEntryCardFragment on TransactionEntry {\n  id\n  amount\n  account {\n    name\n    householdCurrency {\n      code\n      id\n    }\n    id\n  }\n  transaction {\n    id\n    pending\n    excludeFromReports\n    category {\n      name\n      type\n      icon\n      id\n    }\n    datetime\n  }\n}\n\nfragment transactionTagsFragment on Transaction {\n  tags {\n    edges {\n      node {\n        name\n        id\n      }\n    }\n  }\n}\n"
   }
 };
 })();
 
-(node as any).hash = "c13d7c2c3be4ff22cd6ad13dada6b160";
+(node as any).hash = "e2da91ce2fcdab8442123a49e611313b";
 
 export default node;

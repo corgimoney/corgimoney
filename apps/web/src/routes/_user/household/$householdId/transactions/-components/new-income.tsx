@@ -1,4 +1,5 @@
 import { TransactionFormActions } from '@/components/transaction-form-actions'
+import { TagPicker } from '@/components/tag-picker'
 import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
 import { defaultAccountId } from './transaction-account-options'
@@ -88,6 +89,7 @@ export function NewIncome({ fragmentRef }: NewIncomeProps) {
   const { t } = useLingui()
   const formSchema = z.object({
     pending: z.boolean(),
+    tagNames: z.array(z.string()),
     description: z
       .string()
       .max(256, t`Description must be at most 256 characters.`),
@@ -137,6 +139,7 @@ export function NewIncome({ fragmentRef }: NewIncomeProps) {
     defaultValues: {
       description: '',
       pending: false,
+      tagNames: [] as string[],
       amount: undefined as unknown as number,
       datetime: initialDatetime,
       ownerUserID: defaultOwnerUserID,
@@ -158,6 +161,7 @@ export function NewIncome({ fragmentRef }: NewIncomeProps) {
         {
           variables: {
             input: {
+              tagNames: formData.tagNames,
               transaction: {
                 description: formData.description,
                 pending: formData.pending,
@@ -194,6 +198,7 @@ export function NewIncome({ fragmentRef }: NewIncomeProps) {
               {
                 description: '',
                 pending: false,
+                tagNames: value.tagNames,
                 amount: undefined as unknown as number,
                 datetime: value.datetime,
                 ownerUserID: value.ownerUserID,
@@ -239,6 +244,17 @@ export function NewIncome({ fragmentRef }: NewIncomeProps) {
   ]
 
   const fields = {
+    tagNames: (
+      <form.Field name="tagNames">
+        {(field) => (
+          <TagPicker
+            value={field.state.value}
+            onChange={field.handleChange}
+            disabled={isMutationInFlight}
+          />
+        )}
+      </form.Field>
+    ),
     pending: (
       <form.Field name="pending">
         {(field) => (
@@ -462,6 +478,7 @@ export function NewIncome({ fragmentRef }: NewIncomeProps) {
         chips={
           <>
             {fields.accountId}
+            {fields.tagNames}
             {ownerOptions.length > 1 && fields.ownerUserID}
           </>
         }
@@ -515,6 +532,7 @@ export function NewIncome({ fragmentRef }: NewIncomeProps) {
               {fields.accountId}
               {fields.amount}
             </Grid>
+            {fields.tagNames}
           </TransactionFormFields>
         </Stack>
       </Stack>

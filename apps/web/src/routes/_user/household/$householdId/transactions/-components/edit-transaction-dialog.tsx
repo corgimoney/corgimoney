@@ -2,6 +2,8 @@ import {
   MerchantPicker,
   type MerchantSelection,
 } from '@/components/merchant-picker'
+import { TagPicker } from '@/components/tag-picker'
+import { transactionTagNames } from '@/lib/tags'
 import { Card } from '@astryxdesign/core/Card'
 import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
@@ -59,8 +61,14 @@ const editTransactionDialogUpdateMutation = graphql`
     $id: ID!
     $input: UpdateTransactionInput!
     $merchantName: String
+    $tagNames: [String!]
   ) {
-    updateTransaction(id: $id, input: $input, merchantName: $merchantName) {
+    updateTransaction(
+      id: $id
+      input: $input
+      merchantName: $merchantName
+      tagNames: $tagNames
+    ) {
       node {
         id
         description
@@ -93,6 +101,14 @@ const editTransactionDialogTransactionFragment = graphql`
       id
       name
       icon
+    }
+    tags {
+      edges {
+        node {
+          id
+          name
+        }
+      }
     }
     id
     description
@@ -247,6 +263,7 @@ function EditTransactionContent({
         icon: z.string().nullable().optional(),
       })
       .nullable(),
+    tagNames: z.array(z.string()),
     description: z
       .string()
       .max(256, t`Description must be at most 256 characters.`),
@@ -361,6 +378,7 @@ function EditTransactionContent({
   const form = useForm({
     defaultValues: {
       merchant: (transaction.merchant ?? null) as MerchantSelection | null,
+      tagNames: transactionTagNames(transaction.tags),
       description: transaction.description ?? '',
       datetime: new Date(transaction.datetime),
       categoryId: transaction.categoryID,
@@ -385,6 +403,7 @@ function EditTransactionContent({
                 !formData.merchant.id
                   ? formData.merchant.name
                   : undefined,
+              tagNames: formData.tagNames,
               input: {
                 ...(transaction.category.type === 'expense'
                   ? {
@@ -729,6 +748,15 @@ function EditTransactionContent({
                     )}
                   </form.Field>
                 )}
+                <form.Field name="tagNames">
+                  {(field) => (
+                    <TagPicker
+                      value={field.state.value}
+                      onChange={field.handleChange}
+                      disabled={isUpdateInFlight}
+                    />
+                  )}
+                </form.Field>
                 <form.Field
                   name="description"
                   children={(field) => {

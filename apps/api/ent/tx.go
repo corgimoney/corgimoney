@@ -38,6 +38,8 @@ type Tx struct {
 	SnapshotInvestment *SnapshotInvestmentClient
 	// SnapshotRate is the client for interacting with the SnapshotRate builders.
 	SnapshotRate *SnapshotRateClient
+	// Tag is the client for interacting with the Tag builders.
+	Tag *TagClient
 	// Transaction is the client for interacting with the Transaction builders.
 	Transaction *TransactionClient
 	// TransactionCategory is the client for interacting with the TransactionCategory builders.
@@ -194,6 +196,7 @@ func (tx *Tx) init() {
 	tx.SnapshotEntry = NewSnapshotEntryClient(tx.config)
 	tx.SnapshotInvestment = NewSnapshotInvestmentClient(tx.config)
 	tx.SnapshotRate = NewSnapshotRateClient(tx.config)
+	tx.Tag = NewTagClient(tx.config)
 	tx.Transaction = NewTransactionClient(tx.config)
 	tx.TransactionCategory = NewTransactionCategoryClient(tx.config)
 	tx.TransactionEntry = NewTransactionEntryClient(tx.config)

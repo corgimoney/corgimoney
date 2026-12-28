@@ -17,6 +17,8 @@ type AddHouseholdUserInput struct {
 }
 
 type BuyInvestmentInputCustom struct {
+	// Tags to attach, get-or-created by normalized name in the active household.
+	TagNames         []string                           `json:"tagNames,omitempty"`
 	Transaction      *ent.CreateTransactionInput        `json:"transaction"`
 	TransactionEntry *ent.CreateTransactionEntryInput   `json:"transactionEntry"`
 	InvestmentLot    *ent.CreateInvestmentLotInput      `json:"investmentLot"`
@@ -37,8 +39,10 @@ type CategoryTypeAggregate struct {
 }
 
 type CreateExpenseInputCustom struct {
-	MerchantID       *int                               `json:"merchantID,omitempty"`
-	MerchantName     *string                            `json:"merchantName,omitempty"`
+	MerchantID   *int    `json:"merchantID,omitempty"`
+	MerchantName *string `json:"merchantName,omitempty"`
+	// Tags to attach, get-or-created by normalized name in the active household.
+	TagNames         []string                           `json:"tagNames,omitempty"`
 	Transaction      *ent.CreateTransactionInput        `json:"transaction"`
 	TransactionEntry *ent.CreateTransactionEntryInput   `json:"transactionEntry"`
 	Fees             []*ent.CreateTransactionEntryInput `json:"fees"`
@@ -50,6 +54,8 @@ type CreateHouseholdInputCustom struct {
 }
 
 type CreateIncomeInputCustom struct {
+	// Tags to attach, get-or-created by normalized name in the active household.
+	TagNames         []string                           `json:"tagNames,omitempty"`
 	Transaction      *ent.CreateTransactionInput        `json:"transaction"`
 	TransactionEntry *ent.CreateTransactionEntryInput   `json:"transactionEntry"`
 	Fees             []*ent.CreateTransactionEntryInput `json:"fees"`
@@ -61,6 +67,8 @@ type CreateInvestmentInputCustom struct {
 }
 
 type CreateTransferInputCustom struct {
+	// Tags to attach, get-or-created by normalized name in the active household.
+	TagNames           []string                           `json:"tagNames,omitempty"`
 	Transaction        *ent.CreateTransactionInput        `json:"transaction"`
 	TransactionEntries []*ent.CreateTransactionEntryInput `json:"transactionEntries"`
 	Fees               []*ent.CreateTransactionEntryInput `json:"fees"`
@@ -155,6 +163,8 @@ type MergeMerchantPayload struct {
 }
 
 type MoveInvestmentInputCustom struct {
+	// Tags to attach, get-or-created by normalized name in the active household.
+	TagNames       []string                           `json:"tagNames,omitempty"`
 	Transaction    *ent.CreateTransactionInput        `json:"transaction"`
 	InvestmentLots []*ent.CreateInvestmentLotInput    `json:"investmentLots"`
 	Fees           []*ent.CreateTransactionEntryInput `json:"fees"`
@@ -170,6 +180,8 @@ type ReviewAccountVersion struct {
 }
 
 type SellInvestmentInputCustom struct {
+	// Tags to attach, get-or-created by normalized name in the active household.
+	TagNames         []string                           `json:"tagNames,omitempty"`
 	Transaction      *ent.CreateTransactionInput        `json:"transaction"`
 	TransactionEntry *ent.CreateTransactionEntryInput   `json:"transactionEntry"`
 	InvestmentLot    *ent.CreateInvestmentLotInput      `json:"investmentLot"`
@@ -225,6 +237,61 @@ type StockQuoteResult struct {
 	Exchange     string `json:"exchange"`
 	Currency     string `json:"currency"`
 	CurrentPrice string `json:"currentPrice"`
+}
+
+type TagCategorySummary struct {
+	Category *ent.TransactionCategory `json:"category"`
+	// Total spent in this category (same convention as TagSummary.total).
+	Total            string `json:"total"`
+	TotalIn          string `json:"totalIn"`
+	TotalOut         string `json:"totalOut"`
+	Net              string `json:"net"`
+	TransactionCount int    `json:"transactionCount"`
+}
+
+type TagInsights struct {
+	CurrencyCode string                `json:"currencyCode"`
+	Period       *TagSummary           `json:"period"`
+	Lifetime     *TagSummary           `json:"lifetime"`
+	Categories   []*TagCategorySummary `json:"categories"`
+	Monthly      []*TagMonthlySummary  `json:"monthly"`
+}
+
+type TagMonthlySummary struct {
+	Month string `json:"month"`
+	// Total spent in this month (same convention as TagSummary.total).
+	Total            string `json:"total"`
+	TotalIn          string `json:"totalIn"`
+	TotalOut         string `json:"totalOut"`
+	Net              string `json:"net"`
+	TransactionCount int    `json:"transactionCount"`
+}
+
+type TagOverview struct {
+	CurrencyCode string              `json:"currencyCode"`
+	Total        *TagSummary         `json:"total"`
+	Tags         []*TagPeriodSummary `json:"tags"`
+	Untagged     *TagSummary         `json:"untagged"`
+}
+
+type TagPeriodSummary struct {
+	Tag     *ent.Tag    `json:"tag"`
+	Summary *TagSummary `json:"summary"`
+}
+
+// Money totals in the display currency, following the merchant conventions:
+// `total`/`totalOut` is total spent (expense-category outflows, as a positive
+// amount), `totalIn` is income-category inflows, `net` is totalIn - totalOut,
+// and `average` is totalOut per transaction. Transfer/investment/setup
+// transactions count in `transactionCount` but contribute to neither totalIn
+// nor totalOut. Excluded-from-reports transactions are omitted entirely.
+type TagSummary struct {
+	Total            string `json:"total"`
+	TotalIn          string `json:"totalIn"`
+	TotalOut         string `json:"totalOut"`
+	Net              string `json:"net"`
+	TransactionCount int    `json:"transactionCount"`
+	Average          string `json:"average"`
 }
 
 type TimePeriodInput struct {

@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<5e20ba819ab135de63a9393c947e2cdc>>
+ * @generated SignedSource<<22d43b3cab2fc4e17375cd387233dd75>>
  * @lightSyntaxTransform
  */
 
@@ -64,6 +64,7 @@ export type transactionsTableFragment$data = ReadonlyArray<{
     readonly isSynthetic: boolean;
     readonly name: string;
   };
+  readonly " $fragmentSpreads": FragmentRefs<"transactionTagsFragment">;
   readonly " $fragmentType": "transactionsTableFragment";
 }>;
 export type transactionsTableFragment$key = ReadonlyArray<{
@@ -173,6 +174,11 @@ return {
         (v2/*:: as any*/)
       ],
       "storageKey": null
+    },
+    {
+      "args": null,
+      "kind": "FragmentSpread",
+      "name": "transactionTagsFragment"
     },
     {
       "alias": null,
@@ -296,6 +302,6 @@ return {
 };
 })();
 
-(node as any).hash = "c9284b9ea2e1ccb5cc2a59d9c57ba889";
+(node as any).hash = "af7a1fa9dfcdcf80201b3135b3142fc8";
 
 export default node;

@@ -35,6 +35,15 @@ type Mutation {
   updateMerchant(id: ID!, name: String, icon: String, clearIcon: Boolean = false): Merchant!
   mergeMerchant(sourceID: ID!, targetID: ID!): MergeMerchantPayload!
 
+  """
+  Get-or-create a household tag by name, mirroring createMerchant: an
+  existing tag with the same normalized name (leading '#' stripped,
+  case-insensitive) is returned instead of creating a duplicate.
+  """
+  createTag(name: String!): Tag!
+  """Rename a tag. Mirrors updateMerchant; a conflicting normalized name is rejected."""
+  updateTag(id: ID!, name: String): Tag!
+
   # Transaction mutations
   createExpense(input: CreateExpenseInputCustom!): TransactionEdge!
   createIncome(input: CreateIncomeInputCustom!): TransactionEdge!
@@ -42,7 +51,12 @@ type Mutation {
   buyInvestment(input: BuyInvestmentInputCustom!): TransactionEdge!
   sellInvestment(input: SellInvestmentInputCustom!): TransactionEdge!
   moveInvestment(input: MoveInvestmentInputCustom!): TransactionEdge!
-  updateTransaction(id: ID!, input: UpdateTransactionInput!, merchantName: String): TransactionEdge!
+  """
+  tagNames semantics: omitted or null leaves the transaction's tags
+  unchanged; a provided list replaces the full tag set (get-or-creating
+  household tags by normalized name); an empty list clears all tags.
+  """
+  updateTransaction(id: ID!, input: UpdateTransactionInput!, merchantName: String, tagNames: [String!]): TransactionEdge!
   updateTransactionEntry(id: ID!, input: UpdateTransactionEntryInput!): TransactionEntryEdge!
   updateInvestmentLot(id: ID!, input: UpdateInvestmentLotInput!): InvestmentLotEdge!
   deleteTransaction(id: ID!): DeleteTransactionPayload!
@@ -115,6 +129,8 @@ input CreateInvestmentInputCustom {
 input CreateExpenseInputCustom {
   merchantID: ID
   merchantName: String
+  """Tags to attach, get-or-created by normalized name in the active household."""
+  tagNames: [String!]
   transaction: CreateTransactionInput!
   transactionEntry: CreateTransactionEntryInput!
   fees: [CreateTransactionEntryInput!]! = []
@@ -122,6 +138,8 @@ input CreateExpenseInputCustom {
 
 # Income: Money in to account
 input CreateIncomeInputCustom {
+  """Tags to attach, get-or-created by normalized name in the active household."""
+  tagNames: [String!]
   transaction: CreateTransactionInput!
   transactionEntry: CreateTransactionEntryInput!
   fees: [CreateTransactionEntryInput!]! = []
@@ -129,6 +147,8 @@ input CreateIncomeInputCustom {
 
 # Transfer: Between two accounts
 input CreateTransferInputCustom {
+  """Tags to attach, get-or-created by normalized name in the active household."""
+  tagNames: [String!]
   transaction: CreateTransactionInput!
   # Should contain two entries: from and to
   transactionEntries: [CreateTransactionEntryInput!]!
@@ -137,6 +157,8 @@ input CreateTransferInputCustom {
 
 # Buy Investment: Cash -> Shares
 input BuyInvestmentInputCustom {
+  """Tags to attach, get-or-created by normalized name in the active household."""
+  tagNames: [String!]
   transaction: CreateTransactionInput!
   transactionEntry: CreateTransactionEntryInput!
   investmentLot: CreateInvestmentLotInput!
@@ -145,6 +167,8 @@ input BuyInvestmentInputCustom {
 
 # Sell Investment: Shares -> Cash
 input SellInvestmentInputCustom {
+  """Tags to attach, get-or-created by normalized name in the active household."""
+  tagNames: [String!]
   transaction: CreateTransactionInput!
   transactionEntry: CreateTransactionEntryInput!
   investmentLot: CreateInvestmentLotInput!
@@ -153,6 +177,8 @@ input SellInvestmentInputCustom {
 
 # 6. Move Investment: Shares between investment accounts
 input MoveInvestmentInputCustom {
+  """Tags to attach, get-or-created by normalized name in the active household."""
+  tagNames: [String!]
   transaction: CreateTransactionInput!
   investmentLots: [CreateInvestmentLotInput!]!
   fees: [CreateTransactionEntryInput!]! = []
