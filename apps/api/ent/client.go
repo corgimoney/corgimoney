@@ -24,6 +24,7 @@ import (
 	"corgimoney.com/ent/snapshotentry"
 	"corgimoney.com/ent/snapshotinvestment"
 	"corgimoney.com/ent/snapshotrate"
+	"corgimoney.com/ent/tag"
 	"corgimoney.com/ent/transaction"
 	"corgimoney.com/ent/transactioncategory"
 	"corgimoney.com/ent/transactionentry"
@@ -67,6 +68,8 @@ type Client struct {
 	SnapshotInvestment *SnapshotInvestmentClient
 	// SnapshotRate is the client for interacting with the SnapshotRate builders.
 	SnapshotRate *SnapshotRateClient
+	// Tag is the client for interacting with the Tag builders.
+	Tag *TagClient
 	// Transaction is the client for interacting with the Transaction builders.
 	Transaction *TransactionClient
 	// TransactionCategory is the client for interacting with the TransactionCategory builders.
@@ -103,6 +106,7 @@ func (c *Client) init() {
 	c.SnapshotEntry = NewSnapshotEntryClient(c.config)
 	c.SnapshotInvestment = NewSnapshotInvestmentClient(c.config)
 	c.SnapshotRate = NewSnapshotRateClient(c.config)
+	c.Tag = NewTagClient(c.config)
 	c.Transaction = NewTransactionClient(c.config)
 	c.TransactionCategory = NewTransactionCategoryClient(c.config)
 	c.TransactionEntry = NewTransactionEntryClient(c.config)
@@ -214,6 +218,7 @@ func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 		SnapshotEntry:         NewSnapshotEntryClient(cfg),
 		SnapshotInvestment:    NewSnapshotInvestmentClient(cfg),
 		SnapshotRate:          NewSnapshotRateClient(cfg),
+		Tag:                   NewTagClient(cfg),
 		Transaction:           NewTransactionClient(cfg),
 		TransactionCategory:   NewTransactionCategoryClient(cfg),
 		TransactionEntry:      NewTransactionEntryClient(cfg),
@@ -252,6 +257,7 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 		SnapshotEntry:         NewSnapshotEntryClient(cfg),
 		SnapshotInvestment:    NewSnapshotInvestmentClient(cfg),
 		SnapshotRate:          NewSnapshotRateClient(cfg),
+		Tag:                   NewTagClient(cfg),
 		Transaction:           NewTransactionClient(cfg),
 		TransactionCategory:   NewTransactionCategoryClient(cfg),
 		TransactionEntry:      NewTransactionEntryClient(cfg),
@@ -290,7 +296,7 @@ func (c *Client) Use(hooks ...Hook) {
 		c.Account, c.Household, c.HouseholdCurrency, c.HouseholdRate, c.Investment,
 		c.InvestmentLot, c.Merchant, c.RecurringSubscription, c.Snapshot,
 		c.SnapshotAccount, c.SnapshotEntry, c.SnapshotInvestment, c.SnapshotRate,
-		c.Transaction, c.TransactionCategory, c.TransactionEntry, c.User,
+		c.Tag, c.Transaction, c.TransactionCategory, c.TransactionEntry, c.User,
 		c.UserHousehold, c.UserKey,
 	} {
 		n.Use(hooks...)
@@ -304,7 +310,7 @@ func (c *Client) Intercept(interceptors ...Interceptor) {
 		c.Account, c.Household, c.HouseholdCurrency, c.HouseholdRate, c.Investment,
 		c.InvestmentLot, c.Merchant, c.RecurringSubscription, c.Snapshot,
 		c.SnapshotAccount, c.SnapshotEntry, c.SnapshotInvestment, c.SnapshotRate,
-		c.Transaction, c.TransactionCategory, c.TransactionEntry, c.User,
+		c.Tag, c.Transaction, c.TransactionCategory, c.TransactionEntry, c.User,
 		c.UserHousehold, c.UserKey,
 	} {
 		n.Intercept(interceptors...)
@@ -340,6 +346,8 @@ func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 		return c.SnapshotInvestment.mutate(ctx, m)
 	case *SnapshotRateMutation:
 		return c.SnapshotRate.mutate(ctx, m)
+	case *TagMutation:
+		return c.Tag.mutate(ctx, m)
 	case *TransactionMutation:
 		return c.Transaction.mutate(ctx, m)
 	case *TransactionCategoryMutation:
@@ -704,6 +712,22 @@ func (c *HouseholdClient) QueryMerchants(_m *Household) *MerchantQuery {
 			sqlgraph.From(household.Table, household.FieldID, id),
 			sqlgraph.To(merchant.Table, merchant.FieldID),
 			sqlgraph.Edge(sqlgraph.O2M, false, household.MerchantsTable, household.MerchantsColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// QueryTags queries the tags edge of a Household.
+func (c *HouseholdClient) QueryTags(_m *Household) *TagQuery {
+	query := (&TagClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(household.Table, household.FieldID, id),
+			sqlgraph.To(tag.Table, tag.FieldID),
+			sqlgraph.Edge(sqlgraph.O2M, false, household.TagsTable, household.TagsColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -3123,6 +3147,172 @@ func (c *SnapshotRateClient) mutate(ctx context.Context, m *SnapshotRateMutation
 	}
 }
 
+// TagClient is a client for the Tag schema.
+type TagClient struct {
+	config
+}
+
+// NewTagClient returns a client for the Tag from the given config.
+func NewTagClient(c config) *TagClient {
+	return &TagClient{config: c}
+}
+
+// Use adds a list of mutation hooks to the hooks stack.
+// A call to `Use(f, g, h)` equals to `tag.Hooks(f(g(h())))`.
+func (c *TagClient) Use(hooks ...Hook) {
+	c.hooks.Tag = append(c.hooks.Tag, hooks...)
+}
+
+// Intercept adds a list of query interceptors to the interceptors stack.
+// A call to `Intercept(f, g, h)` equals to `tag.Intercept(f(g(h())))`.
+func (c *TagClient) Intercept(interceptors ...Interceptor) {
+	c.inters.Tag = append(c.inters.Tag, interceptors...)
+}
+
+// Create returns a builder for creating a Tag entity.
+func (c *TagClient) Create() *TagCreate {
+	mutation := newTagMutation(c.config, OpCreate)
+	return &TagCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// CreateBulk returns a builder for creating a bulk of Tag entities.
+func (c *TagClient) CreateBulk(builders ...*TagCreate) *TagCreateBulk {
+	return &TagCreateBulk{config: c.config, builders: builders}
+}
+
+// MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
+// a builder and applies setFunc on it.
+func (c *TagClient) MapCreateBulk(slice any, setFunc func(*TagCreate, int)) *TagCreateBulk {
+	rv := reflect.ValueOf(slice)
+	if rv.Kind() != reflect.Slice {
+		return &TagCreateBulk{err: fmt.Errorf("calling to TagClient.MapCreateBulk with wrong type %T, need slice", slice)}
+	}
+	builders := make([]*TagCreate, rv.Len())
+	for i := 0; i < rv.Len(); i++ {
+		builders[i] = c.Create()
+		setFunc(builders[i], i)
+	}
+	return &TagCreateBulk{config: c.config, builders: builders}
+}
+
+// Update returns an update builder for Tag.
+func (c *TagClient) Update() *TagUpdate {
+	mutation := newTagMutation(c.config, OpUpdate)
+	return &TagUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOne returns an update builder for the given entity.
+func (c *TagClient) UpdateOne(_m *Tag) *TagUpdateOne {
+	mutation := newTagMutation(c.config, OpUpdateOne, withTag(_m))
+	return &TagUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// UpdateOneID returns an update builder for the given id.
+func (c *TagClient) UpdateOneID(id int) *TagUpdateOne {
+	mutation := newTagMutation(c.config, OpUpdateOne, withTagID(id))
+	return &TagUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// Delete returns a delete builder for Tag.
+func (c *TagClient) Delete() *TagDelete {
+	mutation := newTagMutation(c.config, OpDelete)
+	return &TagDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+}
+
+// DeleteOne returns a builder for deleting the given entity.
+func (c *TagClient) DeleteOne(_m *Tag) *TagDeleteOne {
+	return c.DeleteOneID(_m.ID)
+}
+
+// DeleteOneID returns a builder for deleting the given entity by its id.
+func (c *TagClient) DeleteOneID(id int) *TagDeleteOne {
+	builder := c.Delete().Where(tag.ID(id))
+	builder.mutation.id = &id
+	builder.mutation.op = OpDeleteOne
+	return &TagDeleteOne{builder}
+}
+
+// Query returns a query builder for Tag.
+func (c *TagClient) Query() *TagQuery {
+	return &TagQuery{
+		config: c.config,
+		ctx:    &QueryContext{Type: TypeTag},
+		inters: c.Interceptors(),
+	}
+}
+
+// Get returns a Tag entity by its id.
+func (c *TagClient) Get(ctx context.Context, id int) (*Tag, error) {
+	return c.Query().Where(tag.ID(id)).Only(ctx)
+}
+
+// GetX is like Get, but panics if an error occurs.
+func (c *TagClient) GetX(ctx context.Context, id int) *Tag {
+	obj, err := c.Get(ctx, id)
+	if err != nil {
+		panic(err)
+	}
+	return obj
+}
+
+// QueryHousehold queries the household edge of a Tag.
+func (c *TagClient) QueryHousehold(_m *Tag) *HouseholdQuery {
+	query := (&HouseholdClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(tag.Table, tag.FieldID, id),
+			sqlgraph.To(household.Table, household.FieldID),
+			sqlgraph.Edge(sqlgraph.M2O, true, tag.HouseholdTable, tag.HouseholdColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// QueryTransactions queries the transactions edge of a Tag.
+func (c *TagClient) QueryTransactions(_m *Tag) *TransactionQuery {
+	query := (&TransactionClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(tag.Table, tag.FieldID, id),
+			sqlgraph.To(transaction.Table, transaction.FieldID),
+			sqlgraph.Edge(sqlgraph.M2M, false, tag.TransactionsTable, tag.TransactionsPrimaryKey...),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// Hooks returns the client hooks.
+func (c *TagClient) Hooks() []Hook {
+	hooks := c.hooks.Tag
+	return append(hooks[:len(hooks):len(hooks)], tag.Hooks[:]...)
+}
+
+// Interceptors returns the client interceptors.
+func (c *TagClient) Interceptors() []Interceptor {
+	return c.inters.Tag
+}
+
+func (c *TagClient) mutate(ctx context.Context, m *TagMutation) (Value, error) {
+	switch m.Op() {
+	case OpCreate:
+		return (&TagCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdate:
+		return (&TagUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpUpdateOne:
+		return (&TagUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+	case OpDelete, OpDeleteOne:
+		return (&TagDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+	default:
+		return nil, fmt.Errorf("ent: unknown Tag mutation op: %q", m.Op())
+	}
+}
+
 // TransactionClient is a client for the Transaction schema.
 type TransactionClient struct {
 	config
@@ -3240,6 +3430,22 @@ func (c *TransactionClient) QueryMerchant(_m *Transaction) *MerchantQuery {
 			sqlgraph.From(transaction.Table, transaction.FieldID, id),
 			sqlgraph.To(merchant.Table, merchant.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, transaction.MerchantTable, transaction.MerchantColumn),
+		)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
+		return fromV, nil
+	}
+	return query
+}
+
+// QueryTags queries the tags edge of a Transaction.
+func (c *TransactionClient) QueryTags(_m *Transaction) *TagQuery {
+	query := (&TagClient{config: c.config}).Query()
+	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
+		id := _m.ID
+		step := sqlgraph.NewStep(
+			sqlgraph.From(transaction.Table, transaction.FieldID, id),
+			sqlgraph.To(tag.Table, tag.FieldID),
+			sqlgraph.Edge(sqlgraph.M2M, true, transaction.TagsTable, transaction.TagsPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -4300,13 +4506,13 @@ type (
 	hooks struct {
 		Account, Household, HouseholdCurrency, HouseholdRate, Investment, InvestmentLot,
 		Merchant, RecurringSubscription, Snapshot, SnapshotAccount, SnapshotEntry,
-		SnapshotInvestment, SnapshotRate, Transaction, TransactionCategory,
+		SnapshotInvestment, SnapshotRate, Tag, Transaction, TransactionCategory,
 		TransactionEntry, User, UserHousehold, UserKey []ent.Hook
 	}
 	inters struct {
 		Account, Household, HouseholdCurrency, HouseholdRate, Investment, InvestmentLot,
 		Merchant, RecurringSubscription, Snapshot, SnapshotAccount, SnapshotEntry,
-		SnapshotInvestment, SnapshotRate, Transaction, TransactionCategory,
+		SnapshotInvestment, SnapshotRate, Tag, Transaction, TransactionCategory,
 		TransactionEntry, User, UserHousehold, UserKey []ent.Interceptor
 	}
 )

@@ -22,6 +22,7 @@ import (
 	"corgimoney.com/ent/snapshotentry"
 	"corgimoney.com/ent/snapshotinvestment"
 	"corgimoney.com/ent/snapshotrate"
+	"corgimoney.com/ent/tag"
 	"corgimoney.com/ent/transaction"
 	"corgimoney.com/ent/transactioncategory"
 	"corgimoney.com/ent/transactionentry"
@@ -104,6 +105,7 @@ func checkColumn(t, c string) error {
 			snapshotentry.Table:         snapshotentry.ValidColumn,
 			snapshotinvestment.Table:    snapshotinvestment.ValidColumn,
 			snapshotrate.Table:          snapshotrate.ValidColumn,
+			tag.Table:                   tag.ValidColumn,
 			transaction.Table:           transaction.ValidColumn,
 			transactioncategory.Table:   transactioncategory.ValidColumn,
 			transactionentry.Table:      transactionentry.ValidColumn,

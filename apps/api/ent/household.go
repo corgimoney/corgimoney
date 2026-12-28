@@ -37,6 +37,8 @@ type Household struct {
 type HouseholdEdges struct {
 	// Merchants holds the value of the merchants edge.
 	Merchants []*Merchant `json:"merchants,omitempty"`
+	// Tags holds the value of the tags edge.
+	Tags []*Tag `json:"tags,omitempty"`
 	// SnapshotAccounts holds the value of the snapshot_accounts edge.
 	SnapshotAccounts []*SnapshotAccount `json:"snapshot_accounts,omitempty"`
 	// SnapshotInvestments holds the value of the snapshot_investments edge.
@@ -71,11 +73,12 @@ type HouseholdEdges struct {
 	UserHouseholds []*UserHousehold `json:"user_households,omitempty"`
 	// loadedTypes holds the information for reporting if a
 	// type was loaded (or requested) in eager-loading or not.
-	loadedTypes [17]bool
+	loadedTypes [18]bool
 	// totalCount holds the count of the edges above.
-	totalCount [15]map[string]int
+	totalCount [16]map[string]int
 
 	namedMerchants              map[string][]*Merchant
+	namedTags                   map[string][]*Tag
 	namedSnapshotAccounts       map[string][]*SnapshotAccount
 	namedSnapshotInvestments    map[string][]*SnapshotInvestment
 	namedUsers                  map[string][]*User
@@ -103,10 +106,19 @@ func (e HouseholdEdges) MerchantsOrErr() ([]*Merchant, error) {
 	return nil, &NotLoadedError{edge: "merchants"}
 }
 
+// TagsOrErr returns the Tags value or an error if the edge
+// was not loaded in eager-loading.
+func (e HouseholdEdges) TagsOrErr() ([]*Tag, error) {
+	if e.loadedTypes[1] {
+		return e.Tags, nil
+	}
+	return nil, &NotLoadedError{edge: "tags"}
+}
+
 // SnapshotAccountsOrErr returns the SnapshotAccounts value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) SnapshotAccountsOrErr() ([]*SnapshotAccount, error) {
-	if e.loadedTypes[1] {
+	if e.loadedTypes[2] {
 		return e.SnapshotAccounts, nil
 	}
 	return nil, &NotLoadedError{edge: "snapshot_accounts"}
@@ -115,7 +127,7 @@ func (e HouseholdEdges) SnapshotAccountsOrErr() ([]*SnapshotAccount, error) {
 // SnapshotInvestmentsOrErr returns the SnapshotInvestments value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) SnapshotInvestmentsOrErr() ([]*SnapshotInvestment, error) {
-	if e.loadedTypes[2] {
+	if e.loadedTypes[3] {
 		return e.SnapshotInvestments, nil
 	}
 	return nil, &NotLoadedError{edge: "snapshot_investments"}
@@ -124,7 +136,7 @@ func (e HouseholdEdges) SnapshotInvestmentsOrErr() ([]*SnapshotInvestment, error
 // UsersOrErr returns the Users value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) UsersOrErr() ([]*User, error) {
-	if e.loadedTypes[3] {
+	if e.loadedTypes[4] {
 		return e.Users, nil
 	}
 	return nil, &NotLoadedError{edge: "users"}
@@ -133,7 +145,7 @@ func (e HouseholdEdges) UsersOrErr() ([]*User, error) {
 // AccountsOrErr returns the Accounts value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) AccountsOrErr() ([]*Account, error) {
-	if e.loadedTypes[4] {
+	if e.loadedTypes[5] {
 		return e.Accounts, nil
 	}
 	return nil, &NotLoadedError{edge: "accounts"}
@@ -142,7 +154,7 @@ func (e HouseholdEdges) AccountsOrErr() ([]*Account, error) {
 // TransactionsOrErr returns the Transactions value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) TransactionsOrErr() ([]*Transaction, error) {
-	if e.loadedTypes[5] {
+	if e.loadedTypes[6] {
 		return e.Transactions, nil
 	}
 	return nil, &NotLoadedError{edge: "transactions"}
@@ -151,7 +163,7 @@ func (e HouseholdEdges) TransactionsOrErr() ([]*Transaction, error) {
 // InvestmentsOrErr returns the Investments value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) InvestmentsOrErr() ([]*Investment, error) {
-	if e.loadedTypes[6] {
+	if e.loadedTypes[7] {
 		return e.Investments, nil
 	}
 	return nil, &NotLoadedError{edge: "investments"}
@@ -160,7 +172,7 @@ func (e HouseholdEdges) InvestmentsOrErr() ([]*Investment, error) {
 // InvestmentLotsOrErr returns the InvestmentLots value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) InvestmentLotsOrErr() ([]*InvestmentLot, error) {
-	if e.loadedTypes[7] {
+	if e.loadedTypes[8] {
 		return e.InvestmentLots, nil
 	}
 	return nil, &NotLoadedError{edge: "investment_lots"}
@@ -169,7 +181,7 @@ func (e HouseholdEdges) InvestmentLotsOrErr() ([]*InvestmentLot, error) {
 // TransactionCategoriesOrErr returns the TransactionCategories value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) TransactionCategoriesOrErr() ([]*TransactionCategory, error) {
-	if e.loadedTypes[8] {
+	if e.loadedTypes[9] {
 		return e.TransactionCategories, nil
 	}
 	return nil, &NotLoadedError{edge: "transaction_categories"}
@@ -178,7 +190,7 @@ func (e HouseholdEdges) TransactionCategoriesOrErr() ([]*TransactionCategory, er
 // TransactionEntriesOrErr returns the TransactionEntries value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) TransactionEntriesOrErr() ([]*TransactionEntry, error) {
-	if e.loadedTypes[9] {
+	if e.loadedTypes[10] {
 		return e.TransactionEntries, nil
 	}
 	return nil, &NotLoadedError{edge: "transaction_entries"}
@@ -187,7 +199,7 @@ func (e HouseholdEdges) TransactionEntriesOrErr() ([]*TransactionEntry, error) {
 // RecurringSubscriptionsOrErr returns the RecurringSubscriptions value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) RecurringSubscriptionsOrErr() ([]*RecurringSubscription, error) {
-	if e.loadedTypes[10] {
+	if e.loadedTypes[11] {
 		return e.RecurringSubscriptions, nil
 	}
 	return nil, &NotLoadedError{edge: "recurring_subscriptions"}
@@ -196,7 +208,7 @@ func (e HouseholdEdges) RecurringSubscriptionsOrErr() ([]*RecurringSubscription,
 // SnapshotsOrErr returns the Snapshots value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) SnapshotsOrErr() ([]*Snapshot, error) {
-	if e.loadedTypes[11] {
+	if e.loadedTypes[12] {
 		return e.Snapshots, nil
 	}
 	return nil, &NotLoadedError{edge: "snapshots"}
@@ -205,7 +217,7 @@ func (e HouseholdEdges) SnapshotsOrErr() ([]*Snapshot, error) {
 // SnapshotEntriesOrErr returns the SnapshotEntries value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) SnapshotEntriesOrErr() ([]*SnapshotEntry, error) {
-	if e.loadedTypes[12] {
+	if e.loadedTypes[13] {
 		return e.SnapshotEntries, nil
 	}
 	return nil, &NotLoadedError{edge: "snapshot_entries"}
@@ -214,7 +226,7 @@ func (e HouseholdEdges) SnapshotEntriesOrErr() ([]*SnapshotEntry, error) {
 // SnapshotRatesOrErr returns the SnapshotRates value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) SnapshotRatesOrErr() ([]*SnapshotRate, error) {
-	if e.loadedTypes[13] {
+	if e.loadedTypes[14] {
 		return e.SnapshotRates, nil
 	}
 	return nil, &NotLoadedError{edge: "snapshot_rates"}
@@ -223,7 +235,7 @@ func (e HouseholdEdges) SnapshotRatesOrErr() ([]*SnapshotRate, error) {
 // HouseholdCurrenciesOrErr returns the HouseholdCurrencies value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) HouseholdCurrenciesOrErr() ([]*HouseholdCurrency, error) {
-	if e.loadedTypes[14] {
+	if e.loadedTypes[15] {
 		return e.HouseholdCurrencies, nil
 	}
 	return nil, &NotLoadedError{edge: "household_currencies"}
@@ -232,7 +244,7 @@ func (e HouseholdEdges) HouseholdCurrenciesOrErr() ([]*HouseholdCurrency, error)
 // HouseholdRatesOrErr returns the HouseholdRates value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) HouseholdRatesOrErr() ([]*HouseholdRate, error) {
-	if e.loadedTypes[15] {
+	if e.loadedTypes[16] {
 		return e.HouseholdRates, nil
 	}
 	return nil, &NotLoadedError{edge: "household_rates"}
@@ -241,7 +253,7 @@ func (e HouseholdEdges) HouseholdRatesOrErr() ([]*HouseholdRate, error) {
 // UserHouseholdsOrErr returns the UserHouseholds value or an error if the edge
 // was not loaded in eager-loading.
 func (e HouseholdEdges) UserHouseholdsOrErr() ([]*UserHousehold, error) {
-	if e.loadedTypes[16] {
+	if e.loadedTypes[17] {
 		return e.UserHouseholds, nil
 	}
 	return nil, &NotLoadedError{edge: "user_households"}
@@ -327,6 +339,11 @@ func (_m *Household) Value(name string) (ent.Value, error) {
 // QueryMerchants queries the "merchants" edge of the Household entity.
 func (_m *Household) QueryMerchants() *MerchantQuery {
 	return NewHouseholdClient(_m.config).QueryMerchants(_m)
+}
+
+// QueryTags queries the "tags" edge of the Household entity.
+func (_m *Household) QueryTags() *TagQuery {
+	return NewHouseholdClient(_m.config).QueryTags(_m)
 }
 
 // QuerySnapshotAccounts queries the "snapshot_accounts" edge of the Household entity.
@@ -471,6 +488,30 @@ func (_m *Household) appendNamedMerchants(name string, edges ...*Merchant) {
 		_m.Edges.namedMerchants[name] = []*Merchant{}
 	} else {
 		_m.Edges.namedMerchants[name] = append(_m.Edges.namedMerchants[name], edges...)
+	}
+}
+
+// NamedTags returns the Tags named value or an error if the edge was not
+// loaded in eager-loading with this name.
+func (_m *Household) NamedTags(name string) ([]*Tag, error) {
+	if _m.Edges.namedTags == nil {
+		return nil, &NotLoadedError{edge: name}
+	}
+	nodes, ok := _m.Edges.namedTags[name]
+	if !ok {
+		return nil, &NotLoadedError{edge: name}
+	}
+	return nodes, nil
+}
+
+func (_m *Household) appendNamedTags(name string, edges ...*Tag) {
+	if _m.Edges.namedTags == nil {
+		_m.Edges.namedTags = make(map[string][]*Tag)
+	}
+	if len(edges) == 0 {
+		_m.Edges.namedTags[name] = []*Tag{}
+	} else {
+		_m.Edges.namedTags[name] = append(_m.Edges.namedTags[name], edges...)
 	}
 }
 

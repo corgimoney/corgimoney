@@ -27,6 +27,8 @@ const (
 	FieldIsDemo = "is_demo"
 	// EdgeMerchants holds the string denoting the merchants edge name in mutations.
 	EdgeMerchants = "merchants"
+	// EdgeTags holds the string denoting the tags edge name in mutations.
+	EdgeTags = "tags"
 	// EdgeSnapshotAccounts holds the string denoting the snapshot_accounts edge name in mutations.
 	EdgeSnapshotAccounts = "snapshot_accounts"
 	// EdgeSnapshotInvestments holds the string denoting the snapshot_investments edge name in mutations.
@@ -68,6 +70,13 @@ const (
 	MerchantsInverseTable = "merchants"
 	// MerchantsColumn is the table column denoting the merchants relation/edge.
 	MerchantsColumn = "household_id"
+	// TagsTable is the table that holds the tags relation/edge.
+	TagsTable = "tags"
+	// TagsInverseTable is the table name for the Tag entity.
+	// It exists in this package in order to avoid circular dependency with the "tag" package.
+	TagsInverseTable = "tags"
+	// TagsColumn is the table column denoting the tags relation/edge.
+	TagsColumn = "household_id"
 	// SnapshotAccountsTable is the table that holds the snapshot_accounts relation/edge.
 	SnapshotAccountsTable = "snapshot_accounts"
 	// SnapshotAccountsInverseTable is the table name for the SnapshotAccount entity.
@@ -272,6 +281,20 @@ func ByMerchantsCount(opts ...sql.OrderTermOption) OrderOption {
 func ByMerchants(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
 	return func(s *sql.Selector) {
 		sqlgraph.OrderByNeighborTerms(s, newMerchantsStep(), append([]sql.OrderTerm{term}, terms...)...)
+	}
+}
+
+// ByTagsCount orders the results by tags count.
+func ByTagsCount(opts ...sql.OrderTermOption) OrderOption {
+	return func(s *sql.Selector) {
+		sqlgraph.OrderByNeighborsCount(s, newTagsStep(), opts...)
+	}
+}
+
+// ByTags orders the results by tags terms.
+func ByTags(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
+	return func(s *sql.Selector) {
+		sqlgraph.OrderByNeighborTerms(s, newTagsStep(), append([]sql.OrderTerm{term}, terms...)...)
 	}
 }
 
@@ -503,6 +526,13 @@ func newMerchantsStep() *sqlgraph.Step {
 		sqlgraph.From(Table, FieldID),
 		sqlgraph.To(MerchantsInverseTable, FieldID),
 		sqlgraph.Edge(sqlgraph.O2M, false, MerchantsTable, MerchantsColumn),
+	)
+}
+func newTagsStep() *sqlgraph.Step {
+	return sqlgraph.NewStep(
+		sqlgraph.From(Table, FieldID),
+		sqlgraph.To(TagsInverseTable, FieldID),
+		sqlgraph.Edge(sqlgraph.O2M, false, TagsTable, TagsColumn),
 	)
 }
 func newSnapshotAccountsStep() *sqlgraph.Step {
