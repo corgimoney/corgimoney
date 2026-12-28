@@ -217,6 +217,7 @@ export function MobileTransactionComposer({
                 {chips}
                 <Button
                   type="button"
+                  variant="secondary"
                   label={noteText.trim() || t`Note`}
                   onClick={() => setEditor('note')}
                 >
@@ -231,7 +232,7 @@ export function MobileTransactionComposer({
                       ? selectedOptions.join(' · ')
                       : t`Options`
                   }
-                  variant={selectedOptions.length ? 'secondary' : 'ghost'}
+                  variant="secondary"
                   aria-expanded={editor === 'options'}
                   onClick={() => setEditor('options')}
                 />

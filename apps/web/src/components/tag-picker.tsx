@@ -70,7 +70,7 @@ export function TagPicker(props: TagPickerProps) {
       <Button
         type="button"
         label={joined ? t`Tags: ${joined}` : t`Tags`}
-        variant={props.value.length ? 'secondary' : 'ghost'}
+        variant="secondary"
         isDisabled={props.disabled}
         aria-expanded={composer.editor === 'tags'}
         onClick={() => composer.setEditor('tags')}
