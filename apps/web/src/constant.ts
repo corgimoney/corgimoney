@@ -13,6 +13,7 @@ import {
   SettingsIcon,
   StoreIcon,
   TagIcon,
+  HashIcon,
   TrendingUpIcon,
 } from 'lucide-react'
 
@@ -188,6 +189,16 @@ export const NAV: Array<{
     },
     icon: StoreIcon,
     shortcut: ['G', 'M'],
+  },
+  {
+    name: msg`Tags`,
+    link: {
+      to: '/household/$householdId/tags',
+      activeOptions: { exact: false, includeSearch: false },
+      search: (prev) => ({ ...prev }),
+    },
+    icon: HashIcon,
+    shortcut: ['G', '#'],
   },
   {
     name: msg`Subscriptions`,

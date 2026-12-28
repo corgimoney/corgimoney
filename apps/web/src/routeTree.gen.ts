@@ -24,6 +24,7 @@ import { Route as UserHouseholdHouseholdIdInvestmentsRouteRouteImport } from './
 import { Route as UserHouseholdHouseholdIdMerchantsRouteRouteImport } from './routes/_user/household/$householdId/merchants/route'
 import { Route as UserHouseholdHouseholdIdSettingsRouteRouteImport } from './routes/_user/household/$householdId/settings/route'
 import { Route as UserHouseholdHouseholdIdSubscriptionsRouteRouteImport } from './routes/_user/household/$householdId/subscriptions/route'
+import { Route as UserHouseholdHouseholdIdTagsRouteRouteImport } from './routes/_user/household/$householdId/tags/route'
 import { Route as UserHouseholdHouseholdIdTransactionsRouteRouteImport } from './routes/_user/household/$householdId/transactions/route'
 import { Route as UserHouseholdHouseholdIdAccountsIndexRouteImport } from './routes/_user/household/$householdId/accounts/index'
 import { Route as UserHouseholdHouseholdIdAccountsAccountIdRouteRouteImport } from './routes/_user/household/$householdId/accounts/$accountId/route'
@@ -46,6 +47,8 @@ import { Route as UserHouseholdHouseholdIdSettingsMembersRouteImport } from './r
 import { Route as UserHouseholdHouseholdIdSubscriptionsIndexRouteImport } from './routes/_user/household/$householdId/subscriptions/index'
 import { Route as UserHouseholdHouseholdIdSubscriptionsSubscriptionIdRouteImport } from './routes/_user/household/$householdId/subscriptions/$subscriptionId'
 import { Route as UserHouseholdHouseholdIdSubscriptionsNewRouteImport } from './routes/_user/household/$householdId/subscriptions/new'
+import { Route as UserHouseholdHouseholdIdTagsIndexRouteImport } from './routes/_user/household/$householdId/tags/index'
+import { Route as UserHouseholdHouseholdIdTagsTagIdRouteImport } from './routes/_user/household/$householdId/tags/$tagId'
 import { Route as UserHouseholdHouseholdIdTransactionsIndexRouteImport } from './routes/_user/household/$householdId/transactions/index'
 import { Route as UserHouseholdHouseholdIdTransactionsNewRouteImport } from './routes/_user/household/$householdId/transactions/new'
 import { Route as UserHouseholdHouseholdIdAccountsAccountIdIndexRouteImport } from './routes/_user/household/$householdId/accounts/$accountId/index'
@@ -133,6 +136,12 @@ const UserHouseholdHouseholdIdSubscriptionsRouteRoute =
   UserHouseholdHouseholdIdSubscriptionsRouteRouteImport.update({
     id: '/subscriptions',
     path: '/subscriptions',
+    getParentRoute: () => UserHouseholdHouseholdIdRouteRoute,
+  } as any)
+const UserHouseholdHouseholdIdTagsRouteRoute =
+  UserHouseholdHouseholdIdTagsRouteRouteImport.update({
+    id: '/tags',
+    path: '/tags',
     getParentRoute: () => UserHouseholdHouseholdIdRouteRoute,
   } as any)
 const UserHouseholdHouseholdIdTransactionsRouteRoute =
@@ -267,6 +276,18 @@ const UserHouseholdHouseholdIdSubscriptionsNewRoute =
     path: '/new',
     getParentRoute: () => UserHouseholdHouseholdIdSubscriptionsRouteRoute,
   } as any)
+const UserHouseholdHouseholdIdTagsIndexRoute =
+  UserHouseholdHouseholdIdTagsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => UserHouseholdHouseholdIdTagsRouteRoute,
+  } as any)
+const UserHouseholdHouseholdIdTagsTagIdRoute =
+  UserHouseholdHouseholdIdTagsTagIdRouteImport.update({
+    id: '/$tagId',
+    path: '/$tagId',
+    getParentRoute: () => UserHouseholdHouseholdIdTagsRouteRoute,
+  } as any)
 const UserHouseholdHouseholdIdTransactionsIndexRoute =
   UserHouseholdHouseholdIdTransactionsIndexRouteImport.update({
     id: '/',
@@ -307,6 +328,7 @@ export interface FileRoutesByFullPath {
   '/household/$householdId/merchants': typeof UserHouseholdHouseholdIdMerchantsRouteRouteWithChildren
   '/household/$householdId/settings': typeof UserHouseholdHouseholdIdSettingsRouteRouteWithChildren
   '/household/$householdId/subscriptions': typeof UserHouseholdHouseholdIdSubscriptionsRouteRouteWithChildren
+  '/household/$householdId/tags': typeof UserHouseholdHouseholdIdTagsRouteRouteWithChildren
   '/household/$householdId/transactions': typeof UserHouseholdHouseholdIdTransactionsRouteRouteWithChildren
   '/household/$householdId/': typeof UserHouseholdHouseholdIdIndexRoute
   '/household/$householdId/accounts/$accountId': typeof UserHouseholdHouseholdIdAccountsAccountIdRouteRouteWithChildren
@@ -322,6 +344,7 @@ export interface FileRoutesByFullPath {
   '/household/$householdId/settings/members': typeof UserHouseholdHouseholdIdSettingsMembersRoute
   '/household/$householdId/subscriptions/$subscriptionId': typeof UserHouseholdHouseholdIdSubscriptionsSubscriptionIdRoute
   '/household/$householdId/subscriptions/new': typeof UserHouseholdHouseholdIdSubscriptionsNewRoute
+  '/household/$householdId/tags/$tagId': typeof UserHouseholdHouseholdIdTagsTagIdRoute
   '/household/$householdId/transactions/new': typeof UserHouseholdHouseholdIdTransactionsNewRoute
   '/household/$householdId/accounts/': typeof UserHouseholdHouseholdIdAccountsIndexRoute
   '/household/$householdId/categories/': typeof UserHouseholdHouseholdIdCategoriesIndexRoute
@@ -331,6 +354,7 @@ export interface FileRoutesByFullPath {
   '/household/$householdId/merchants/': typeof UserHouseholdHouseholdIdMerchantsIndexRoute
   '/household/$householdId/settings/': typeof UserHouseholdHouseholdIdSettingsIndexRoute
   '/household/$householdId/subscriptions/': typeof UserHouseholdHouseholdIdSubscriptionsIndexRoute
+  '/household/$householdId/tags/': typeof UserHouseholdHouseholdIdTagsIndexRoute
   '/household/$householdId/transactions/': typeof UserHouseholdHouseholdIdTransactionsIndexRoute
   '/household/$householdId/accounts/$accountId/edit': typeof UserHouseholdHouseholdIdAccountsAccountIdEditRoute
   '/household/$householdId/accounts/$accountId/': typeof UserHouseholdHouseholdIdAccountsAccountIdIndexRoute
@@ -354,6 +378,7 @@ export interface FileRoutesByTo {
   '/household/$householdId/settings/members': typeof UserHouseholdHouseholdIdSettingsMembersRoute
   '/household/$householdId/subscriptions/$subscriptionId': typeof UserHouseholdHouseholdIdSubscriptionsSubscriptionIdRoute
   '/household/$householdId/subscriptions/new': typeof UserHouseholdHouseholdIdSubscriptionsNewRoute
+  '/household/$householdId/tags/$tagId': typeof UserHouseholdHouseholdIdTagsTagIdRoute
   '/household/$householdId/transactions/new': typeof UserHouseholdHouseholdIdTransactionsNewRoute
   '/household/$householdId/accounts': typeof UserHouseholdHouseholdIdAccountsIndexRoute
   '/household/$householdId/categories': typeof UserHouseholdHouseholdIdCategoriesIndexRoute
@@ -363,6 +388,7 @@ export interface FileRoutesByTo {
   '/household/$householdId/merchants': typeof UserHouseholdHouseholdIdMerchantsIndexRoute
   '/household/$householdId/settings': typeof UserHouseholdHouseholdIdSettingsIndexRoute
   '/household/$householdId/subscriptions': typeof UserHouseholdHouseholdIdSubscriptionsIndexRoute
+  '/household/$householdId/tags': typeof UserHouseholdHouseholdIdTagsIndexRoute
   '/household/$householdId/transactions': typeof UserHouseholdHouseholdIdTransactionsIndexRoute
   '/household/$householdId/accounts/$accountId/edit': typeof UserHouseholdHouseholdIdAccountsAccountIdEditRoute
   '/household/$householdId/accounts/$accountId': typeof UserHouseholdHouseholdIdAccountsAccountIdIndexRoute
@@ -383,6 +409,7 @@ export interface FileRoutesById {
   '/_user/household/$householdId/merchants': typeof UserHouseholdHouseholdIdMerchantsRouteRouteWithChildren
   '/_user/household/$householdId/settings': typeof UserHouseholdHouseholdIdSettingsRouteRouteWithChildren
   '/_user/household/$householdId/subscriptions': typeof UserHouseholdHouseholdIdSubscriptionsRouteRouteWithChildren
+  '/_user/household/$householdId/tags': typeof UserHouseholdHouseholdIdTagsRouteRouteWithChildren
   '/_user/household/$householdId/transactions': typeof UserHouseholdHouseholdIdTransactionsRouteRouteWithChildren
   '/_user/household/$householdId/': typeof UserHouseholdHouseholdIdIndexRoute
   '/_user/household/$householdId/accounts/$accountId': typeof UserHouseholdHouseholdIdAccountsAccountIdRouteRouteWithChildren
@@ -398,6 +425,7 @@ export interface FileRoutesById {
   '/_user/household/$householdId/settings/members': typeof UserHouseholdHouseholdIdSettingsMembersRoute
   '/_user/household/$householdId/subscriptions/$subscriptionId': typeof UserHouseholdHouseholdIdSubscriptionsSubscriptionIdRoute
   '/_user/household/$householdId/subscriptions/new': typeof UserHouseholdHouseholdIdSubscriptionsNewRoute
+  '/_user/household/$householdId/tags/$tagId': typeof UserHouseholdHouseholdIdTagsTagIdRoute
   '/_user/household/$householdId/transactions/new': typeof UserHouseholdHouseholdIdTransactionsNewRoute
   '/_user/household/$householdId/accounts/': typeof UserHouseholdHouseholdIdAccountsIndexRoute
   '/_user/household/$householdId/categories/': typeof UserHouseholdHouseholdIdCategoriesIndexRoute
@@ -407,6 +435,7 @@ export interface FileRoutesById {
   '/_user/household/$householdId/merchants/': typeof UserHouseholdHouseholdIdMerchantsIndexRoute
   '/_user/household/$householdId/settings/': typeof UserHouseholdHouseholdIdSettingsIndexRoute
   '/_user/household/$householdId/subscriptions/': typeof UserHouseholdHouseholdIdSubscriptionsIndexRoute
+  '/_user/household/$householdId/tags/': typeof UserHouseholdHouseholdIdTagsIndexRoute
   '/_user/household/$householdId/transactions/': typeof UserHouseholdHouseholdIdTransactionsIndexRoute
   '/_user/household/$householdId/accounts/$accountId/edit': typeof UserHouseholdHouseholdIdAccountsAccountIdEditRoute
   '/_user/household/$householdId/accounts/$accountId/': typeof UserHouseholdHouseholdIdAccountsAccountIdIndexRoute
@@ -428,6 +457,7 @@ export interface FileRouteTypes {
     | '/household/$householdId/merchants'
     | '/household/$householdId/settings'
     | '/household/$householdId/subscriptions'
+    | '/household/$householdId/tags'
     | '/household/$householdId/transactions'
     | '/household/$householdId/'
     | '/household/$householdId/accounts/$accountId'
@@ -443,6 +473,7 @@ export interface FileRouteTypes {
     | '/household/$householdId/settings/members'
     | '/household/$householdId/subscriptions/$subscriptionId'
     | '/household/$householdId/subscriptions/new'
+    | '/household/$householdId/tags/$tagId'
     | '/household/$householdId/transactions/new'
     | '/household/$householdId/accounts/'
     | '/household/$householdId/categories/'
@@ -452,6 +483,7 @@ export interface FileRouteTypes {
     | '/household/$householdId/merchants/'
     | '/household/$householdId/settings/'
     | '/household/$householdId/subscriptions/'
+    | '/household/$householdId/tags/'
     | '/household/$householdId/transactions/'
     | '/household/$householdId/accounts/$accountId/edit'
     | '/household/$householdId/accounts/$accountId/'
@@ -475,6 +507,7 @@ export interface FileRouteTypes {
     | '/household/$householdId/settings/members'
     | '/household/$householdId/subscriptions/$subscriptionId'
     | '/household/$householdId/subscriptions/new'
+    | '/household/$householdId/tags/$tagId'
     | '/household/$householdId/transactions/new'
     | '/household/$householdId/accounts'
     | '/household/$householdId/categories'
@@ -484,6 +517,7 @@ export interface FileRouteTypes {
     | '/household/$householdId/merchants'
     | '/household/$householdId/settings'
     | '/household/$householdId/subscriptions'
+    | '/household/$householdId/tags'
     | '/household/$householdId/transactions'
     | '/household/$householdId/accounts/$accountId/edit'
     | '/household/$householdId/accounts/$accountId'
@@ -503,6 +537,7 @@ export interface FileRouteTypes {
     | '/_user/household/$householdId/merchants'
     | '/_user/household/$householdId/settings'
     | '/_user/household/$householdId/subscriptions'
+    | '/_user/household/$householdId/tags'
     | '/_user/household/$householdId/transactions'
     | '/_user/household/$householdId/'
     | '/_user/household/$householdId/accounts/$accountId'
@@ -518,6 +553,7 @@ export interface FileRouteTypes {
     | '/_user/household/$householdId/settings/members'
     | '/_user/household/$householdId/subscriptions/$subscriptionId'
     | '/_user/household/$householdId/subscriptions/new'
+    | '/_user/household/$householdId/tags/$tagId'
     | '/_user/household/$householdId/transactions/new'
     | '/_user/household/$householdId/accounts/'
     | '/_user/household/$householdId/categories/'
@@ -527,6 +563,7 @@ export interface FileRouteTypes {
     | '/_user/household/$householdId/merchants/'
     | '/_user/household/$householdId/settings/'
     | '/_user/household/$householdId/subscriptions/'
+    | '/_user/household/$householdId/tags/'
     | '/_user/household/$householdId/transactions/'
     | '/_user/household/$householdId/accounts/$accountId/edit'
     | '/_user/household/$householdId/accounts/$accountId/'
@@ -644,6 +681,13 @@ declare module '@tanstack/react-router' {
       path: '/subscriptions'
       fullPath: '/household/$householdId/subscriptions'
       preLoaderRoute: typeof UserHouseholdHouseholdIdSubscriptionsRouteRouteImport
+      parentRoute: typeof UserHouseholdHouseholdIdRouteRoute
+    }
+    '/_user/household/$householdId/tags': {
+      id: '/_user/household/$householdId/tags'
+      path: '/tags'
+      fullPath: '/household/$householdId/tags'
+      preLoaderRoute: typeof UserHouseholdHouseholdIdTagsRouteRouteImport
       parentRoute: typeof UserHouseholdHouseholdIdRouteRoute
     }
     '/_user/household/$householdId/transactions': {
@@ -799,6 +843,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/household/$householdId/subscriptions/new'
       preLoaderRoute: typeof UserHouseholdHouseholdIdSubscriptionsNewRouteImport
       parentRoute: typeof UserHouseholdHouseholdIdSubscriptionsRouteRoute
+    }
+    '/_user/household/$householdId/tags/': {
+      id: '/_user/household/$householdId/tags/'
+      path: '/'
+      fullPath: '/household/$householdId/tags/'
+      preLoaderRoute: typeof UserHouseholdHouseholdIdTagsIndexRouteImport
+      parentRoute: typeof UserHouseholdHouseholdIdTagsRouteRoute
+    }
+    '/_user/household/$householdId/tags/$tagId': {
+      id: '/_user/household/$householdId/tags/$tagId'
+      path: '/$tagId'
+      fullPath: '/household/$householdId/tags/$tagId'
+      preLoaderRoute: typeof UserHouseholdHouseholdIdTagsTagIdRouteImport
+      parentRoute: typeof UserHouseholdHouseholdIdTagsRouteRoute
     }
     '/_user/household/$householdId/transactions/': {
       id: '/_user/household/$householdId/transactions/'
@@ -993,6 +1051,24 @@ const UserHouseholdHouseholdIdSubscriptionsRouteRouteWithChildren =
     UserHouseholdHouseholdIdSubscriptionsRouteRouteChildren,
   )
 
+interface UserHouseholdHouseholdIdTagsRouteRouteChildren {
+  UserHouseholdHouseholdIdTagsTagIdRoute: typeof UserHouseholdHouseholdIdTagsTagIdRoute
+  UserHouseholdHouseholdIdTagsIndexRoute: typeof UserHouseholdHouseholdIdTagsIndexRoute
+}
+
+const UserHouseholdHouseholdIdTagsRouteRouteChildren: UserHouseholdHouseholdIdTagsRouteRouteChildren =
+  {
+    UserHouseholdHouseholdIdTagsTagIdRoute:
+      UserHouseholdHouseholdIdTagsTagIdRoute,
+    UserHouseholdHouseholdIdTagsIndexRoute:
+      UserHouseholdHouseholdIdTagsIndexRoute,
+  }
+
+const UserHouseholdHouseholdIdTagsRouteRouteWithChildren =
+  UserHouseholdHouseholdIdTagsRouteRoute._addFileChildren(
+    UserHouseholdHouseholdIdTagsRouteRouteChildren,
+  )
+
 interface UserHouseholdHouseholdIdTransactionsRouteRouteChildren {
   UserHouseholdHouseholdIdTransactionsNewRoute: typeof UserHouseholdHouseholdIdTransactionsNewRoute
   UserHouseholdHouseholdIdTransactionsIndexRoute: typeof UserHouseholdHouseholdIdTransactionsIndexRoute
@@ -1019,6 +1095,7 @@ interface UserHouseholdHouseholdIdRouteRouteChildren {
   UserHouseholdHouseholdIdMerchantsRouteRoute: typeof UserHouseholdHouseholdIdMerchantsRouteRouteWithChildren
   UserHouseholdHouseholdIdSettingsRouteRoute: typeof UserHouseholdHouseholdIdSettingsRouteRouteWithChildren
   UserHouseholdHouseholdIdSubscriptionsRouteRoute: typeof UserHouseholdHouseholdIdSubscriptionsRouteRouteWithChildren
+  UserHouseholdHouseholdIdTagsRouteRoute: typeof UserHouseholdHouseholdIdTagsRouteRouteWithChildren
   UserHouseholdHouseholdIdTransactionsRouteRoute: typeof UserHouseholdHouseholdIdTransactionsRouteRouteWithChildren
   UserHouseholdHouseholdIdIndexRoute: typeof UserHouseholdHouseholdIdIndexRoute
   UserHouseholdHouseholdIdJournalIndexRoute: typeof UserHouseholdHouseholdIdJournalIndexRoute
@@ -1040,6 +1117,8 @@ const UserHouseholdHouseholdIdRouteRouteChildren: UserHouseholdHouseholdIdRouteR
       UserHouseholdHouseholdIdSettingsRouteRouteWithChildren,
     UserHouseholdHouseholdIdSubscriptionsRouteRoute:
       UserHouseholdHouseholdIdSubscriptionsRouteRouteWithChildren,
+    UserHouseholdHouseholdIdTagsRouteRoute:
+      UserHouseholdHouseholdIdTagsRouteRouteWithChildren,
     UserHouseholdHouseholdIdTransactionsRouteRoute:
       UserHouseholdHouseholdIdTransactionsRouteRouteWithChildren,
     UserHouseholdHouseholdIdIndexRoute: UserHouseholdHouseholdIdIndexRoute,

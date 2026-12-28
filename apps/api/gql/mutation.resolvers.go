@@ -234,6 +234,10 @@ func (r *mutationResolver) DeleteHousehold(ctx context.Context, id int) (*model.
 		return nil, err
 	}
 
+	if _, err := client.Tag.Delete().Exec(ctx); err != nil {
+		return nil, err
+	}
+
 	// 5. TransactionCategory — restricted by Transaction; transactions are now deleted
 	_, err = client.TransactionCategory.Delete().
 		Where(transactioncategory.HouseholdIDEQ(id)).
@@ -828,6 +832,16 @@ func (r *mutationResolver) MergeMerchant(ctx context.Context, sourceID int, targ
 	return r.mergeMerchant(ctx, sourceID, targetID)
 }
 
+// CreateTag is the resolver for the createTag field.
+func (r *mutationResolver) CreateTag(ctx context.Context, name string) (*ent.Tag, error) {
+	return r.createTag(ctx, name)
+}
+
+// UpdateTag is the resolver for the updateTag field.
+func (r *mutationResolver) UpdateTag(ctx context.Context, id int, name *string) (*ent.Tag, error) {
+	return r.updateTag(ctx, id, name)
+}
+
 // CreateExpense is the resolver for the createExpense field.
 func (r *mutationResolver) CreateExpense(ctx context.Context, input model.CreateExpenseInputCustom) (*ent.TransactionEdge, error) {
 	userID := contextkeys.GetUserID(ctx)
@@ -855,12 +869,18 @@ func (r *mutationResolver) CreateExpense(ctx context.Context, input model.Create
 		return nil, fmt.Errorf("cannot add transaction to archived account")
 	}
 
+	tagIDs, err := r.resolveTagNames(ctx, input.TagNames)
+	if err != nil {
+		return nil, err
+	}
+
 	merchantID, err := r.expenseMerchant(ctx, client, input.Transaction.CategoryID, input.MerchantID, input.MerchantName)
 	if err != nil {
 		return nil, err
 	}
 	// Create transaction
 	txn, err := client.Transaction.Create().
+		AddTagIDs(tagIDs...).
 		SetNillableMerchantID(merchantID).
 		SetHouseholdID(householdID).
 		SetInput(*input.Transaction).
@@ -947,8 +967,14 @@ func (r *mutationResolver) CreateIncome(ctx context.Context, input model.CreateI
 		return nil, fmt.Errorf("cannot add transaction to archived account")
 	}
 
+	tagIDs, err := r.resolveTagNames(ctx, input.TagNames)
+	if err != nil {
+		return nil, err
+	}
+
 	// Create transaction
 	txn, err := client.Transaction.Create().
+		AddTagIDs(tagIDs...).
 		SetHouseholdID(householdID).
 		SetInput(*input.Transaction).
 		Save(ctx)
@@ -1058,8 +1084,14 @@ func (r *mutationResolver) CreateTransfer(ctx context.Context, input model.Creat
 		}
 	}
 
+	tagIDs, err := r.resolveTagNames(ctx, input.TagNames)
+	if err != nil {
+		return nil, err
+	}
+
 	// Create transaction
 	txn, err := client.Transaction.Create().
+		AddTagIDs(tagIDs...).
 		SetHouseholdID(householdID).
 		SetInput(*input.Transaction).
 		Save(ctx)
@@ -1161,8 +1193,14 @@ func (r *mutationResolver) BuyInvestment(ctx context.Context, input model.BuyInv
 		return nil, fmt.Errorf("investment does not belong to account")
 	}
 
+	tagIDs, err := r.resolveTagNames(ctx, input.TagNames)
+	if err != nil {
+		return nil, err
+	}
+
 	// Create transaction
 	txn, err := client.Transaction.Create().
+		AddTagIDs(tagIDs...).
 		SetHouseholdID(householdID).
 		SetInput(*input.Transaction).
 		Save(ctx)
@@ -1280,8 +1318,14 @@ func (r *mutationResolver) SellInvestment(ctx context.Context, input model.SellI
 		return nil, fmt.Errorf("investment does not belong to account")
 	}
 
+	tagIDs, err := r.resolveTagNames(ctx, input.TagNames)
+	if err != nil {
+		return nil, err
+	}
+
 	// Create transaction
 	txn, err := client.Transaction.Create().
+		AddTagIDs(tagIDs...).
 		SetHouseholdID(householdID).
 		SetInput(*input.Transaction).
 		Save(ctx)
@@ -1465,8 +1509,14 @@ func (r *mutationResolver) MoveInvestment(ctx context.Context, input model.MoveI
 		return nil, fmt.Errorf("insufficient shares: have %s, trying to move %s", fromInvestment.Amount.String(), toLot.Amount.String())
 	}
 
+	tagIDs, err := r.resolveTagNames(ctx, input.TagNames)
+	if err != nil {
+		return nil, err
+	}
+
 	// Create transaction
 	txn, err := client.Transaction.Create().
+		AddTagIDs(tagIDs...).
 		SetHouseholdID(householdID).
 		SetInput(*input.Transaction).
 		Save(ctx)
@@ -1535,7 +1585,7 @@ func (r *mutationResolver) MoveInvestment(ctx context.Context, input model.MoveI
 }
 
 // UpdateTransaction is the resolver for the updateTransaction field.
-func (r *mutationResolver) UpdateTransaction(ctx context.Context, id int, input ent.UpdateTransactionInput, merchantName *string) (*ent.TransactionEdge, error) {
+func (r *mutationResolver) UpdateTransaction(ctx context.Context, id int, input ent.UpdateTransactionInput, merchantName *string, tagNames []string) (*ent.TransactionEdge, error) {
 	userID := contextkeys.GetUserID(ctx)
 	householdID := contextkeys.GetHouseholdID(ctx)
 
@@ -1552,7 +1602,25 @@ func (r *mutationResolver) UpdateTransaction(ctx context.Context, id int, input 
 	if err := r.prepareMerchantUpdate(ctx, client, id, &input, merchantName); err != nil {
 		return nil, err
 	}
-	data, err := client.Transaction.UpdateOneID(id).SetInput(input).Save(ctx)
+
+	update := client.Transaction.UpdateOneID(id).SetInput(input)
+	// tagNames: nil (omitted/null) leaves tags unchanged; a provided list
+	// replaces the full set, and an empty list clears it.
+	if tagNames != nil {
+		if _, err := client.Transaction.Get(ctx, id); err != nil {
+			return nil, err
+		}
+		if err := lockReviewState(ctx, client); err != nil {
+			return nil, err
+		}
+		tagIDs, err := r.resolveTagNames(ctx, tagNames)
+		if err != nil {
+			return nil, err
+		}
+		update.ClearTags().AddTagIDs(tagIDs...)
+	}
+
+	data, err := update.Save(ctx)
 	if err != nil {
 		return nil, err
 	}

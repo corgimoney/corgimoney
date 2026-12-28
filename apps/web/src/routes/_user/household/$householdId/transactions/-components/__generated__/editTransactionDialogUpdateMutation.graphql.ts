@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<4d0f965a7900813f244f8fdd6662665a>>
+ * @generated SignedSource<<2492f23dcd002a90e69167308e20ccd0>>
  * @lightSyntaxTransform
  */
 
@@ -24,6 +24,7 @@ export type editTransactionDialogUpdateMutation$variables = {
   id: string;
   input: UpdateTransactionInput;
   merchantName?: string | null | undefined;
+  tagNames?: ReadonlyArray<string> | null | undefined;
 };
 export type editTransactionDialogUpdateMutation$data = {
   readonly updateTransaction: {
@@ -63,6 +64,11 @@ var v0 = [
     "defaultValue": null,
     "kind": "LocalArgument",
     "name": "merchantName"
+  },
+  {
+    "defaultValue": null,
+    "kind": "LocalArgument",
+    "name": "tagNames"
   }
 ],
 v1 = [
@@ -80,6 +86,11 @@ v1 = [
     "kind": "Variable",
     "name": "merchantName",
     "variableName": "merchantName"
+  },
+  {
+    "kind": "Variable",
+    "name": "tagNames",
+    "variableName": "tagNames"
   }
 ],
 v2 = {
@@ -146,14 +157,18 @@ v9 = {
   ],
   "storageKey": null
 },
-v10 = {
+v10 = [
+  (v6/*:: as any*/),
+  (v2/*:: as any*/)
+],
+v11 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "amount",
   "storageKey": null
 },
-v11 = {
+v12 = {
   "alias": null,
   "args": null,
   "concreteType": "HouseholdCurrency",
@@ -273,13 +288,45 @@ return {
               {
                 "alias": null,
                 "args": null,
+                "concreteType": "TagConnection",
+                "kind": "LinkedField",
+                "name": "tags",
+                "plural": false,
+                "selections": [
+                  {
+                    "alias": null,
+                    "args": null,
+                    "concreteType": "TagEdge",
+                    "kind": "LinkedField",
+                    "name": "edges",
+                    "plural": true,
+                    "selections": [
+                      {
+                        "alias": null,
+                        "args": null,
+                        "concreteType": "Tag",
+                        "kind": "LinkedField",
+                        "name": "node",
+                        "plural": false,
+                        "selections": (v10/*:: as any*/),
+                        "storageKey": null
+                      }
+                    ],
+                    "storageKey": null
+                  }
+                ],
+                "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
                 "concreteType": "TransactionEntry",
                 "kind": "LinkedField",
                 "name": "transactionEntries",
                 "plural": true,
                 "selections": [
                   (v2/*:: as any*/),
-                  (v10/*:: as any*/),
+                  (v11/*:: as any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -289,7 +336,7 @@ return {
                     "plural": false,
                     "selections": [
                       (v6/*:: as any*/),
-                      (v11/*:: as any*/),
+                      (v12/*:: as any*/),
                       (v2/*:: as any*/)
                     ],
                     "storageKey": null
@@ -306,7 +353,7 @@ return {
                 "plural": true,
                 "selections": [
                   (v2/*:: as any*/),
-                  (v10/*:: as any*/),
+                  (v11/*:: as any*/),
                   {
                     "alias": null,
                     "args": null,
@@ -338,13 +385,10 @@ return {
                         "kind": "LinkedField",
                         "name": "account",
                         "plural": false,
-                        "selections": [
-                          (v6/*:: as any*/),
-                          (v2/*:: as any*/)
-                        ],
+                        "selections": (v10/*:: as any*/),
                         "storageKey": null
                       },
-                      (v11/*:: as any*/),
+                      (v12/*:: as any*/),
                       (v2/*:: as any*/)
                     ],
                     "storageKey": null
@@ -361,16 +405,16 @@ return {
     ]
   },
   "params": {
-    "cacheID": "ca1b040859ae6650ed7ebe91840019a1",
+    "cacheID": "e9b587024c2e91c17be7e861ec06d6e1",
     "id": null,
     "metadata": {},
     "name": "editTransactionDialogUpdateMutation",
     "operationKind": "mutation",
-    "text": "mutation editTransactionDialogUpdateMutation(\n  $id: ID!\n  $input: UpdateTransactionInput!\n  $merchantName: String\n) {\n  updateTransaction(id: $id, input: $input, merchantName: $merchantName) {\n    node {\n      id\n      description\n      datetime\n      categoryID\n      category {\n        id\n        name\n        type\n        icon\n      }\n      ...transactionCardFragment\n    }\n  }\n}\n\nfragment transactionCardFragment on Transaction {\n  id\n  excludeFromReports\n  pending\n  merchant {\n    id\n    name\n    icon\n  }\n  transactionEntries {\n    id\n    amount\n    account {\n      name\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  investmentLots {\n    id\n    amount\n    price\n    investment {\n      name\n      symbol\n      type\n      account {\n        name\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  category {\n    name\n    type\n    icon\n    id\n  }\n}\n"
+    "text": "mutation editTransactionDialogUpdateMutation(\n  $id: ID!\n  $input: UpdateTransactionInput!\n  $merchantName: String\n  $tagNames: [String!]\n) {\n  updateTransaction(id: $id, input: $input, merchantName: $merchantName, tagNames: $tagNames) {\n    node {\n      id\n      description\n      datetime\n      categoryID\n      category {\n        id\n        name\n        type\n        icon\n      }\n      ...transactionCardFragment\n    }\n  }\n}\n\nfragment transactionCardFragment on Transaction {\n  id\n  excludeFromReports\n  pending\n  merchant {\n    id\n    name\n    icon\n  }\n  ...transactionTagsFragment\n  transactionEntries {\n    id\n    amount\n    account {\n      name\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  investmentLots {\n    id\n    amount\n    price\n    investment {\n      name\n      symbol\n      type\n      account {\n        name\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  category {\n    name\n    type\n    icon\n    id\n  }\n}\n\nfragment transactionTagsFragment on Transaction {\n  tags {\n    edges {\n      node {\n        name\n        id\n      }\n    }\n  }\n}\n"
   }
 };
 })();
 
-(node as any).hash = "9e4a371a6b5e6166ef0fae0b8973ce39";
+(node as any).hash = "064649a0d817105802472001ddf249c0";
 
 export default node;

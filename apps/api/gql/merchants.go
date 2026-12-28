@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"corgimoney.com/ent"
@@ -20,9 +21,16 @@ import (
 	"golang.org/x/text/unicode/norm"
 )
 
+// foldedNameKey is the shared household-uniqueness key for merchant and
+// tag names: NFKC-normalized display name, case-folded. Callers apply
+// their own display cleanup and length rules before folding.
+func foldedNameKey(display string) string {
+	return cases.Fold().String(display)
+}
+
 func merchantNameKey(name string) (string, string, error) {
 	name = strings.Join(strings.Fields(norm.NFKC.String(name)), " ")
-	key := cases.Fold().String(name)
+	key := foldedNameKey(name)
 	if name == "" || utf8.RuneCountInString(name) > 120 || len(key) > 512 {
 		return "", "", fmt.Errorf("merchant name must contain 1–120 characters")
 	}
@@ -200,26 +208,37 @@ type merchantSpendGroup struct {
 	Missing    int             `sql:"missing"`
 }
 
-func (r *Resolver) merchantGroups(ctx context.Context, hhID int, period model.TimePeriodInput, users []int, merchantID *int) ([]merchantSpendGroup, error) {
+// insightsScope validates the shared merchant/tag insights preamble:
+// active-household match, view-user membership, display currency, and a
+// sane period. Returns the display currency and period bounds.
+func (r *Resolver) insightsScope(ctx context.Context, hhID int, period model.TimePeriodInput, users []int) (*contextkeys.DisplayCurrency, time.Time, time.Time, error) {
 	if hhID != contextkeys.GetHouseholdID(ctx) {
-		return nil, fmt.Errorf("household does not match the active household")
+		return nil, time.Time{}, time.Time{}, fmt.Errorf("household does not match the active household")
 	}
 	if err := r.validateViewUserIDs(ctx, hhID, users); err != nil {
-		return nil, err
+		return nil, time.Time{}, time.Time{}, err
 	}
 	dc := contextkeys.GetDisplayCurrency(ctx)
 	if dc == nil {
-		return nil, fmt.Errorf("display currency is required")
+		return nil, time.Time{}, time.Time{}, fmt.Errorf("display currency is required")
 	}
 	if _, err := r.entClient.HouseholdCurrency.Get(ctx, dc.HouseholdCurrencyID); err != nil {
-		return nil, fmt.Errorf("display currency is unavailable: %w", err)
+		return nil, time.Time{}, time.Time{}, fmt.Errorf("display currency is unavailable: %w", err)
 	}
 	start, end := parseTimePeriod(period)
 	if !start.IsZero() && !end.After(start) {
-		return nil, fmt.Errorf("end date must be after start date")
+		return nil, time.Time{}, time.Time{}, fmt.Errorf("end date must be after start date")
+	}
+	return dc, start, end, nil
+}
+
+func (r *Resolver) merchantGroups(ctx context.Context, hhID int, period model.TimePeriodInput, users []int, merchantID *int) ([]merchantSpendGroup, error) {
+	dc, start, end, err := r.insightsScope(ctx, hhID, period, users)
+	if err != nil {
+		return nil, err
 	}
 	var groups []merchantSpendGroup
-	err := r.entClient.Transaction.Query().Modify(func(s *sql.Selector) {
+	err = r.entClient.Transaction.Query().Modify(func(s *sql.Selector) {
 		te := sql.Table("transaction_entries")
 		ac := sql.Table("accounts")
 		tc := sql.Table("transaction_categories")
@@ -357,7 +376,7 @@ func (r *Resolver) searchMerchants(ctx context.Context, hhID int, query string, 
 	if limit < 1 || limit > 50 {
 		return nil, fmt.Errorf("merchant search limit must be between 1 and 50")
 	}
-	key := cases.Fold().String(strings.Join(strings.Fields(norm.NFKC.String(query)), " "))
+	key := foldedNameKey(strings.Join(strings.Fields(norm.NFKC.String(query)), " "))
 	if len(key) > 512 {
 		return nil, fmt.Errorf("merchant search is too long")
 	}

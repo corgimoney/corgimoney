@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<b56659e6bd54de08a16f62536abaa7b2>>
+ * @generated SignedSource<<a80cff63b8b54954e7c414774d52b6c0>>
  * @lightSyntaxTransform
  */
 
@@ -51,6 +51,7 @@ export type transactionCardFragment$data = {
     readonly amount: string;
     readonly id: string;
   }> | null | undefined;
+  readonly " $fragmentSpreads": FragmentRefs<"transactionTagsFragment">;
   readonly " $fragmentType": "transactionCardFragment";
 };
 export type transactionCardFragment$key = {
@@ -146,6 +147,11 @@ return {
         (v2/*:: as any*/)
       ],
       "storageKey": null
+    },
+    {
+      "args": null,
+      "kind": "FragmentSpread",
+      "name": "transactionTagsFragment"
     },
     {
       "alias": null,
@@ -246,6 +252,6 @@ return {
 };
 })();
 
-(node as any).hash = "a795ace514da569da22c0752ac29db3b";
+(node as any).hash = "4789de5701c9beb72092b3c3015d5c5b";
 
 export default node;

@@ -44,6 +44,11 @@ msgstr "已选择 {0} 项"
 msgid "{0} shares"
 msgstr "{0} 股"
 
+#. placeholder {0}: money(period.total)
+#: src/routes/_user/household/$householdId/tags/-components/tags-panel.tsx
+msgid "{0} this period"
+msgstr "本期 {0}"
+
 #. placeholder {0}: resultData.updateAccount.node.name
 #. placeholder {0}: resultData.updateRecurringSubscription.node.name
 #. placeholder {0}: resultData.updateTransactionCategory.node.name
@@ -106,10 +111,12 @@ msgid "{shares} shares"
 msgstr "{shares} 股"
 
 #: src/routes/_user/household/$householdId/categories/-components/category-card.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tag-detail.tsx
 msgid "{transactionCount, plural, one {# transaction} other {# transactions}}"
 msgstr "{transactionCount, plural, other {# 笔交易}}"
 
 #: src/routes/_user/household/$householdId/merchants/-components/merchants-panel.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tags-panel.tsx
 msgid "{value, plural, one {# transaction} other {# transactions}}"
 msgstr "{value, plural, other {# 笔交易}}"
 
@@ -277,6 +284,15 @@ msgstr "添加“{label}”"
 msgid "Add “{name}”"
 msgstr "添加“{name}”"
 
+#. placeholder {0}: tag.name
+#: src/routes/_user/household/$householdId/tags/-components/tag-detail.tsx
+msgid "Add #{0} when logging a transaction and it will show up here."
+msgstr "记录交易时添加 #{0}，它就会显示在这里。"
+
+#: src/components/tag-picker.tsx
+msgid "Add #{typed}"
+msgstr "添加 #{typed}"
+
 #: src/routes/_user/household/$householdId/merchants/-components/merchants-panel.tsx
 msgid "Add a merchant when logging an expense to start your leaderboard."
 msgstr "记录支出时添加商家，即可开始查看排行榜。"
@@ -284,6 +300,10 @@ msgstr "记录支出时添加商家，即可开始查看排行榜。"
 #: src/routes/_user/household/$householdId/subscriptions/-components/subscriptions-panel.tsx
 msgid "Add a recurring payment to see your upcoming costs."
 msgstr "添加一项定期付款，即可查看即将发生的支出。"
+
+#: src/routes/_user/household/$householdId/tags/-components/tags-panel.tsx
+msgid "Add a tag like #furnishing or #tokyo-trip when logging a transaction to see what the whole project or trip costs."
+msgstr "记录交易时添加 #furnishing 或 #tokyo-trip 这样的标签，即可查看整个项目或旅行的总花费。"
 
 #: src/routes/_user/household/$householdId/accounts/-components/accounts-panel.tsx
 msgid "Add account"
@@ -323,6 +343,11 @@ msgstr "添加商户"
 msgid "Add subscription"
 msgstr "添加订阅"
 
+#: src/routes/_user/household/$householdId/tags/-components/tag-editor.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tags-panel.tsx
+msgid "Add tag"
+msgstr "添加标签"
+
 #: src/routes/_user/household/$householdId/accounts/-components/accounts-panel.tsx
 msgid "Add your first account to start tracking your balances."
 msgstr "添加第一个账户，开始记录余额。"
@@ -344,6 +369,10 @@ msgstr "管理员已改为普通成员。"
 #: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart.tsx
 msgid "All"
 msgstr "全部"
+
+#: src/routes/_user/household/$householdId/tags/-components/tags-panel.tsx
+msgid "All tags"
+msgstr "全部标签"
 
 #: src/components/currency-input.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
@@ -453,6 +482,7 @@ msgid "Average costs are up to date for all holdings."
 msgstr "所有持仓的平均成本均已确认。"
 
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-statistics.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tag-statistics.tsx
 msgid "Average transaction"
 msgstr "平均每笔金额"
 
@@ -466,6 +496,7 @@ msgstr "每股平均成本"
 #: src/routes/_user/household/$householdId/investments/$investmentId.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-detail.tsx
 #: src/routes/_user/household/$householdId/subscriptions/$subscriptionId.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tag-detail.tsx
 msgid "Back"
 msgstr "返回"
 
@@ -527,6 +558,7 @@ msgstr "计算器式"
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 #: src/routes/_user/household/$householdId/settings/-components/members-settings.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/edit-subscription.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tag-editor.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/edit-investment-lot-dialog.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/edit-transaction-dialog.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/edit-transaction-entry-dialog.tsx
@@ -572,6 +604,7 @@ msgstr "现金或现金等价物账户，例如支票账户或储蓄账户"
 #: src/components/command-menu-dialog.tsx
 #: src/constant.ts
 #: src/routes/_user/household/$householdId/categories/-components/categories-panel.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tag-detail.tsx
 msgid "Categories"
 msgstr "分类"
 
@@ -761,6 +794,10 @@ msgstr "成本基础"
 msgid "Cost per payment"
 msgstr "每次付款金额"
 
+#: src/routes/_user/household/$householdId/tags/-components/tag-editor.tsx
+msgid "Could not add this tag. It may already exist."
+msgstr "无法添加此标签，它可能已存在。"
+
 #: src/components/transaction-composer/delete-confirmation.tsx
 msgid "Could not delete this transaction. Please try again."
 msgstr "无法删除这笔交易，请重试。"
@@ -776,6 +813,14 @@ msgstr "无法加载更多交易。"
 #: src/components/command-menu-dialog.tsx
 msgid "Could not load search results. Type to retry."
 msgstr "无法加载搜索结果，请重新输入以重试。"
+
+#: src/components/tag-picker.tsx
+msgid "Could not load tags."
+msgstr "无法加载标签。"
+
+#: src/components/tag-picker.tsx
+msgid "Could not load tags. Type to retry."
+msgstr "无法加载标签，输入以重试。"
 
 #: src/routes/_user/household/$householdId/transactions/-components/transaction-detail-dialog.tsx
 msgid "Could not load transaction"
@@ -806,6 +851,7 @@ msgid "Could not update dates. Please try again."
 msgstr "无法更新日期，请重试。"
 
 #: src/routes/_user/household/$householdId/merchants/-components/merchants-panel.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tags-panel.tsx
 msgid "Count"
 msgstr "笔数"
 
@@ -1165,6 +1211,11 @@ msgstr "分录已更新！"
 msgid "Equals"
 msgstr "等于"
 
+#. placeholder {0}: tag.name
+#: src/routes/_user/household/$householdId/tags/-components/tag-detail.tsx
+msgid "Everything tagged #{0}, across categories, merchants and accounts. A transaction with several tags counts toward each tag, so tag totals can add up to more than you spent overall."
+msgstr "所有带 #{0} 标签的交易，跨类别、商家和账户。一笔带多个标签的交易会计入每个标签，因此各标签总额相加可能超过你的总支出。"
+
 #: src/components/transaction-options.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/mobile-edit-transaction.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/new-expense.tsx
@@ -1289,10 +1340,22 @@ msgstr "前往登录"
 msgid "Groceries"
 msgstr "日常采购"
 
+#: src/routes/_user/household/$householdId/tags/-components/tag-editor.tsx
+msgid "Group a project or trip across categories, merchants and accounts."
+msgstr "跨类别、商家和账户归组一个项目或旅行。"
+
 #: src/routes/_user/household/$householdId/accounts/-components/accounts-panel.tsx
 #: src/routes/_user/household/$householdId/investments/-components/investments-panel.tsx
 msgid "Group by"
 msgstr "分组方式"
+
+#: src/components/tag-picker.tsx
+msgid "Group this under a project or trip, like #furnishing or #tokyo-trip."
+msgstr "将其归入一个项目或旅行，例如 #furnishing 或 #tokyo-trip。"
+
+#: src/components/tag-picker.tsx
+msgid "Group this under a project or trip, like #furnishing or #tokyo-trip. A transaction can have several tags."
+msgstr "将其归入一个项目或旅行，例如 #furnishing 或 #tokyo-trip。一笔交易可以有多个标签。"
 
 #: src/routes/_user/household/$householdId/route.tsx
 msgid "Hide balances"
@@ -2009,6 +2072,14 @@ msgstr "没有匹配的商户。"
 msgid "No matching options."
 msgstr "没有匹配的选项。"
 
+#: src/components/tag-picker.tsx
+msgid "No matching tags."
+msgstr "没有匹配的标签。"
+
+#: src/components/tag-picker.tsx
+msgid "No matching tags. Press Enter to create one."
+msgstr "没有匹配的标签。按回车创建一个。"
+
 #: src/components/merchant-picker.tsx
 msgid "No merchant"
 msgstr "不选择商户"
@@ -2021,6 +2092,14 @@ msgstr "此期间没有快照。请选择更大的日期范围，或前往日记
 msgid "No subscriptions yet"
 msgstr "暂无订阅"
 
+#: src/routes/_user/household/$householdId/tags/-components/tags-panel.tsx
+msgid "No tags yet"
+msgstr "暂无标签"
+
+#: src/components/tag-picker.tsx
+msgid "No tags yet. Type a name above to create your first one."
+msgstr "暂无标签。在上方输入名称创建第一个标签。"
+
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-list.tsx
 msgid "No transactions found"
 msgstr "未找到交易"
@@ -2028,6 +2107,11 @@ msgstr "未找到交易"
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-list.tsx
 msgid "No transactions match your current filters. Try adjusting your filters."
 msgstr "没有符合当前筛选条件的交易，请尝试调整筛选条件。"
+
+#. placeholder {0}: tag.name
+#: src/routes/_user/household/$householdId/tags/-components/tag-detail.tsx
+msgid "No transactions with #{0} yet"
+msgstr "暂无带 #{0} 的交易"
 
 #: src/routes/_user/household/$householdId/accounts/-components/account-category-picker.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
@@ -2267,6 +2351,10 @@ msgstr "不动产"
 msgid "Rank merchants by"
 msgstr "商家排名依据"
 
+#: src/routes/_user/household/$householdId/tags/-components/tags-panel.tsx
+msgid "Rank tags by"
+msgstr "标签排序方式"
+
 #: src/components/review-journal.tsx
 msgid "Read entry"
 msgstr "阅读记录"
@@ -2349,6 +2437,7 @@ msgid "Restore investment"
 msgstr "恢复投资"
 
 #: src/components/merchant-picker.tsx
+#: src/components/tag-picker.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-list.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-table.tsx
 msgid "Retry"
@@ -2388,6 +2477,7 @@ msgstr "星期六"
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-editor.tsx
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/edit-subscription.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tag-editor.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/new-buy.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/new-expense.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/new-income.tsx
@@ -2503,9 +2593,17 @@ msgstr "搜索或添加分类"
 msgid "Search or add a merchant"
 msgstr "搜索或添加商户"
 
+#: src/components/tag-picker.tsx
+msgid "Search or add tags"
+msgstr "搜索或添加标签"
+
 #: src/components/category-icon-grid.tsx
 msgid "Search results"
 msgstr "搜索结果"
+
+#: src/components/tag-picker.tsx
+msgid "Search tags"
+msgstr "搜索标签"
 
 #: src/components/transaction-power-search.tsx
 msgid "Search transactions"
@@ -2673,10 +2771,16 @@ msgid "Sorting transactions…"
 msgstr "正在排序交易…"
 
 #: src/routes/_user/household/$householdId/merchants/-components/merchants-panel.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tags-panel.tsx
 msgid "Spend"
 msgstr "支出"
 
+#: src/routes/_user/household/$householdId/tags/-components/tag-detail.tsx
+msgid "Spending by category"
+msgstr "按类别支出"
+
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-statistics.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tag-statistics.tsx
 msgid "Spent this period"
 msgstr "本期消费"
 
@@ -2746,6 +2850,43 @@ msgstr "跟随系统"
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 msgid "System follows your device’s appearance. Changes save automatically on this device."
 msgstr "跟随系统将使用设备的外观设置。更改会自动保存在此设备上。"
+
+#: src/routes/_user/household/$householdId/tags/-components/tag-editor.tsx
+msgid "Tag added"
+msgstr "标签已添加"
+
+#: src/routes/_user/household/$householdId/tags/-components/tag-editor.tsx
+msgid "Tag name"
+msgstr "标签名称"
+
+#: src/routes/_user/household/$householdId/tags/-components/tag-detail.tsx
+msgid "Tag not found"
+msgstr "未找到标签"
+
+#: src/components/command-menu-dialog.tsx
+#: src/components/tag-picker.tsx
+#: src/constant.ts
+#: src/routes/_user/household/$householdId/tags/-components/tags-panel.tsx
+msgid "Tags"
+msgstr "标签"
+
+#: src/components/tag-picker.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tag-editor.tsx
+msgid "Tags are one word: no spaces or extra #, up to 50 characters."
+msgstr "标签只能是一个词：不能有空格或多余的 #，最多 50 个字符。"
+
+#: src/routes/_user/household/$householdId/tags/-components/tags-panel.tsx
+msgid "Tags group a project or trip across categories, merchants and accounts. A transaction with several tags counts toward each tag, so tag totals can add up to more than you spent overall."
+msgstr "标签可跨类别、商家和账户归组一个项目或旅行。一笔带多个标签的交易会计入每个标签，因此各标签总额相加可能超过你的总支出。"
+
+#. placeholder {0}: names.map((name) => `#${name}`).join(' ')
+#: src/components/transaction-tags.tsx
+msgid "Tags: {0}"
+msgstr "标签：{0}"
+
+#: src/components/tag-picker.tsx
+msgid "Tags: {joined}"
+msgstr "标签：{joined}"
 
 #: src/routes/_user/household/$householdId/settings/-components/add-member-dialog.tsx
 msgid "That user is already a household member."
@@ -2904,6 +3045,14 @@ msgstr "收取总额必须大于零"
 msgid "Total spend"
 msgstr "总支出"
 
+#: src/routes/_user/household/$householdId/tags/-components/tags-panel.tsx
+msgid "total spent"
+msgstr "总支出"
+
+#: src/routes/_user/household/$householdId/tags/-components/tag-statistics.tsx
+msgid "Total spent"
+msgstr "总支出"
+
 #: src/components/average-cost-prompt-surface.tsx
 msgid "Trade saved. Enter your updated average cost per share."
 msgstr "交易已保存。请输入更新后的每股平均成本。"
@@ -2970,6 +3119,8 @@ msgstr "交易已更新！"
 #: src/routes/_user/household/$householdId/accounts/$accountId/index.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-detail.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-statistics.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tag-detail.tsx
+#: src/routes/_user/household/$householdId/tags/-components/tag-statistics.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-panel.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-table.tsx
 msgid "Transactions"
