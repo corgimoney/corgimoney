@@ -103,7 +103,21 @@ it('shows the missing-quote error after the lookup and clears it after a success
   const symbol = screen.getByRole('textbox', { name: 'Symbol' })
   fireEvent.change(symbol, { target: { value: 'MISSING' } })
   fireEvent.blur(symbol)
-  await screen.findByText('Unable to find a quote for this symbol.')
+  await waitFor(() =>
+    expect(mocks.toast).toHaveBeenCalledWith(
+      expect.objectContaining({
+        body: 'Unable to find a quote for this symbol.',
+        type: 'error',
+      }),
+    ),
+  )
+  await waitFor(() =>
+    expect(
+      screen
+        .getByRole('textbox', { name: 'Symbol' })
+        .getAttribute('aria-invalid'),
+    ).toBe('true'),
+  )
   fireEvent.change(symbol, { target: { value: 'FOUND' } })
   await waitFor(() =>
     expect(

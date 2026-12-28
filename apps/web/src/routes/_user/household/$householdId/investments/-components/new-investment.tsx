@@ -165,6 +165,7 @@ export function NewInvestment({
 
   const [isPending, setPending] = useState(false)
   const [lookupError, setLookupError] = useState<unknown>(null)
+  const [quoteMissing, setQuoteMissing] = useState(false)
   const requestVersion = useRef(0)
   const data = useFragment(newInvestmentFragment, newInvestmentFragmentRef)
 
@@ -296,6 +297,9 @@ export function NewInvestment({
       if (type === 'crypto') setCryptoQuote(result?.cryptoQuote ?? null)
       else setStockQuote(result?.stockQuote ?? null)
       if (quote) form.setFieldValue('name', quote.name)
+      setQuoteMissing(!quote && Boolean(symbol))
+      if (!quote && symbol)
+        invalidSubmitToast(t`Unable to find a quote for this symbol.`)
       form.setFieldMeta('symbol', (meta) => ({
         ...meta,
         errorMap: {
@@ -505,7 +509,8 @@ export function NewInvestment({
                 }}
                 children={(field) => {
                   const isInvalid =
-                    field.state.meta.isTouched && !field.state.meta.isValid
+                    quoteMissing ||
+                    (field.state.meta.isTouched && !field.state.meta.isValid)
                   return (
                     <Stack
                       direction="vertical"
@@ -517,6 +522,7 @@ export function NewInvestment({
                         id={field.name}
                         onBlur={field.handleBlur}
                         aria-invalid={isInvalid}
+                        status={isInvalid ? { type: 'error' } : undefined}
                         placeholder={
                           investmentType === 'crypto'
                             ? t`e.g. BTC-CAD`
