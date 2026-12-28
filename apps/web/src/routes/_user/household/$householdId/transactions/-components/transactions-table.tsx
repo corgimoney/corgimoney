@@ -1,4 +1,5 @@
 import { MerchantCategoryAvatar } from '@/components/merchant-category-avatar'
+import { TransactionTags } from '@/components/transaction-tags'
 import { AccountAvatar } from '@/components/account-avatar'
 import { PendingTransactionIcon } from '@/components/pending-transaction-icon'
 import { ExcludedFromReportsIcon } from '@/components/excluded-from-reports-icon'
@@ -47,6 +48,7 @@ const fragment = graphql`
       name
       icon
     }
+    ...transactionTagsFragment
     excludeFromReports
     pending
     category {
@@ -252,6 +254,7 @@ export function TransactionsTable({
                   {transaction.description}
                 </span>
               )}
+              <TransactionTags fragmentRef={transaction} maxVisible={2} />
             </Stack>
           </Stack>
         )

@@ -1,4 +1,5 @@
 import { MerchantCategoryAvatar } from '@/components/merchant-category-avatar'
+import { TransactionTags } from '@/components/transaction-tags'
 import { PendingTransactionIcon } from '@/components/pending-transaction-icon'
 import { ExcludedFromReportsIcon } from '@/components/excluded-from-reports-icon'
 import { useLingui } from '@lingui/react/macro'
@@ -26,6 +27,7 @@ const transactionCardFragment = graphql`
       name
       icon
     }
+    ...transactionTagsFragment
     transactionEntries {
       id
       amount
@@ -212,6 +214,7 @@ export function TransactionCard({
           <Text type="supporting" color="secondary" maxLines={2}>
             {accounts}
           </Text>
+          <TransactionTags fragmentRef={data} maxVisible={3} />
           {lot && (
             <Text type="supporting" color="secondary">
               {isPrivacyModeEnabled

@@ -3,6 +3,8 @@ import {
   MerchantPicker,
   type MerchantSelection,
 } from '@/components/merchant-picker'
+import { TagPicker } from '@/components/tag-picker'
+import { transactionTagNames } from '@/lib/tags'
 import { AccountAvatar } from '@/components/account-avatar'
 import { useCurrency } from '@/hooks/use-currency'
 import { TransactionFormFields } from '@/components/transaction-form-fields'
@@ -45,6 +47,14 @@ const transactionFragment = graphql`
       id
       name
       icon
+    }
+    tags {
+      edges {
+        node {
+          id
+          name
+        }
+      }
     }
     datetime
     excludeFromReports
@@ -143,6 +153,7 @@ const updateMutation = graphql`
     $id: ID!
     $input: UpdateTransactionInput!
     $merchantName: String
+    $tagNames: [String!]
     $entry0: ID!
     $entry0Input: UpdateTransactionEntryInput!
     $editEntry0: Boolean!
@@ -226,7 +237,12 @@ const updateMutation = graphql`
         }
       }
     }
-    updateTransaction(id: $id, input: $input, merchantName: $merchantName) {
+    updateTransaction(
+      id: $id
+      input: $input
+      merchantName: $merchantName
+      tagNames: $tagNames
+    ) {
       node {
         id
         ...mobileEditTransactionFragment
@@ -306,6 +322,9 @@ export function MobileEditTransaction({
   const isExpense = transaction.category.type === 'expense'
   const [merchant, setMerchant] = useState<MerchantSelection | null>(
     transaction.merchant ?? null,
+  )
+  const [tagNames, setTagNames] = useState<string[]>(() =>
+    transactionTagNames(transaction.tags),
   )
   const [description, setDescription] = useState(transaction.description ?? '')
   const [date, setDate] = useState(new Date(transaction.datetime))
@@ -396,6 +415,7 @@ export function MobileEditTransaction({
           id: transaction.id,
           merchantName:
             isExpense && merchant && !merchant.id ? merchant.name : undefined,
+          tagNames,
           input: {
             ...(isExpense
               ? { merchantID: merchant?.id, clearMerchant: !merchant }
@@ -450,6 +470,13 @@ export function MobileEditTransaction({
     <MerchantPicker
       value={merchant}
       onChange={setMerchant}
+      disabled={pending || deleting}
+    />
+  )
+  const tagField = (
+    <TagPicker
+      value={tagNames}
+      onChange={setTagNames}
       disabled={pending || deleting}
     />
   )
@@ -808,6 +835,7 @@ export function MobileEditTransaction({
                             entryAmount(i)}
                         </Grid>
                       ))}
+                  {tagField}
                 </TransactionFormFields>
                 {saveError && <Text role="alert">{saveError}</Text>}
               </Stack>
@@ -963,6 +991,7 @@ export function MobileEditTransaction({
             >
               {transaction.user.name}
             </Button>
+            {tagField}
           </>
         }
         date={

@@ -43,8 +43,22 @@ vi.mock('react-relay', async (original) => ({
   fetchQuery: (
     _environment: unknown,
     _query: unknown,
-    variables: { query: string },
-  ) => ({ toPromise: () => mocks.search(variables.query) }),
+    variables: { query?: string },
+  ) => ({
+    toPromise: () =>
+      variables.query === undefined
+        ? Promise.resolve({
+            household: {
+              tags: {
+                edges: [
+                  { node: { id: 'tag-1', name: 'furnishing' } },
+                  { node: { id: 'tag-2', name: 'tokyo-trip' } },
+                ],
+              },
+            },
+          })
+        : mocks.search(variables.query),
+  }),
   useFragment: (_: unknown, data: unknown) => data,
   useMutation: () => [vi.fn(), false],
 }))
@@ -634,4 +648,24 @@ it('keeps the confirmation open when the server reports failure and closes it af
     ).toBeNull(),
   )
   expect(mocks.remove).toHaveBeenCalledTimes(2)
+})
+
+it('prefills tags and sends the replaced set as tagNames on edit', async () => {
+  open({
+    ...fixture,
+    tags: {
+      edges: [
+        { node: { id: 'tag-1', name: 'furnishing' } },
+        { node: { id: 'tag-2', name: 'tokyo-trip' } },
+      ],
+    },
+  })
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Tags: #furnishing #tokyo-trip' }),
+  )
+  fireEvent.click(await screen.findByRole('button', { name: '#tokyo-trip' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Done' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+  await waitFor(() => expect(mocks.commit).toHaveBeenCalledTimes(1))
+  expect(variables().tagNames).toEqual(['furnishing'])
 })
