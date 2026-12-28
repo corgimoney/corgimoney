@@ -125,3 +125,73 @@ type MerchantMonthlySummary {
   total: String!
   transactionCount: Int!
 }
+
+extend type Household {
+  """
+  Per-tag spend overview for the period. A transaction with multiple tags
+  counts toward each of its tags, so the per-tag summaries may sum to more
+  than `total`, which counts every transaction once. `untagged` is the
+  subset of `total` with no tags.
+  """
+  tagInsights(period: TimePeriodInput!, viewUserIDs: [ID!]): TagOverview!
+}
+extend type Tag {
+  """
+  Project/trip ledger summary for this tag: period and lifetime totals
+  across all transaction types, with category and monthly breakdowns.
+  The chronological transaction list itself is `Tag.transactions`
+  (orderBy: { field: DATETIME, direction: ASC }).
+  """
+  insights(period: TimePeriodInput!, viewUserIDs: [ID!]): TagInsights!
+}
+"""
+Money totals in the display currency, following the merchant conventions:
+`total`/`totalOut` is total spent (expense-category outflows, as a positive
+amount), `totalIn` is income-category inflows, `net` is totalIn - totalOut,
+and `average` is totalOut per transaction. Transfer/investment/setup
+transactions count in `transactionCount` but contribute to neither totalIn
+nor totalOut. Excluded-from-reports transactions are omitted entirely.
+"""
+type TagSummary {
+  total: String!
+  totalIn: String!
+  totalOut: String!
+  net: String!
+  transactionCount: Int!
+  average: String!
+}
+type TagPeriodSummary {
+  tag: Tag!
+  summary: TagSummary!
+}
+type TagOverview {
+  currencyCode: String!
+  total: TagSummary!
+  tags: [TagPeriodSummary!]!
+  untagged: TagSummary!
+}
+type TagInsights {
+  currencyCode: String!
+  period: TagSummary!
+  lifetime: TagSummary!
+  categories: [TagCategorySummary!]!
+  monthly: [TagMonthlySummary!]!
+}
+type TagCategorySummary {
+  category: TransactionCategory!
+  "Total spent in this category (same convention as TagSummary.total)."
+  total: String!
+  totalIn: String!
+  totalOut: String!
+  net: String!
+  transactionCount: Int!
+}
+type TagMonthlySummary {
+  month: String!
+  "Total spent in this month (same convention as TagSummary.total)."
+  total: String!
+  totalIn: String!
+  totalOut: String!
+  net: String!
+  transactionCount: Int!
+}

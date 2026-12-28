@@ -108,6 +108,11 @@ func (r *queryResolver) SnapshotEntries(ctx context.Context, after *entgql.Curso
 	return r.entClient.SnapshotEntry.Query().Paginate(ctx, after, first, before, last, ent.WithSnapshotEntryFilter(where.Filter))
 }
 
+// Tags is the resolver for the tags field.
+func (r *queryResolver) Tags(ctx context.Context, after *entgql.Cursor[int], first *int, before *entgql.Cursor[int], last *int, where *ent.TagWhereInput) (*ent.TagConnection, error) {
+	return r.entClient.Tag.Query().Paginate(ctx, after, first, before, last, ent.WithTagFilter(where.Filter))
+}
+
 // Transactions is the resolver for the transactions field.
 func (r *queryResolver) Transactions(ctx context.Context, after *entgql.Cursor[int], first *int, before *entgql.Cursor[int], last *int, orderBy *ent.TransactionOrder, where *ent.TransactionWhereInput) (*ent.TransactionConnection, error) {
 	return r.entClient.Transaction.Query().Paginate(ctx, after, first, before, last, ent.WithTransactionOrder(orderBy), ent.WithTransactionFilter(where.Filter))
@@ -911,6 +916,9 @@ func (r *Resolver) SnapshotEntry() SnapshotEntryResolver { return &snapshotEntry
 // SnapshotRate returns SnapshotRateResolver implementation.
 func (r *Resolver) SnapshotRate() SnapshotRateResolver { return &snapshotRateResolver{r} }
 
+// Tag returns TagResolver implementation.
+func (r *Resolver) Tag() TagResolver { return &tagResolver{r} }
+
 // TransactionCategory returns TransactionCategoryResolver implementation.
 func (r *Resolver) TransactionCategory() TransactionCategoryResolver {
 	return &transactionCategoryResolver{r}
@@ -1011,6 +1019,7 @@ type (
 	snapshotResolver                         struct{ *Resolver }
 	snapshotEntryResolver                    struct{ *Resolver }
 	snapshotRateResolver                     struct{ *Resolver }
+	tagResolver                              struct{ *Resolver }
 	transactionCategoryResolver              struct{ *Resolver }
 	transactionEntryResolver                 struct{ *Resolver }
 	accountWhereInputResolver                struct{ *Resolver }

@@ -109,6 +109,11 @@ func (r *householdResolver) MerchantInsights(ctx context.Context, obj *ent.House
 	return r.merchantOverview(ctx, obj.ID, period, viewUserIDs)
 }
 
+// TagInsights is the resolver for the tagInsights field.
+func (r *householdResolver) TagInsights(ctx context.Context, obj *ent.Household, period model.TimePeriodInput, viewUserIDs []int) (*model.TagOverview, error) {
+	return r.tagOverview(ctx, obj.ID, period, viewUserIDs)
+}
+
 // AverageNeedsReview is the resolver for the averageNeedsReview field.
 func (r *investmentResolver) AverageNeedsReview(ctx context.Context, obj *ent.Investment) (bool, error) {
 	return averageNeedsReview(obj), nil
@@ -184,6 +189,11 @@ func (r *snapshotResolver) Review(ctx context.Context, obj *ent.Snapshot) (*mode
 		client = r.entClient
 	}
 	return cachedSnapshotReview(ctx, client, obj)
+}
+
+// Insights is the resolver for the insights field.
+func (r *tagResolver) Insights(ctx context.Context, obj *ent.Tag, period model.TimePeriodInput, viewUserIDs []int) (*model.TagInsights, error) {
+	return r.tagDetail(ctx, obj, period, viewUserIDs)
 }
 
 // LatestTransaction is the resolver for the latestTransaction field.
