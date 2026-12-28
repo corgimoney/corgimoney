@@ -4,6 +4,10 @@ import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
 import { Layout, LayoutContent } from '@astryxdesign/core/Layout'
 import { FormError } from '@/components/form-error'
+import {
+  firstFieldErrorMessage,
+  useInvalidSubmitToast,
+} from '@/lib/form-validation'
 import { SearchSelect } from '@/components/search-select'
 import { Button } from '@astryxdesign/core/Button'
 import { DialogHeader } from '@astryxdesign/core/Dialog'
@@ -90,10 +94,16 @@ export function EditInvestmentLotDialog({
   const { t } = useLingui()
   const financeLabel = useFinanceLabel()
   const formSchema = z.object({
-    shares: z.number().positive(t`Shares must be positive`),
+    shares: z
+      .number({ error: t`Enter shares` })
+      .positive(t`Shares must be positive`),
     pricePerShare: isTransfer
-      ? z.number().nonnegative()
-      : z.number().positive(t`Price per share must be positive`),
+      ? z
+          .number({ error: t`Enter a price per share` })
+          .nonnegative(t`Price per share cannot be negative`)
+      : z
+          .number({ error: t`Enter a price per share` })
+          .positive(t`Price per share must be positive`),
     accountId: z.string().min(1, t`Please select an account`),
     investmentId: z.string().min(1, t`Please select an investment`),
   })
@@ -115,6 +125,7 @@ export function EditInvestmentLotDialog({
 
   const originalSharesSign = parseFloat(currentAmount) < 0 ? -1 : 1
 
+  const invalidSubmitToast = useInvalidSubmitToast()
   const form = useForm({
     defaultValues: {
       shares: Math.abs(parseFloat(currentAmount)),
@@ -124,6 +135,10 @@ export function EditInvestmentLotDialog({
     },
     validators: {
       onSubmit: formSchema,
+    },
+    onSubmitInvalid: ({ formApi }) => {
+      const message = firstFieldErrorMessage(formApi.state.fieldMeta)
+      if (message) invalidSubmitToast(message)
     },
     onSubmit: async ({ value }) => {
       const formData = formSchema.parse(value)

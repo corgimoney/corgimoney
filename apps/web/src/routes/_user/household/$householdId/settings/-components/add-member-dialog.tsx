@@ -3,6 +3,10 @@ import { Trans } from '@lingui/react/macro'
 import { t } from '@lingui/core/macro'
 import { Layout, LayoutContent } from '@astryxdesign/core/Layout'
 import { FormError } from '@/components/form-error'
+import {
+  firstFieldErrorMessage,
+  useInvalidSubmitToast,
+} from '@/lib/form-validation'
 import { Button } from '@astryxdesign/core/Button'
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog'
 import { FormLayout } from '@astryxdesign/core/FormLayout'
@@ -111,6 +115,7 @@ export function AddMemberDialog({
   const householdCurrencies = data.householdCurrencies ?? []
   const defaultCurrencyID = householdCurrencies[0]?.id ?? ''
 
+  const invalidSubmitToast = useInvalidSubmitToast()
   const form = useForm({
     defaultValues: {
       email: '',
@@ -119,6 +124,10 @@ export function AddMemberDialog({
     },
     validators: {
       onSubmit: formSchema,
+    },
+    onSubmitInvalid: ({ formApi }) => {
+      const message = firstFieldErrorMessage(formApi.state.fieldMeta)
+      if (message) invalidSubmitToast(message)
     },
     onSubmit: async ({ value }) => {
       const formData = formSchema.parse(value)

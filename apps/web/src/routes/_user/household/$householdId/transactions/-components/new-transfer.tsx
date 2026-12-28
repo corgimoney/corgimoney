@@ -12,6 +12,7 @@ import { useRef } from 'react'
 import { Grid } from '@astryxdesign/core/Grid'
 import { FinanceDateInput } from '@/components/finance-date-input'
 import { FormError } from '@/components/form-error'
+import { firstFieldErrorMessage } from '@/lib/form-validation'
 import { Button } from '@astryxdesign/core/Button'
 import { TransactionFormFields } from '@/components/transaction-form-fields'
 import { Stack } from '@astryxdesign/core/Stack'
@@ -98,7 +99,7 @@ export function NewTransfer({ fragmentRef }: NewTransferProps) {
     amount: z.number().optional(),
     debitAmount: z.number().optional(),
     creditAmount: z.number().optional(),
-    datetime: z.date(),
+    datetime: z.date({ error: t`Choose a date` }),
     ownerUserID: z.string().min(1, t`Please select an owner`),
     fromAccountId: z.string().min(1, t`Please select a from account`),
     toAccountId: z.string().min(1, t`Please select a to account`),
@@ -255,6 +256,8 @@ export function NewTransfer({ fragmentRef }: NewTransferProps) {
     try {
       await form.handleSubmit()
       return form.state.isValid
+        ? true
+        : (firstFieldErrorMessage(form.state.fieldMeta) ?? false)
     } finally {
       submissionIntent.current = null
     }

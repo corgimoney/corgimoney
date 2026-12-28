@@ -5,6 +5,10 @@ import { Trans } from '@lingui/react/macro'
 import { environment } from '@/environment'
 import type { newInvestmentQuoteLookupQuery } from './__generated__/newInvestmentQuoteLookupQuery.graphql'
 import { FormError } from '@/components/form-error'
+import {
+  firstFieldErrorMessage,
+  useInvalidSubmitToast,
+} from '@/lib/form-validation'
 import { SearchSelect } from '@/components/search-select'
 import { Avatar } from '@astryxdesign/core/Avatar'
 import { Button } from '@astryxdesign/core/Button'
@@ -150,8 +154,10 @@ export function NewInvestment({
       .min(1, t`Investment symbol must be at least 1 character.`)
       .max(32, t`Investment symbol must be at most 32 characters.`),
     type: z.literal(['stock', 'crypto']),
-    amount: z.number(),
-    costBasis: z.number().nonnegative(t`Average cost cannot be negative`),
+    amount: z.number({ error: t`Enter an amount` }),
+    costBasis: z
+      .number({ error: t`Enter an average cost` })
+      .nonnegative(t`Average cost cannot be negative`),
     accountId: z.string(),
   })
 
@@ -159,6 +165,7 @@ export function NewInvestment({
 
   const [isPending, setPending] = useState(false)
   const [lookupError, setLookupError] = useState<unknown>(null)
+  const [quoteMissing, setQuoteMissing] = useState(false)
   const requestVersion = useRef(0)
   const data = useFragment(newInvestmentFragment, newInvestmentFragmentRef)
 
@@ -197,6 +204,7 @@ export function NewInvestment({
       })
       .filter((account) => account.type === 'investment') ?? []
 
+  const invalidSubmitToast = useInvalidSubmitToast()
   const form = useForm({
     defaultValues: {
       name: '',
@@ -208,6 +216,10 @@ export function NewInvestment({
     },
     validators: {
       onSubmit: formSchema,
+    },
+    onSubmitInvalid: ({ formApi }) => {
+      const message = firstFieldErrorMessage(formApi.state.fieldMeta)
+      if (message) invalidSubmitToast(message)
     },
     onSubmit: async ({ value }) => {
       const formData = formSchema.parse(value)
@@ -285,6 +297,9 @@ export function NewInvestment({
       if (type === 'crypto') setCryptoQuote(result?.cryptoQuote ?? null)
       else setStockQuote(result?.stockQuote ?? null)
       if (quote) form.setFieldValue('name', quote.name)
+      setQuoteMissing(!quote && Boolean(symbol))
+      if (!quote && symbol)
+        invalidSubmitToast(t`Unable to find a quote for this symbol.`)
       form.setFieldMeta('symbol', (meta) => ({
         ...meta,
         errorMap: {
@@ -494,7 +509,8 @@ export function NewInvestment({
                 }}
                 children={(field) => {
                   const isInvalid =
-                    field.state.meta.isTouched && !field.state.meta.isValid
+                    quoteMissing ||
+                    (field.state.meta.isTouched && !field.state.meta.isValid)
                   return (
                     <Stack
                       direction="vertical"
@@ -506,6 +522,7 @@ export function NewInvestment({
                         id={field.name}
                         onBlur={field.handleBlur}
                         aria-invalid={isInvalid}
+                        status={isInvalid ? { type: 'error' } : undefined}
                         placeholder={
                           investmentType === 'crypto'
                             ? t`e.g. BTC-CAD`

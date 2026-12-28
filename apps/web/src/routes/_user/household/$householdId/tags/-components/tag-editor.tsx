@@ -7,7 +7,7 @@ import { Stack } from '@astryxdesign/core/Stack'
 import { Button } from '@astryxdesign/core/Button'
 import { TextInput } from '@astryxdesign/core/TextInput'
 import { useToast } from '@astryxdesign/core/Toast'
-import { FormError } from '@/components/form-error'
+import { useInvalidSubmitToast } from '@/lib/form-validation'
 import { normalizeTagName } from '@/lib/tags'
 import { useHousehold } from '@/hooks/use-household'
 import { commitMutationResult } from '@/lib/relay'
@@ -29,16 +29,17 @@ export function TagEditor({ onClose }: { onClose: () => void }) {
   const toast = useToast()
   const saving = useRef(false)
   const [name, setName] = useState('')
-  const [error, setError] = useState<string | null>(null)
+  const invalidSubmitToast = useInvalidSubmitToast()
   const [commitCreate, pending] = useMutation<tagEditorCreateMutation>(create)
   const save = async () => {
     if (pending || saving.current) return
     const cleaned = normalizeTagName(name)
     if (!cleaned) {
-      setError(t`Tags are one word: no spaces or extra #, up to 50 characters.`)
+      invalidSubmitToast(
+        t`Tags are one word: no spaces or extra #, up to 50 characters.`,
+      )
       return
     }
-    setError(null)
     saving.current = true
     const result = await commitMutationResult<tagEditorCreateMutation>(
       commitCreate,
@@ -51,7 +52,7 @@ export function TagEditor({ onClose }: { onClose: () => void }) {
     )
     saving.current = false
     if (result.status === 'error') {
-      setError(t`Could not add this tag. It may already exist.`)
+      invalidSubmitToast(t`Could not add this tag. It may already exist.`)
       return
     }
     toast({ body: t`Tag added`, type: 'info' })
@@ -84,7 +85,6 @@ export function TagEditor({ onClose }: { onClose: () => void }) {
                 hasAutoCorrect={false}
                 onEnter={() => void save()}
               />
-              {error && <FormError>{error}</FormError>}
             </Stack>
           </LayoutContent>
         }

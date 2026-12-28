@@ -120,11 +120,14 @@ it('supports Unicode names up to 120 codepoints, preserves unchanged logos and l
   })
   expect(mocks.commit.mock.calls[0][1].variables.icon).toBe('old.example')
   expect(close).not.toHaveBeenCalled()
-  expect(
-    await screen.findByText(
-      'Could not save this merchant. Check the name and website domain, then try again.',
+  await waitFor(() =>
+    expect(mocks.toast).toHaveBeenCalledWith(
+      expect.objectContaining({
+        body: 'Could not save this merchant. Check the name and website domain, then try again.',
+        type: 'error',
+      }),
     ),
-  ).toBeTruthy()
+  )
 })
 it('sends explicit logo removal while preserving the merchant identity', async () => {
   render(

@@ -1,6 +1,10 @@
 import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
 import { FormError } from '@/components/form-error'
+import {
+  firstFieldErrorMessage,
+  useInvalidSubmitToast,
+} from '@/lib/form-validation'
 import { SearchSelect } from '@/components/search-select'
 import { useState } from 'react'
 import { Icon } from '@astryxdesign/core/Icon'
@@ -79,7 +83,7 @@ export function NewAccount() {
       'liability',
     ]),
     category: z.string(),
-    balance: z.number(),
+    balance: z.number({ error: t`Enter a balance` }),
     ownerUserID: z.string().min(1, t`Please select an owner`),
   })
 
@@ -98,6 +102,7 @@ export function NewAccount() {
   const ownerOptions = useHouseholdMembers()
   const defaultOwnerUserID = useDefaultOwnerUserID(user.id)
 
+  const invalidSubmitToast = useInvalidSubmitToast()
   const form = useForm({
     defaultValues: {
       name: '',
@@ -110,6 +115,10 @@ export function NewAccount() {
     },
     validators: {
       onSubmit: formSchema,
+    },
+    onSubmitInvalid: ({ formApi }) => {
+      const message = firstFieldErrorMessage(formApi.state.fieldMeta)
+      if (message) invalidSubmitToast(message)
     },
     onSubmit: async ({ value }) => {
       const formData = formSchema.parse(value)

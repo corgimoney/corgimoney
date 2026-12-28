@@ -10,6 +10,7 @@ import { useRef, useState } from 'react'
 import { Grid } from '@astryxdesign/core/Grid'
 import { FinanceDateInput } from '@/components/finance-date-input'
 import { FormError } from '@/components/form-error'
+import { firstFieldErrorMessage } from '@/lib/form-validation'
 import { Button } from '@astryxdesign/core/Button'
 import { TransactionOption } from '@/components/transaction-options'
 import { TransactionFormFields } from '@/components/transaction-form-fields'
@@ -93,8 +94,10 @@ export function NewIncome({ fragmentRef }: NewIncomeProps) {
     description: z
       .string()
       .max(256, t`Description must be at most 256 characters.`),
-    amount: z.number().positive(t`Amount must be positive`),
-    datetime: z.date(),
+    amount: z
+      .number({ error: t`Enter an amount` })
+      .positive(t`Amount must be positive`),
+    datetime: z.date({ error: t`Choose a date` }),
     ownerUserID: z.string().min(1, t`Please select an owner`),
     accountId: z.string().min(1, t`Please select an account`),
     categoryId: z.string().min(1, t`Please select a category`),
@@ -223,6 +226,8 @@ export function NewIncome({ fragmentRef }: NewIncomeProps) {
     try {
       await form.handleSubmit()
       return form.state.isValid
+        ? true
+        : (firstFieldErrorMessage(form.state.fieldMeta) ?? false)
     } finally {
       submissionIntent.current = null
     }

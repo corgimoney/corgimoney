@@ -7,7 +7,7 @@ import { Stack } from '@astryxdesign/core/Stack'
 import { Button } from '@astryxdesign/core/Button'
 import { TextInput } from '@astryxdesign/core/TextInput'
 import { useToast } from '@astryxdesign/core/Toast'
-import { FormError } from '@/components/form-error'
+import { useInvalidSubmitToast } from '@/lib/form-validation'
 import { useHousehold } from '@/hooks/use-household'
 import { commitMutationResult } from '@/lib/relay'
 import type { merchantEditorCreateMutation } from './__generated__/merchantEditorCreateMutation.graphql'
@@ -49,7 +49,7 @@ export function MerchantEditor({
   const saving = useRef(false)
   const [name, setName] = useState(merchant?.name ?? '')
   const [icon, setIcon] = useState(merchant?.icon ?? '')
-  const [error, setError] = useState<string | null>(null)
+  const invalidSubmitToast = useInvalidSubmitToast()
   const [commitCreate, creating] =
     useMutation<merchantEditorCreateMutation>(create)
   const [commitUpdate, updating] =
@@ -59,10 +59,9 @@ export function MerchantEditor({
     if (pending || saving.current) return
     const cleaned = name.trim()
     if (!cleaned || Array.from(cleaned).length > 120) {
-      setError(t`Enter a merchant name between 1 and 120 characters.`)
+      invalidSubmitToast(t`Enter a merchant name between 1 and 120 characters.`)
       return
     }
-    setError(null)
     const updater = (
       store: import('relay-runtime').RecordSourceSelectorProxy,
     ) => {
@@ -85,7 +84,7 @@ export function MerchantEditor({
         })
     saving.current = false
     if (result.status === 'error') {
-      setError(
+      invalidSubmitToast(
         t`Could not save this merchant. Check the name and website domain, then try again.`,
       )
       return
@@ -133,7 +132,6 @@ export function MerchantEditor({
                 isDisabled={pending}
                 onEnter={() => void save()}
               />
-              {error && <FormError>{error}</FormError>}
             </Stack>
           </LayoutContent>
         }

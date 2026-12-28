@@ -14,6 +14,7 @@ import { useRef, useState } from 'react'
 import { Grid } from '@astryxdesign/core/Grid'
 import { FinanceDateInput } from '@/components/finance-date-input'
 import { FormError } from '@/components/form-error'
+import { firstFieldErrorMessage } from '@/lib/form-validation'
 import { Button } from '@astryxdesign/core/Button'
 import { TransactionFormFields } from '@/components/transaction-form-fields'
 import { NumberInput } from '@astryxdesign/core/NumberInput'
@@ -102,10 +103,16 @@ export function NewSell({ fragmentRef }: NewSellProps) {
     description: z
       .string()
       .max(256, t`Description must be at most 256 characters.`),
-    shares: z.number().positive(t`Shares must be positive`),
-    pricePerShare: z.number().positive(t`Price per share must be positive`),
-    totalReceived: z.number().positive(t`Total received must be positive`),
-    datetime: z.date(),
+    shares: z
+      .number({ error: t`Enter shares` })
+      .positive(t`Shares must be positive`),
+    pricePerShare: z
+      .number({ error: t`Enter a price per share` })
+      .positive(t`Price per share must be positive`),
+    totalReceived: z
+      .number({ error: t`Enter the total received` })
+      .positive(t`Total received must be positive`),
+    datetime: z.date({ error: t`Choose a date` }),
     ownerUserID: z.string().min(1, t`Please select an owner`),
     accountId: z.string().min(1, t`Please select an account`),
     investmentId: z.string().min(1, t`Please select an investment`),
@@ -268,6 +275,8 @@ export function NewSell({ fragmentRef }: NewSellProps) {
     try {
       await form.handleSubmit()
       return form.state.isValid
+        ? true
+        : (firstFieldErrorMessage(form.state.fieldMeta) ?? false)
     } finally {
       submissionIntent.current = null
     }
