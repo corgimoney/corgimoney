@@ -11,7 +11,10 @@ import { useWeekStart, type WeekStart } from '@/hooks/use-week-start'
 import { Selector } from '@astryxdesign/core/Selector'
 import { Layout, LayoutContent } from '@astryxdesign/core/Layout'
 import { FormError } from '@/components/form-error'
-import { firstFieldErrorMessage, useInvalidSubmitToast } from '@/lib/form-validation'
+import {
+  firstFieldErrorMessage,
+  useInvalidSubmitToast,
+} from '@/lib/form-validation'
 import { Button } from '@astryxdesign/core/Button'
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog'
 import { Divider } from '@astryxdesign/core/Divider'

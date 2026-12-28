@@ -2,7 +2,10 @@ import safeAreaStyles from '@/components/layouts/safe-area.module.css'
 import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
 import { FormError } from '@/components/form-error'
-import { firstFieldErrorMessage, useInvalidSubmitToast } from '@/lib/form-validation'
+import {
+  firstFieldErrorMessage,
+  useInvalidSubmitToast,
+} from '@/lib/form-validation'
 import { SearchSelect } from '@/components/search-select'
 import { Button } from '@astryxdesign/core/Button'
 import { Card } from '@astryxdesign/core/Card'

@@ -1,7 +1,10 @@
 import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
 import { FormError } from '@/components/form-error'
-import { firstFieldErrorMessage, useInvalidSubmitToast } from '@/lib/form-validation'
+import {
+  firstFieldErrorMessage,
+  useInvalidSubmitToast,
+} from '@/lib/form-validation'
 import { SearchSelect } from '@/components/search-select'
 import { useState } from 'react'
 import { Icon } from '@astryxdesign/core/Icon'

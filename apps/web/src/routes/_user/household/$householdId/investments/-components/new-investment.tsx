@@ -5,7 +5,10 @@ import { Trans } from '@lingui/react/macro'
 import { environment } from '@/environment'
 import type { newInvestmentQuoteLookupQuery } from './__generated__/newInvestmentQuoteLookupQuery.graphql'
 import { FormError } from '@/components/form-error'
-import { firstFieldErrorMessage, useInvalidSubmitToast } from '@/lib/form-validation'
+import {
+  firstFieldErrorMessage,
+  useInvalidSubmitToast,
+} from '@/lib/form-validation'
 import { SearchSelect } from '@/components/search-select'
 import { Avatar } from '@astryxdesign/core/Avatar'
 import { Button } from '@astryxdesign/core/Button'

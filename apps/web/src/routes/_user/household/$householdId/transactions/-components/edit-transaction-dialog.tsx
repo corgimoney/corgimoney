@@ -13,7 +13,10 @@ import { MobileEditTransaction } from './mobile-edit-transaction'
 import { Layout, LayoutContent, LayoutFooter } from '@astryxdesign/core/Layout'
 import { FinanceDateInput } from '@/components/finance-date-input'
 import { FormError } from '@/components/form-error'
-import { firstFieldErrorMessage, useInvalidSubmitToast } from '@/lib/form-validation'
+import {
+  firstFieldErrorMessage,
+  useInvalidSubmitToast,
+} from '@/lib/form-validation'
 import { Button } from '@astryxdesign/core/Button'
 import {
   TransactionOption,
