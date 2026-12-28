@@ -13,6 +13,7 @@ import (
 	"corgimoney.com/ent/investmentlot"
 	"corgimoney.com/ent/merchant"
 	"corgimoney.com/ent/predicate"
+	"corgimoney.com/ent/tag"
 	"corgimoney.com/ent/transaction"
 	"corgimoney.com/ent/transactioncategory"
 	"corgimoney.com/ent/transactionentry"
@@ -31,6 +32,7 @@ type TransactionQuery struct {
 	inters                      []Interceptor
 	predicates                  []predicate.Transaction
 	withMerchant                *MerchantQuery
+	withTags                    *TagQuery
 	withUser                    *UserQuery
 	withHousehold               *HouseholdQuery
 	withCategory                *TransactionCategoryQuery
@@ -38,6 +40,7 @@ type TransactionQuery struct {
 	withInvestmentLots          *InvestmentLotQuery
 	loadTotal                   []func(context.Context, []*Transaction) error
 	modifiers                   []func(*sql.Selector)
+	withNamedTags               map[string]*TagQuery
 	withNamedTransactionEntries map[string]*TransactionEntryQuery
 	withNamedInvestmentLots     map[string]*InvestmentLotQuery
 	// intermediate query (i.e. traversal path).
@@ -91,6 +94,28 @@ func (_q *TransactionQuery) QueryMerchant() *MerchantQuery {
 			sqlgraph.From(transaction.Table, transaction.FieldID, selector),
 			sqlgraph.To(merchant.Table, merchant.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, transaction.MerchantTable, transaction.MerchantColumn),
+		)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
+		return fromU, nil
+	}
+	return query
+}
+
+// QueryTags chains the current query on the "tags" edge.
+func (_q *TransactionQuery) QueryTags() *TagQuery {
+	query := (&TagClient{config: _q.config}).Query()
+	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
+		if err := _q.prepareQuery(ctx); err != nil {
+			return nil, err
+		}
+		selector := _q.sqlQuery(ctx)
+		if err := selector.Err(); err != nil {
+			return nil, err
+		}
+		step := sqlgraph.NewStep(
+			sqlgraph.From(transaction.Table, transaction.FieldID, selector),
+			sqlgraph.To(tag.Table, tag.FieldID),
+			sqlgraph.Edge(sqlgraph.M2M, true, transaction.TagsTable, transaction.TagsPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -401,6 +426,7 @@ func (_q *TransactionQuery) Clone() *TransactionQuery {
 		inters:                 append([]Interceptor{}, _q.inters...),
 		predicates:             append([]predicate.Transaction{}, _q.predicates...),
 		withMerchant:           _q.withMerchant.Clone(),
+		withTags:               _q.withTags.Clone(),
 		withUser:               _q.withUser.Clone(),
 		withHousehold:          _q.withHousehold.Clone(),
 		withCategory:           _q.withCategory.Clone(),
@@ -421,6 +447,17 @@ func (_q *TransactionQuery) WithMerchant(opts ...func(*MerchantQuery)) *Transact
 		opt(query)
 	}
 	_q.withMerchant = query
+	return _q
+}
+
+// WithTags tells the query-builder to eager-load the nodes that are connected to
+// the "tags" edge. The optional arguments are used to configure the query builder of the edge.
+func (_q *TransactionQuery) WithTags(opts ...func(*TagQuery)) *TransactionQuery {
+	query := (&TagClient{config: _q.config}).Query()
+	for _, opt := range opts {
+		opt(query)
+	}
+	_q.withTags = query
 	return _q
 }
 
@@ -563,8 +600,9 @@ func (_q *TransactionQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*
 	var (
 		nodes       = []*Transaction{}
 		_spec       = _q.querySpec()
-		loadedTypes = [6]bool{
+		loadedTypes = [7]bool{
 			_q.withMerchant != nil,
+			_q.withTags != nil,
 			_q.withUser != nil,
 			_q.withHousehold != nil,
 			_q.withCategory != nil,
@@ -599,6 +637,13 @@ func (_q *TransactionQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*
 			return nil, err
 		}
 	}
+	if query := _q.withTags; query != nil {
+		if err := _q.loadTags(ctx, query, nodes,
+			func(n *Transaction) { n.Edges.Tags = []*Tag{} },
+			func(n *Transaction, e *Tag) { n.Edges.Tags = append(n.Edges.Tags, e) }); err != nil {
+			return nil, err
+		}
+	}
 	if query := _q.withUser; query != nil {
 		if err := _q.loadUser(ctx, query, nodes, nil,
 			func(n *Transaction, e *User) { n.Edges.User = e }); err != nil {
@@ -630,6 +675,13 @@ func (_q *TransactionQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*
 		if err := _q.loadInvestmentLots(ctx, query, nodes,
 			func(n *Transaction) { n.Edges.InvestmentLots = []*InvestmentLot{} },
 			func(n *Transaction, e *InvestmentLot) { n.Edges.InvestmentLots = append(n.Edges.InvestmentLots, e) }); err != nil {
+			return nil, err
+		}
+	}
+	for name, query := range _q.withNamedTags {
+		if err := _q.loadTags(ctx, query, nodes,
+			func(n *Transaction) { n.appendNamedTags(name) },
+			func(n *Transaction, e *Tag) { n.appendNamedTags(name, e) }); err != nil {
 			return nil, err
 		}
 	}
@@ -683,6 +735,67 @@ func (_q *TransactionQuery) loadMerchant(ctx context.Context, query *MerchantQue
 		}
 		for i := range nodes {
 			assign(nodes[i], n)
+		}
+	}
+	return nil
+}
+func (_q *TransactionQuery) loadTags(ctx context.Context, query *TagQuery, nodes []*Transaction, init func(*Transaction), assign func(*Transaction, *Tag)) error {
+	edgeIDs := make([]driver.Value, len(nodes))
+	byID := make(map[int]*Transaction)
+	nids := make(map[int]map[*Transaction]struct{})
+	for i, node := range nodes {
+		edgeIDs[i] = node.ID
+		byID[node.ID] = node
+		if init != nil {
+			init(node)
+		}
+	}
+	query.Where(func(s *sql.Selector) {
+		joinT := sql.Table(transaction.TagsTable)
+		s.Join(joinT).On(s.C(tag.FieldID), joinT.C(transaction.TagsPrimaryKey[0]))
+		s.Where(sql.InValues(joinT.C(transaction.TagsPrimaryKey[1]), edgeIDs...))
+		columns := s.SelectedColumns()
+		s.Select(joinT.C(transaction.TagsPrimaryKey[1]))
+		s.AppendSelect(columns...)
+		s.SetDistinct(false)
+	})
+	if err := query.prepareQuery(ctx); err != nil {
+		return err
+	}
+	qr := QuerierFunc(func(ctx context.Context, q Query) (Value, error) {
+		return query.sqlAll(ctx, func(_ context.Context, spec *sqlgraph.QuerySpec) {
+			assign := spec.Assign
+			values := spec.ScanValues
+			spec.ScanValues = func(columns []string) ([]any, error) {
+				values, err := values(columns[1:])
+				if err != nil {
+					return nil, err
+				}
+				return append([]any{new(sql.NullInt64)}, values...), nil
+			}
+			spec.Assign = func(columns []string, values []any) error {
+				outValue := int(values[0].(*sql.NullInt64).Int64)
+				inValue := int(values[1].(*sql.NullInt64).Int64)
+				if nids[inValue] == nil {
+					nids[inValue] = map[*Transaction]struct{}{byID[outValue]: {}}
+					return assign(columns[1:], values[1:])
+				}
+				nids[inValue][byID[outValue]] = struct{}{}
+				return nil
+			}
+		})
+	})
+	neighbors, err := withInterceptors[[]*Tag](ctx, query, qr, query.inters)
+	if err != nil {
+		return err
+	}
+	for _, n := range neighbors {
+		nodes, ok := nids[n.ID]
+		if !ok {
+			return fmt.Errorf(`unexpected "tags" node returned %v`, n.ID)
+		}
+		for kn := range nodes {
+			assign(kn, n)
 		}
 	}
 	return nil
@@ -938,6 +1051,20 @@ func (_q *TransactionQuery) sqlQuery(ctx context.Context) *sql.Selector {
 func (_q *TransactionQuery) Modify(modifiers ...func(s *sql.Selector)) *TransactionSelect {
 	_q.modifiers = append(_q.modifiers, modifiers...)
 	return _q.Select()
+}
+
+// WithNamedTags tells the query-builder to eager-load the nodes that are connected to the "tags"
+// edge with the given name. The optional arguments are used to configure the query builder of the edge.
+func (_q *TransactionQuery) WithNamedTags(name string, opts ...func(*TagQuery)) *TransactionQuery {
+	query := (&TagClient{config: _q.config}).Query()
+	for _, opt := range opts {
+		opt(query)
+	}
+	if _q.withNamedTags == nil {
+		_q.withNamedTags = make(map[string]*TagQuery)
+	}
+	_q.withNamedTags[name] = query
+	return _q
 }
 
 // WithNamedTransactionEntries tells the query-builder to eager-load the nodes that are connected to the "transaction_entries"

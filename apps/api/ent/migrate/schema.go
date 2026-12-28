@@ -572,6 +572,36 @@ var (
 			},
 		},
 	}
+	// TagsColumns holds the columns for the "tags" table.
+	TagsColumns = []*schema.Column{
+		{Name: "id", Type: field.TypeInt, Increment: true},
+		{Name: "create_time", Type: field.TypeTime},
+		{Name: "update_time", Type: field.TypeTime},
+		{Name: "name", Type: field.TypeString, SchemaType: map[string]string{"postgres": "varchar(50)"}},
+		{Name: "name_key", Type: field.TypeString, Size: 256},
+		{Name: "household_id", Type: field.TypeInt},
+	}
+	// TagsTable holds the schema information for the "tags" table.
+	TagsTable = &schema.Table{
+		Name:       "tags",
+		Columns:    TagsColumns,
+		PrimaryKey: []*schema.Column{TagsColumns[0]},
+		ForeignKeys: []*schema.ForeignKey{
+			{
+				Symbol:     "tags_households_tags",
+				Columns:    []*schema.Column{TagsColumns[5]},
+				RefColumns: []*schema.Column{HouseholdsColumns[0]},
+				OnDelete:   schema.NoAction,
+			},
+		},
+		Indexes: []*schema.Index{
+			{
+				Name:    "tag_household_id_name_key",
+				Unique:  true,
+				Columns: []*schema.Column{TagsColumns[5], TagsColumns[4]},
+			},
+		},
+	}
 	// TransactionsColumns holds the columns for the "transactions" table.
 	TransactionsColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeInt, Increment: true},
@@ -808,6 +838,31 @@ var (
 			},
 		},
 	}
+	// TagTransactionsColumns holds the columns for the "tag_transactions" table.
+	TagTransactionsColumns = []*schema.Column{
+		{Name: "tag_id", Type: field.TypeInt},
+		{Name: "transaction_id", Type: field.TypeInt},
+	}
+	// TagTransactionsTable holds the schema information for the "tag_transactions" table.
+	TagTransactionsTable = &schema.Table{
+		Name:       "tag_transactions",
+		Columns:    TagTransactionsColumns,
+		PrimaryKey: []*schema.Column{TagTransactionsColumns[0], TagTransactionsColumns[1]},
+		ForeignKeys: []*schema.ForeignKey{
+			{
+				Symbol:     "tag_transactions_tag_id",
+				Columns:    []*schema.Column{TagTransactionsColumns[0]},
+				RefColumns: []*schema.Column{TagsColumns[0]},
+				OnDelete:   schema.Cascade,
+			},
+			{
+				Symbol:     "tag_transactions_transaction_id",
+				Columns:    []*schema.Column{TagTransactionsColumns[1]},
+				RefColumns: []*schema.Column{TransactionsColumns[0]},
+				OnDelete:   schema.Cascade,
+			},
+		},
+	}
 	// Tables holds all the tables in the schema.
 	Tables = []*schema.Table{
 		AccountsTable,
@@ -823,12 +878,14 @@ var (
 		SnapshotEntriesTable,
 		SnapshotInvestmentsTable,
 		SnapshotRatesTable,
+		TagsTable,
 		TransactionsTable,
 		TransactionCategoriesTable,
 		TransactionEntriesTable,
 		UsersTable,
 		UserHouseholdsTable,
 		UserKeysTable,
+		TagTransactionsTable,
 	}
 )
 
@@ -917,6 +974,10 @@ func init() {
 	SnapshotRatesTable.Annotation = &entsql.Annotation{
 		IncrementStart: func(i int) *int { return &i }(68719476736),
 	}
+	TagsTable.ForeignKeys[0].RefTable = HouseholdsTable
+	TagsTable.Annotation = &entsql.Annotation{
+		IncrementStart: func(i int) *int { return &i }(94489280512),
+	}
 	TransactionsTable.ForeignKeys[0].RefTable = HouseholdsTable
 	TransactionsTable.ForeignKeys[1].RefTable = MerchantsTable
 	TransactionsTable.ForeignKeys[2].RefTable = TransactionCategoriesTable
@@ -947,4 +1008,6 @@ func init() {
 	UserKeysTable.Annotation = &entsql.Annotation{
 		IncrementStart: func(i int) *int { return &i }(42949672960),
 	}
+	TagTransactionsTable.ForeignKeys[0].RefTable = TagsTable
+	TagTransactionsTable.ForeignKeys[1].RefTable = TransactionsTable
 }

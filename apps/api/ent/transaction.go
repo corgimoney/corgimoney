@@ -51,6 +51,8 @@ type Transaction struct {
 type TransactionEdges struct {
 	// Merchant holds the value of the merchant edge.
 	Merchant *Merchant `json:"merchant,omitempty"`
+	// Tags holds the value of the tags edge.
+	Tags []*Tag `json:"tags,omitempty"`
 	// User holds the value of the user edge.
 	User *User `json:"user,omitempty"`
 	// Household holds the value of the household edge.
@@ -63,10 +65,11 @@ type TransactionEdges struct {
 	InvestmentLots []*InvestmentLot `json:"investment_lots,omitempty"`
 	// loadedTypes holds the information for reporting if a
 	// type was loaded (or requested) in eager-loading or not.
-	loadedTypes [6]bool
+	loadedTypes [7]bool
 	// totalCount holds the count of the edges above.
-	totalCount [6]map[string]int
+	totalCount [7]map[string]int
 
+	namedTags               map[string][]*Tag
 	namedTransactionEntries map[string][]*TransactionEntry
 	namedInvestmentLots     map[string][]*InvestmentLot
 }
@@ -82,12 +85,21 @@ func (e TransactionEdges) MerchantOrErr() (*Merchant, error) {
 	return nil, &NotLoadedError{edge: "merchant"}
 }
 
+// TagsOrErr returns the Tags value or an error if the edge
+// was not loaded in eager-loading.
+func (e TransactionEdges) TagsOrErr() ([]*Tag, error) {
+	if e.loadedTypes[1] {
+		return e.Tags, nil
+	}
+	return nil, &NotLoadedError{edge: "tags"}
+}
+
 // UserOrErr returns the User value or an error if the edge
 // was not loaded in eager-loading, or loaded but was not found.
 func (e TransactionEdges) UserOrErr() (*User, error) {
 	if e.User != nil {
 		return e.User, nil
-	} else if e.loadedTypes[1] {
+	} else if e.loadedTypes[2] {
 		return nil, &NotFoundError{label: user.Label}
 	}
 	return nil, &NotLoadedError{edge: "user"}
@@ -98,7 +110,7 @@ func (e TransactionEdges) UserOrErr() (*User, error) {
 func (e TransactionEdges) HouseholdOrErr() (*Household, error) {
 	if e.Household != nil {
 		return e.Household, nil
-	} else if e.loadedTypes[2] {
+	} else if e.loadedTypes[3] {
 		return nil, &NotFoundError{label: household.Label}
 	}
 	return nil, &NotLoadedError{edge: "household"}
@@ -109,7 +121,7 @@ func (e TransactionEdges) HouseholdOrErr() (*Household, error) {
 func (e TransactionEdges) CategoryOrErr() (*TransactionCategory, error) {
 	if e.Category != nil {
 		return e.Category, nil
-	} else if e.loadedTypes[3] {
+	} else if e.loadedTypes[4] {
 		return nil, &NotFoundError{label: transactioncategory.Label}
 	}
 	return nil, &NotLoadedError{edge: "category"}
@@ -118,7 +130,7 @@ func (e TransactionEdges) CategoryOrErr() (*TransactionCategory, error) {
 // TransactionEntriesOrErr returns the TransactionEntries value or an error if the edge
 // was not loaded in eager-loading.
 func (e TransactionEdges) TransactionEntriesOrErr() ([]*TransactionEntry, error) {
-	if e.loadedTypes[4] {
+	if e.loadedTypes[5] {
 		return e.TransactionEntries, nil
 	}
 	return nil, &NotLoadedError{edge: "transaction_entries"}
@@ -127,7 +139,7 @@ func (e TransactionEdges) TransactionEntriesOrErr() ([]*TransactionEntry, error)
 // InvestmentLotsOrErr returns the InvestmentLots value or an error if the edge
 // was not loaded in eager-loading.
 func (e TransactionEdges) InvestmentLotsOrErr() ([]*InvestmentLot, error) {
-	if e.loadedTypes[5] {
+	if e.loadedTypes[6] {
 		return e.InvestmentLots, nil
 	}
 	return nil, &NotLoadedError{edge: "investment_lots"}
@@ -246,6 +258,11 @@ func (_m *Transaction) QueryMerchant() *MerchantQuery {
 	return NewTransactionClient(_m.config).QueryMerchant(_m)
 }
 
+// QueryTags queries the "tags" edge of the Transaction entity.
+func (_m *Transaction) QueryTags() *TagQuery {
+	return NewTransactionClient(_m.config).QueryTags(_m)
+}
+
 // QueryUser queries the "user" edge of the Transaction entity.
 func (_m *Transaction) QueryUser() *UserQuery {
 	return NewTransactionClient(_m.config).QueryUser(_m)
@@ -327,6 +344,30 @@ func (_m *Transaction) String() string {
 	builder.WriteString(fmt.Sprintf("%v", _m.Pending))
 	builder.WriteByte(')')
 	return builder.String()
+}
+
+// NamedTags returns the Tags named value or an error if the edge was not
+// loaded in eager-loading with this name.
+func (_m *Transaction) NamedTags(name string) ([]*Tag, error) {
+	if _m.Edges.namedTags == nil {
+		return nil, &NotLoadedError{edge: name}
+	}
+	nodes, ok := _m.Edges.namedTags[name]
+	if !ok {
+		return nil, &NotLoadedError{edge: name}
+	}
+	return nodes, nil
+}
+
+func (_m *Transaction) appendNamedTags(name string, edges ...*Tag) {
+	if _m.Edges.namedTags == nil {
+		_m.Edges.namedTags = make(map[string][]*Tag)
+	}
+	if len(edges) == 0 {
+		_m.Edges.namedTags[name] = []*Tag{}
+	} else {
+		_m.Edges.namedTags[name] = append(_m.Edges.namedTags[name], edges...)
+	}
 }
 
 // NamedTransactionEntries returns the TransactionEntries named value or an error if the edge was not
