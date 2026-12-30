@@ -2876,6 +2876,8 @@ type Transaction implements Node {
   categoryID: ID!
   excludeFromReports: Boolean!
   pending: Boolean!
+  clientMutationID: String
+  source: String
   merchant: Merchant
   tags(
     """
@@ -3350,6 +3352,42 @@ input TransactionWhereInput {
   """
   pending: Boolean
   pendingNEQ: Boolean
+  """
+  client_mutation_id field predicates
+  """
+  clientMutationID: String
+  clientMutationIDNEQ: String
+  clientMutationIDIn: [String!]
+  clientMutationIDNotIn: [String!]
+  clientMutationIDGT: String
+  clientMutationIDGTE: String
+  clientMutationIDLT: String
+  clientMutationIDLTE: String
+  clientMutationIDContains: String
+  clientMutationIDHasPrefix: String
+  clientMutationIDHasSuffix: String
+  clientMutationIDIsNil: Boolean
+  clientMutationIDNotNil: Boolean
+  clientMutationIDEqualFold: String
+  clientMutationIDContainsFold: String
+  """
+  source field predicates
+  """
+  source: String
+  sourceNEQ: String
+  sourceIn: [String!]
+  sourceNotIn: [String!]
+  sourceGT: String
+  sourceGTE: String
+  sourceLT: String
+  sourceLTE: String
+  sourceContains: String
+  sourceHasPrefix: String
+  sourceHasSuffix: String
+  sourceIsNil: Boolean
+  sourceNotNil: Boolean
+  sourceEqualFold: String
+  sourceContainsFold: String
   """
   merchant edge predicates
   """
