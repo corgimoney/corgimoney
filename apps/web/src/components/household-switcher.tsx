@@ -141,8 +141,7 @@ export function HouseholdSwitcher({
         icon={LogOut}
         onClick={() => {
           closeMobileNav()
-          logout()
-          void navigate({ to: '/' })
+          void logout().then(() => navigate({ to: '/login' }))
         }}
       />
     </DropdownMenu>

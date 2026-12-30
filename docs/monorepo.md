@@ -28,7 +28,7 @@ select each Dockerfile directly (the deployment API rejects deprecated
 
 | Service | Dockerfile path | Domain |
 | --- | --- | --- |
-| Server | `apps/api/Dockerfile` | `api.corgimoney.com` |
+| Server | `apps/api/Dockerfile` | (internal only, no public domain) |
 | Web | `apps/web/Dockerfile` | `app.corgimoney.com` |
 | Marketing | `apps/marketing/Dockerfile` | `corgimoney.com` |
 
@@ -41,19 +41,20 @@ Changes to these Railway service settings must be applied through Railway;
 Dockerfile and Caddyfile edits take effect through GitHub auto-deploy.
 
 Web builds with `VITE_SERVER_URL=/api`. Runtime `API_UPSTREAM` is
-`http://server.railway.internal:8080`; `AUTH_ORIGIN` is `https://api.corgimoney.com`.
+`http://server.railway.internal:8080`.
 The upstream uses Railway's encrypted private network: sending these requests
 through the public Cloudflare hostname can trigger a 403 before reaching Go.
-Caddy strips `/api` for backend requests;
-`/api/auth/*` redirects to the existing API host so OAuth's temporary state
-cookie and registered callback stay on the same host. The backend's `WEB_URL`
-is `https://app.corgimoney.com`. Google callback configuration is retained.
+Caddy strips `/api` for backend requests, auth included: everything is
+same-origin on `app.corgimoney.com`. The Google OAuth redirect URI is
+`https://app.corgimoney.com/api/auth/google/callback` and must match the
+Google Cloud console exactly. The backend's `WEB_URL` is
+`https://app.corgimoney.com`; `GOOGLE_REDIRECT_URL` is the callback above.
 Marketing's `VITE_APP_URL` defaults to `https://app.corgimoney.com`.
 
 Cloudflare proxies the app and marketing domains to their respective Railway
 custom-domain targets. TLS/ownership must be verified in Railway whenever a
-hostname changes. Browser sessions still use bearer tokens; moving origins
-requires signing in again. Cookie/session redesign is separate work.
+hostname changes. Browser auth is a server-side session (scs, Postgres)
+in an httpOnly host-only cookie; there is no JWT and no API subdomain.
 
 For future changes, verify the exact pushed commit in GitHub CI and Railway's
 deployments, then test health, deep links, sign-in, and authenticated GraphQL.

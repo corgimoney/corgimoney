@@ -19,10 +19,9 @@ type Config struct {
 	GoogleClientSecret string `env:"GOOGLE_CLIENT_SECRET"`
 	GoogleRedirectURL  string `env:"GOOGLE_REDIRECT_URL"`
 
-	AuthProxyURL string `env:"AUTH_PROXY_URL"`
-
+	// SessionSecret signs Goth's short-lived OAuth state cookie. Browser
+	// sessions themselves are server-side rows, not signed tokens.
 	SessionSecret string `env:"SESSION_SECRET,notEmpty"`
-	JWTSecret     string `env:"JWT_SECRET,notEmpty"`
 
 	FrankfurterBaseURL string `env:"FRANKFURTER_BASE_URL"`
 

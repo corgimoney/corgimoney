@@ -94,9 +94,8 @@ just install-web
 cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env
 
-# Generate session and JWT secrets, paste them into apps/api/.env
+# Generate the session secret, paste it into apps/api/.env
 openssl rand -base64 32  # SESSION_SECRET
-openssl rand -base64 32  # JWT_SECRET
 
 # Backing services (Postgres + Redis + Frankfurter)
 just compose up
@@ -118,7 +117,7 @@ A monorepo. Go backend serves a single GraphQL endpoint to a React 19 SPA.
 
 | Layer       | Choice                                                         |
 | ----------- | -------------------------------------------------------------- |
-| Backend     | Go 1.26, Chi v5, JWT + Goth (Google OAuth)                     |
+| Backend     | Go 1.26, Chi v5, Server-side sessions (scs) + Goth (Google OAuth)                     |
 | ORM         | [Ent](https://entgo.io/) with privacy rules per entity         |
 | GraphQL     | [gqlgen](https://gqlgen.com/) (`/query` endpoint)              |
 | Database    | PostgreSQL 17                                                  |

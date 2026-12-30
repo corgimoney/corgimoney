@@ -15,7 +15,6 @@ import { Route as LoginIndexRouteImport } from './routes/login.index'
 import { Route as UserHouseholdIndexRouteImport } from './routes/_user/household/index'
 import { Route as UserHouseholdHouseholdIdRouteRouteImport } from './routes/_user/household/$householdId/route'
 import { Route as UserHouseholdNewRouteImport } from './routes/_user/household/new'
-import { Route as AuthCallbackIndexRouteImport } from './routes/auth.callback.index'
 import { Route as UserHouseholdHouseholdIdIndexRouteImport } from './routes/_user/household/$householdId/index'
 import { Route as UserHouseholdHouseholdIdAccountsRouteRouteImport } from './routes/_user/household/$householdId/accounts/route'
 import { Route as UserHouseholdHouseholdIdCategoriesRouteRouteImport } from './routes/_user/household/$householdId/categories/route'
@@ -84,11 +83,6 @@ const UserHouseholdNewRoute = UserHouseholdNewRouteImport.update({
   id: '/new',
   path: '/new',
   getParentRoute: () => UserHouseholdRouteRoute,
-} as any)
-const AuthCallbackIndexRoute = AuthCallbackIndexRouteImport.update({
-  id: '/auth/callback/',
-  path: '/auth/callback/',
-  getParentRoute: () => rootRouteImport,
 } as any)
 const UserHouseholdHouseholdIdIndexRoute =
   UserHouseholdHouseholdIdIndexRouteImport.update({
@@ -320,7 +314,6 @@ export interface FileRoutesByFullPath {
   '/household/$householdId': typeof UserHouseholdHouseholdIdRouteRouteWithChildren
   '/household/new': typeof UserHouseholdNewRoute
   '/household/': typeof UserHouseholdIndexRoute
-  '/auth/callback/': typeof AuthCallbackIndexRoute
   '/household/$householdId/accounts': typeof UserHouseholdHouseholdIdAccountsRouteRouteWithChildren
   '/household/$householdId/categories': typeof UserHouseholdHouseholdIdCategoriesRouteRouteWithChildren
   '/household/$householdId/home': typeof UserHouseholdHouseholdIdHomeRouteRouteWithChildren
@@ -364,7 +357,6 @@ export interface FileRoutesByTo {
   '/login': typeof LoginIndexRoute
   '/household/new': typeof UserHouseholdNewRoute
   '/household': typeof UserHouseholdIndexRoute
-  '/auth/callback': typeof AuthCallbackIndexRoute
   '/household/$householdId': typeof UserHouseholdHouseholdIdIndexRoute
   '/household/$householdId/accounts/new': typeof UserHouseholdHouseholdIdAccountsNewRoute
   '/household/$householdId/categories/$categoryId': typeof UserHouseholdHouseholdIdCategoriesCategoryIdRoute
@@ -401,7 +393,6 @@ export interface FileRoutesById {
   '/_user/household/$householdId': typeof UserHouseholdHouseholdIdRouteRouteWithChildren
   '/_user/household/new': typeof UserHouseholdNewRoute
   '/_user/household/': typeof UserHouseholdIndexRoute
-  '/auth/callback/': typeof AuthCallbackIndexRoute
   '/_user/household/$householdId/accounts': typeof UserHouseholdHouseholdIdAccountsRouteRouteWithChildren
   '/_user/household/$householdId/categories': typeof UserHouseholdHouseholdIdCategoriesRouteRouteWithChildren
   '/_user/household/$householdId/home': typeof UserHouseholdHouseholdIdHomeRouteRouteWithChildren
@@ -449,7 +440,6 @@ export interface FileRouteTypes {
     | '/household/$householdId'
     | '/household/new'
     | '/household/'
-    | '/auth/callback/'
     | '/household/$householdId/accounts'
     | '/household/$householdId/categories'
     | '/household/$householdId/home'
@@ -493,7 +483,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/household/new'
     | '/household'
-    | '/auth/callback'
     | '/household/$householdId'
     | '/household/$householdId/accounts/new'
     | '/household/$householdId/categories/$categoryId'
@@ -529,7 +518,6 @@ export interface FileRouteTypes {
     | '/_user/household/$householdId'
     | '/_user/household/new'
     | '/_user/household/'
-    | '/auth/callback/'
     | '/_user/household/$householdId/accounts'
     | '/_user/household/$householdId/categories'
     | '/_user/household/$householdId/home'
@@ -573,7 +561,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   UserHouseholdRouteRoute: typeof UserHouseholdRouteRouteWithChildren
   LoginIndexRoute: typeof LoginIndexRoute
-  AuthCallbackIndexRoute: typeof AuthCallbackIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -619,13 +606,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/household/new'
       preLoaderRoute: typeof UserHouseholdNewRouteImport
       parentRoute: typeof UserHouseholdRouteRoute
-    }
-    '/auth/callback/': {
-      id: '/auth/callback/'
-      path: '/auth/callback'
-      fullPath: '/auth/callback/'
-      preLoaderRoute: typeof AuthCallbackIndexRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/_user/household/$householdId/': {
       id: '/_user/household/$householdId/'
@@ -1151,7 +1131,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   UserHouseholdRouteRoute: UserHouseholdRouteRouteWithChildren,
   LoginIndexRoute: LoginIndexRoute,
-  AuthCallbackIndexRoute: AuthCallbackIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -5,10 +5,7 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
-	"net/url"
 	"os"
-	"regexp"
-	"strconv"
 	"time"
 
 	sentryotel "github.com/getsentry/sentry-go/otel"
@@ -42,75 +39,8 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
-	"github.com/go-chi/jwtauth/v5"
 	"github.com/markbates/goth/gothic"
 )
-
-var allowedReturnToRegex = regexp.MustCompile(
-	`^https://[a-z0-9-]+-corgimoney-pr-\d+\.up\.railway\.app(/.*)?$`,
-)
-
-const returnToCookieName = "auth_return_to"
-
-func isAllowedReturnTo(target string, cfg *config.Config) bool {
-	if target == "" {
-		return false
-	}
-	u, err := url.Parse(target)
-	if err != nil {
-		return false
-	}
-
-	// Allow if it matches the WebURL (base domain)
-	webURL, _ := url.Parse(cfg.WebURL)
-	if u.Host == webURL.Host {
-		return true
-	}
-
-	return allowedReturnToRegex.MatchString(target)
-}
-
-func setReturnToCookie(res http.ResponseWriter, value string, secure bool) {
-	http.SetCookie(res, &http.Cookie{
-		Name:     returnToCookieName,
-		Value:    value,
-		Path:     "/",
-		HttpOnly: true,
-		Secure:   secure,
-		SameSite: http.SameSiteLaxMode,
-		MaxAge:   600,
-	})
-}
-
-func consumeReturnToCookie(res http.ResponseWriter, req *http.Request, secure bool) string {
-	c, err := req.Cookie(returnToCookieName)
-	if err != nil {
-		return ""
-	}
-	http.SetCookie(res, &http.Cookie{
-		Name:     returnToCookieName,
-		Value:    "",
-		Path:     "/",
-		HttpOnly: true,
-		Secure:   secure,
-		SameSite: http.SameSiteLaxMode,
-		MaxAge:   -1,
-	})
-	return c.Value
-}
-
-func isProxyCallback(target string, cfg *config.Config) bool {
-	if target == "" {
-		return false
-	}
-	u, err := url.Parse(target)
-	if err != nil {
-		return false
-	}
-	// It's a proxy callback if it's NOT our local WebURL and it looks like an API callback path
-	webURL, _ := url.Parse(cfg.WebURL)
-	return u.Host != webURL.Host && (regexp.MustCompile(`/auth/[a-z]+/callback$`).MatchString(u.Path))
-}
 
 func provisionUser(ctx context.Context, client *ent.Client, email, name, providerUserID, provider string) (int, error) {
 	// Create/update user
@@ -194,8 +124,6 @@ func main() {
 		Repanic: true,
 	})
 
-	// Setup auth
-	tokenAuth := auth.NewJWTAuth(cfg.JWTSecret)
 	auth.SetupGoth(cfg)
 
 	// Connect database
@@ -210,6 +138,9 @@ func main() {
 	if err := database.Migrate(db, logger); err != nil {
 		panic(err)
 	}
+
+	sessionManager := auth.NewSessionManager(db, cfg.IsProd)
+	sessionHandler := &auth.SessionHandler{Sessions: sessionManager}
 
 	// Setup internal clients
 	frankfurterClient, err := frankfurter.NewClientWithResponses(cfg.FrankfurterBaseURL + "/v2")
@@ -241,9 +172,8 @@ func main() {
 		AllowedMethods: []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
 		AllowedHeaders: []string{
 			"Accept",
-			"Authorization",
 			"Content-Type",
-			"X-CSRF-Token",
+			auth.CSRFHeader,
 			"sentry-trace",
 			"X-Household-ID",
 			"X-Display-Currency-ID",
@@ -280,192 +210,70 @@ func main() {
 	gqlHandler.AroundOperations(gql.WithSnapshotReviewCache)
 
 	r.Group(func(r chi.Router) {
-		r.Use(jwtauth.Verifier(tokenAuth))
-		r.Use(jwtauth.Authenticator(tokenAuth))
-		r.Use(auth.Middleware(entClient))
+		r.Use(sessionManager.LoadAndSave)
+		r.Use(auth.RequireCSRFHeader)
+		r.Use(auth.Middleware(sessionManager, entClient))
 
 		r.Handle("/query", gqlHandler)
 	})
 
 	r.Handle("/", playground.Handler("GraphQL playground", "/query"))
 
-	// Setup Auth routes
-	r.Get(
-		"/auth/{provider}/callback",
-		func(res http.ResponseWriter, req *http.Request) {
-			p := req.PathValue("provider")
+	// Auth routes. Everything runs on the app origin: in prod Caddy
+	// proxies /api/auth/* to this server like the rest of /api/*, so the
+	// OAuth callback lands same-origin and the session cookie it sets is
+	// host-only on the app origin. There is no auth subdomain, no proxy
+	// handoff, and no credential in any redirect URL.
+	r.Group(func(r chi.Router) {
+		r.Use(sessionManager.LoadAndSave)
 
-			// Scenario C: Receiving an identity token from a proxy
-			if identityToken := req.URL.Query().Get("identity_token"); identityToken != "" {
-				token, err := tokenAuth.Decode(identityToken)
-				if err != nil {
-					http.Error(res, "Invalid identity token", http.StatusUnauthorized)
-					return
-				}
-				var email, name, providerUserID string
-				emailErr := token.Get("email", &email)
-				providerUserIDErr := token.Get("provider_user_id", &providerUserID)
-				_ = token.Get("name", &name)
+		r.Get("/auth/{provider}/callback", func(res http.ResponseWriter, req *http.Request) {
+			provider := req.PathValue("provider")
 
-				if emailErr != nil || providerUserIDErr != nil || email == "" || providerUserID == "" {
-					http.Error(res, "Identity token missing required claims", http.StatusBadRequest)
-					return
-				}
-
-				// Create/update local user
-				userID, err := provisionUser(ctx, entClient, email, name, providerUserID, p)
-				if err != nil {
-					res.WriteHeader(http.StatusInternalServerError)
-					logger.Error("failed provisioning user from identity", "error", err)
-					return
-				}
-
-				_, tokenString, _ := tokenAuth.Encode(map[string]any{"user_id": strconv.Itoa(userID)})
-				res.Header().Set("Location", cfg.WebURL+"/auth/callback?token="+tokenString)
-				res.WriteHeader(http.StatusTemporaryRedirect)
-				return
-			}
-
-			if !cfg.IsProd && p == "local" {
+			var userID int
+			if !cfg.IsProd && provider == "local" {
 				// Keep the existing seed identity until its stored email is migrated.
-				// Bypass required: dev-only login shortcut runs before any JWT
-				// is issued, so there is no UserIDKey/HouseholdIDKey for
+				// Bypass required: dev-only login shortcut runs before any session
+				// exists, so there is no UserIDKey/HouseholdIDKey for
 				// FilterMeOrCoMember to use.
-				userID := entClient.User.Query().
+				userID = entClient.User.Query().
 					Where(user.EmailEQ("joey@corgimoney.com")).
 					OnlyIDX(contextkeys.NewPrivacyBypassContext(ctx))
-
-				_, tokenString, _ := tokenAuth.Encode(
-					map[string]any{
-						"user_id": strconv.Itoa(userID),
-					},
-				)
-
-				res.Header().
-					Set("Location", cfg.WebURL+"/auth/callback?token="+tokenString)
-				res.WriteHeader(http.StatusTemporaryRedirect)
-				return
-			}
-
-			gothicUser, err := gothic.CompleteUserAuth(res, req)
-			if err != nil {
-				fmt.Fprintln(res, err) //nolint:errcheck
-				return
-			}
-
-			returnTo := consumeReturnToCookie(res, req, cfg.IsProd)
-
-			// Scenario B: Acting as a proxy for another environment
-			if isProxyCallback(returnTo, cfg) {
-				// We ONLY trust verified emails from Google for this handoff
-				if gothicUser.Provider == "google" {
-					if verifiedEmail, ok := gothicUser.RawData["verified_email"].(bool); !ok || !verifiedEmail {
-						http.Error(res, "email not verified", http.StatusUnauthorized)
-						return
-					}
-				}
-
-				// Issue short-lived Identity Token
-				_, identityToken, _ := tokenAuth.Encode(map[string]any{
-					"email":            gothicUser.Email,
-					"name":             gothicUser.Name,
-					"provider_user_id": gothicUser.UserID,
-					"exp":              time.Now().Add(5 * time.Minute).Unix(),
-				})
-
-				redirectURL, _ := url.Parse(returnTo)
-				q := redirectURL.Query()
-				q.Set("identity_token", identityToken)
-				redirectURL.RawQuery = q.Encode()
-
-				res.Header().Set("Location", redirectURL.String())
-				res.WriteHeader(http.StatusTemporaryRedirect)
-				return
-			}
-
-			// Scenario A: Standard local login
-			switch gothicUser.Provider {
-			case "google":
-				if verifiedEmail, ok := gothicUser.RawData["verified_email"].(bool); !ok ||
-					!verifiedEmail {
-					fmt.Fprintln( //nolint:errcheck
-						res,
-						"email not verified or could not be determined",
-					)
+			} else {
+				gothicUser, err := gothic.CompleteUserAuth(res, req)
+				if err != nil {
+					fmt.Fprintln(res, err) //nolint:errcheck
 					return
 				}
-
-				// Create/update local user
-				userID, err := provisionUser(ctx, entClient, gothicUser.Email, gothicUser.Name, gothicUser.UserID, string(userkey.ProviderGoogle))
+				if gothicUser.Provider != "google" {
+					fmt.Fprintf(res, "provider %s not supported", gothicUser.Provider) //nolint:errcheck
+					return
+				}
+				if verifiedEmail, ok := gothicUser.RawData["verified_email"].(bool); !ok || !verifiedEmail {
+					fmt.Fprintln(res, "email not verified or could not be determined") //nolint:errcheck
+					return
+				}
+				userID, err = provisionUser(ctx, entClient, gothicUser.Email, gothicUser.Name, gothicUser.UserID, string(userkey.ProviderGoogle))
 				if err != nil {
 					res.WriteHeader(http.StatusInternalServerError)
 					logger.Error("failed provisioning user", "error", err)
 					return
 				}
+			}
 
-				// TODO: implement short-lived token + refresh token
-				_, tokenString, _ := tokenAuth.Encode(
-					map[string]any{
-						"user_id": strconv.Itoa(userID),
-					},
-				)
-
-				redirectBase := cfg.WebURL
-				if isAllowedReturnTo(returnTo, cfg) {
-					redirectBase = returnTo
-				}
-
-				res.Header().
-					Set("Location", redirectBase+"/auth/callback?token="+tokenString)
-				res.WriteHeader(http.StatusTemporaryRedirect)
-
-			default:
-				fmt.Fprintf( //nolint:errcheck
-					res,
-					"provider %s not supported",
-					gothicUser.Provider,
-				)
+			if err := auth.Login(sessionManager, req, userID); err != nil {
+				res.WriteHeader(http.StatusInternalServerError)
+				logger.Error("failed creating session", "error", err)
 				return
 			}
-		},
-	)
+			http.Redirect(res, req, cfg.WebURL+"/household", http.StatusTemporaryRedirect)
+		})
 
-	r.Get(
-		"/logout/{provider}",
-		func(res http.ResponseWriter, req *http.Request) {
-			gothic.Logout(res, req) //nolint:errcheck
-
-			res.Header().Set("Location", cfg.WebURL)
-			res.WriteHeader(http.StatusTemporaryRedirect)
-		},
-	)
-
-	proxyHost := ""
-	if cfg.AuthProxyURL != "" {
-		if u, err := url.Parse(cfg.AuthProxyURL); err == nil {
-			proxyHost = u.Host
-		}
-	}
-
-	r.Get("/auth/{provider}", func(res http.ResponseWriter, req *http.Request) {
-		if cfg.AuthProxyURL != "" && req.Host != proxyHost {
-			// Proxy to the auth server, but tell it to return to OUR callback
-			scheme := "http"
-			if req.TLS != nil || req.Header.Get("X-Forwarded-Proto") == "https" {
-				scheme = "https"
-			}
-			localCallback := fmt.Sprintf("%s://%s/auth/%s/callback", scheme, req.Host, req.PathValue("provider"))
-
-			target := cfg.AuthProxyURL + "/auth/" + req.PathValue("provider") +
-				"?return_to=" + url.QueryEscape(localCallback)
-			http.Redirect(res, req, target, http.StatusTemporaryRedirect)
-			return
-		}
-		if returnTo := req.URL.Query().Get("return_to"); isAllowedReturnTo(returnTo, cfg) {
-			setReturnToCookie(res, returnTo, cfg.IsProd)
-		}
-		gothic.BeginAuthHandler(res, req)
+		r.Get("/auth/session", sessionHandler.Session)
+		r.With(auth.RequireCSRFHeader).Post("/auth/logout", sessionHandler.Logout)
 	})
+
+	r.Get("/auth/{provider}", gothic.BeginAuthHandler)
 
 	// Health check endpoint
 	r.Get(

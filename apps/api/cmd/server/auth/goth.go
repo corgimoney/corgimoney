@@ -2,7 +2,6 @@ package auth
 
 import (
 	"corgimoney.com/cmd/server/config"
-	"github.com/go-chi/jwtauth/v5"
 	"github.com/gorilla/sessions"
 	"github.com/markbates/goth"
 	"github.com/markbates/goth/gothic"
@@ -27,9 +26,4 @@ func SetupGoth(cfg *config.Config) {
 			"email", "profile",
 		),
 	)
-}
-
-// NewJWTAuth creates a new JWT authenticator with the given secret.
-func NewJWTAuth(secret string) *jwtauth.JWTAuth {
-	return jwtauth.New("HS256", []byte(secret), nil)
 }

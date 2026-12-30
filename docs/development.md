@@ -68,12 +68,10 @@ After installing mise and activating it in your shell, follow these steps:
    cp apps/web/.env.example apps/web/.env
    ```
 
-3. **Generate secrets** (SESSION_SECRET and JWT_SECRET in apps/api/.env):
+3. **Generate the secret** (SESSION_SECRET in apps/api/.env, signs the
+   OAuth state cookie; browser sessions are server-side rows):
 
    ```bash
-   # Generate SESSION_SECRET
-   openssl rand -base64 32
-   # Generate JWT_SECRET
    openssl rand -base64 32
    ```
 

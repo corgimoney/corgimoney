@@ -4,7 +4,6 @@ import { env } from './env'
 import {
   LOCAL_STORAGE_DISPLAY_CURRENCY_ID_KEY,
   LOCAL_STORAGE_HOUSEHOLD_ID_KEY,
-  LOCAL_STORAGE_TOKEN_KEY,
 } from './constant'
 import type { FetchFunction, GraphQLResponse } from 'relay-runtime'
 import ky from 'ky'
@@ -15,15 +14,16 @@ export const fetchGraphQL: FetchFunction = async (request, variables) => {
   const query = request.text
   if (!query) throw new Error('GraphQL operation text is required for APQ')
 
-  const token = localStorage.getItem(LOCAL_STORAGE_TOKEN_KEY)
   const householdId = localStorage.getItem(LOCAL_STORAGE_HOUSEHOLD_ID_KEY)
   const displayCurrencyId = localStorage.getItem(
     LOCAL_STORAGE_DISPLAY_CURRENCY_ID_KEY,
   )
 
+  // Auth is the httpOnly session cookie; the custom header is the CSRF
+  // proof the API requires on cookie-authenticated writes.
   const headers = {
     'Content-Type': 'application/json',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    'X-Requested-With': 'XMLHttpRequest',
     ...(householdId ? { 'X-Household-ID': householdId } : {}),
     ...(displayCurrencyId
       ? { 'X-Display-Currency-ID': displayCurrencyId }
@@ -31,7 +31,7 @@ export const fetchGraphQL: FetchFunction = async (request, variables) => {
   }
   const send = async (json: object) => {
     const response = await ky
-      .post(HTTP_ENDPOINT + '/query', { headers, json })
+      .post(HTTP_ENDPOINT + '/query', { headers, json, credentials: 'include' })
       .json<GraphQLResponse>()
     if (request.operationKind === 'query' && 'errors' in response)
       response.errors?.forEach((error) =>
