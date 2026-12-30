@@ -41,6 +41,10 @@ type Transaction struct {
 	ExcludeFromReports bool `json:"exclude_from_reports,omitempty"`
 	// Pending holds the value of the "pending" field.
 	Pending bool `json:"pending,omitempty"`
+	// ClientMutationID holds the value of the "client_mutation_id" field.
+	ClientMutationID *string `json:"client_mutation_id,omitempty"`
+	// Source holds the value of the "source" field.
+	Source *string `json:"source,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the TransactionQuery when eager-loading is set.
 	Edges        TransactionEdges `json:"edges"`
@@ -154,7 +158,7 @@ func (*Transaction) scanValues(columns []string) ([]any, error) {
 			values[i] = new(sql.NullBool)
 		case transaction.FieldID, transaction.FieldHouseholdID, transaction.FieldMerchantID, transaction.FieldUserID, transaction.FieldCategoryID:
 			values[i] = new(sql.NullInt64)
-		case transaction.FieldDescription:
+		case transaction.FieldDescription, transaction.FieldClientMutationID, transaction.FieldSource:
 			values[i] = new(sql.NullString)
 		case transaction.FieldCreateTime, transaction.FieldUpdateTime, transaction.FieldDatetime:
 			values[i] = new(sql.NullTime)
@@ -239,6 +243,20 @@ func (_m *Transaction) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field pending", values[i])
 			} else if value.Valid {
 				_m.Pending = value.Bool
+			}
+		case transaction.FieldClientMutationID:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field client_mutation_id", values[i])
+			} else if value.Valid {
+				_m.ClientMutationID = new(string)
+				*_m.ClientMutationID = value.String
+			}
+		case transaction.FieldSource:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field source", values[i])
+			} else if value.Valid {
+				_m.Source = new(string)
+				*_m.Source = value.String
 			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
@@ -342,6 +360,16 @@ func (_m *Transaction) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("pending=")
 	builder.WriteString(fmt.Sprintf("%v", _m.Pending))
+	builder.WriteString(", ")
+	if v := _m.ClientMutationID; v != nil {
+		builder.WriteString("client_mutation_id=")
+		builder.WriteString(*v)
+	}
+	builder.WriteString(", ")
+	if v := _m.Source; v != nil {
+		builder.WriteString("source=")
+		builder.WriteString(*v)
+	}
 	builder.WriteByte(')')
 	return builder.String()
 }

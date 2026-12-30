@@ -4,120 +4,32 @@ import (
 	"context"
 	"fmt"
 	"sort"
-	"strings"
-	"unicode"
-	"unicode/utf8"
 
 	"corgimoney.com/ent"
-	"corgimoney.com/ent/tag"
 	"corgimoney.com/gql/model"
 	"corgimoney.com/internal/contextkeys"
+	"corgimoney.com/internal/ledger"
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
 	"github.com/shopspring/decimal"
-	"golang.org/x/text/unicode/norm"
 )
 
-// tagNameKey normalizes a client-supplied tag name the way merchantNameKey
-// normalizes merchant names (NFKC + case folding for the uniqueness key),
-// with tag-specific rules: one leading '#' is stripped, surrounding space is
-// trimmed, and the result must be 1-50 runes with no internal whitespace and
-// no '#'. Unicode names (e.g. Chinese) are fine. The display name keeps the
-// case it was first created with.
+// Tag name normalization and get-or-create live in internal/ledger;
+// these wrappers keep the resolver call sites unchanged.
 func tagNameKey(name string) (string, string, error) {
-	name = strings.TrimSpace(norm.NFKC.String(name))
-	name = strings.TrimSpace(strings.TrimPrefix(name, "#"))
-	if name == "" || utf8.RuneCountInString(name) > 50 {
-		return "", "", fmt.Errorf("tag name must contain 1–50 characters")
-	}
-	for _, r := range name {
-		if r == '#' || unicode.IsSpace(r) {
-			return "", "", fmt.Errorf("tag name %q must not contain spaces or '#'", name)
-		}
-	}
-	key := foldedNameKey(name)
-	if utf8.RuneCountInString(key) > 256 {
-		return "", "", fmt.Errorf("tag name must contain 1–50 characters")
-	}
-	return name, key, nil
+	return ledger.TagNameKey(name)
 }
 
 func (r *mutationResolver) createTag(ctx context.Context, name string) (*ent.Tag, error) {
-	c := ent.FromContext(ctx)
-	if err := lockReviewState(ctx, c); err != nil {
-		return nil, err
-	}
-	display, key, err := tagNameKey(name)
-	if err != nil {
-		return nil, err
-	}
-	existing, err := c.Tag.Query().Where(tag.NameKeyEQ(key)).Only(ctx)
-	if err == nil {
-		return existing, nil
-	}
-	if !ent.IsNotFound(err) {
-		return nil, err
-	}
-	return c.Tag.Create().SetHouseholdID(contextkeys.GetHouseholdID(ctx)).SetName(display).SetNameKey(key).Save(ctx)
+	return r.ledgerService().CreateTag(ctx, r.principalFromCtx(ctx), name)
 }
 
 func (r *mutationResolver) updateTag(ctx context.Context, id int, name *string) (*ent.Tag, error) {
-	c := ent.FromContext(ctx)
-	if err := lockReviewState(ctx, c); err != nil {
-		return nil, err
-	}
-	if _, err := c.Tag.Get(ctx, id); err != nil {
-		return nil, err
-	}
-	b := c.Tag.UpdateOneID(id)
-	if name != nil {
-		display, key, err := tagNameKey(*name)
-		if err != nil {
-			return nil, err
-		}
-		exists, err := c.Tag.Query().Where(tag.NameKeyEQ(key), tag.IDNEQ(id)).Exist(ctx)
-		if err != nil {
-			return nil, err
-		}
-		if exists {
-			return nil, fmt.Errorf("a tag with this name already exists")
-		}
-		b.SetName(display).SetNameKey(key)
-	}
-	return b.Save(ctx)
+	return r.ledgerService().UpdateTag(ctx, r.principalFromCtx(ctx), id, name)
 }
 
-// resolveTagNames validates every name first, then get-or-creates each tag in
-// the active household (privacy-scoped, so a same-named tag in another
-// household is never reused or attached) and returns the deduplicated tag
-// IDs in first-seen order. Tag IDs are never accepted from the client.
 func (r *mutationResolver) resolveTagNames(ctx context.Context, names []string) ([]int, error) {
-	if len(names) == 0 {
-		return nil, nil
-	}
-	type parsed struct{ display, key string }
-	seen := map[string]bool{}
-	var tags []parsed
-	for _, name := range names {
-		display, key, err := tagNameKey(name)
-		if err != nil {
-			return nil, err
-		}
-		if seen[key] {
-			continue
-		}
-		seen[key] = true
-		tags = append(tags, parsed{display, key})
-	}
-	ids := make([]int, 0, len(tags))
-	for _, p := range tags {
-		t, err := r.createTag(ctx, p.display)
-		if err != nil {
-			return nil, err
-		}
-		ids = append(ids, t.ID)
-	}
-	return ids, nil
+	return r.ledgerService().ResolveTagNames(ctx, r.principalFromCtx(ctx), names)
 }
 
 // Group in SQL, mirroring merchantGroups. Unlike merchants (expense-only),

@@ -18,6 +18,7 @@ import (
 	"corgimoney.com/gql/model"
 	"corgimoney.com/internal/contextkeys"
 	"corgimoney.com/internal/frankfurter"
+	"corgimoney.com/internal/ledger"
 	"entgo.io/ent/dialect/sql"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 	"github.com/shopspring/decimal"
@@ -257,40 +258,17 @@ func applyViewUserIDEntryFilter(
 	s.Where(sql.In(a.C(account.FieldUserID), values...))
 }
 
-// validateMutationOwner enforces the two ownership invariants for any
-// resolver that accepts an explicit owner user ID: (1) the authenticated
-// caller must be a real user (synthetic joint users have no auth path and
-// must never reach a mutation), and (2) the chosen ownerUserID must belong
-// to the active household. Real members and synthetic joint users are both
-// valid owner values.
+// validateMutationOwner delegates to the ledger core (see
+// ledger.ValidateMutationOwner). It reads through r.entClient rather
+// than the mutation transaction, as it always has: caller and
+// membership rows are committed state, not part of the write.
 func (r *Resolver) validateMutationOwner(
 	ctx context.Context,
 	householdID, ownerUserID int,
 ) error {
-	callerID := contextkeys.GetUserID(ctx)
-	bypassCtx := contextkeys.NewPrivacyBypassContext(ctx)
-
-	caller, err := r.entClient.User.Get(bypassCtx, callerID)
-	if err != nil {
-		return err
-	}
-	if caller.IsSynthetic {
-		return fmt.Errorf("SYNTHETIC_USER_AS_CALLER")
-	}
-
-	exists, err := r.entClient.UserHousehold.Query().
-		Where(
-			userhousehold.UserIDEQ(ownerUserID),
-			userhousehold.HouseholdIDEQ(householdID),
-		).
-		Exist(bypassCtx)
-	if err != nil {
-		return err
-	}
-	if !exists {
-		return fmt.Errorf("OWNER_NOT_HOUSEHOLD_MEMBER")
-	}
-	return nil
+	p := r.principalFromCtx(ctx)
+	p.HouseholdID = householdID
+	return ledger.ValidateMutationOwner(ctx, r.entClient, p, ownerUserID)
 }
 
 // validateViewUserIDs checks that every id in viewUserIDs is a member of the

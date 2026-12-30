@@ -29,6 +29,7 @@ import (
 	"corgimoney.com/gql/model"
 	"corgimoney.com/internal/contextkeys"
 	"corgimoney.com/internal/gqlutil"
+	"corgimoney.com/internal/ledger"
 	"corgimoney.com/internal/seed"
 	"github.com/samber/lo"
 	"github.com/shopspring/decimal"
@@ -844,744 +845,88 @@ func (r *mutationResolver) UpdateTag(ctx context.Context, id int, name *string) 
 
 // CreateExpense is the resolver for the createExpense field.
 func (r *mutationResolver) CreateExpense(ctx context.Context, input model.CreateExpenseInputCustom) (*ent.TransactionEdge, error) {
-	userID := contextkeys.GetUserID(ctx)
-	householdID := contextkeys.GetHouseholdID(ctx)
-
-	ctx, span := r.tracer.Start(ctx, "mutationResolver.CreateExpense",
-		trace.WithAttributes(
-			attribute.Int("householdID", householdID),
-			attribute.Int("userID", userID),
-		),
-	)
-	defer span.End()
-
-	if err := r.validateMutationOwner(ctx, householdID, input.Transaction.UserID); err != nil {
-		return nil, err
-	}
-
-	client := ent.FromContext(ctx)
-
-	account, err := client.Account.Get(ctx, input.TransactionEntry.AccountID)
-	if err != nil {
-		return nil, fmt.Errorf("account not found: %w", err)
-	}
-	if account.Archived {
-		return nil, fmt.Errorf("cannot add transaction to archived account")
-	}
-
-	tagIDs, err := r.resolveTagNames(ctx, input.TagNames)
-	if err != nil {
-		return nil, err
-	}
-
-	merchantID, err := r.expenseMerchant(ctx, client, input.Transaction.CategoryID, input.MerchantID, input.MerchantName)
-	if err != nil {
-		return nil, err
-	}
-	// Create transaction
-	txn, err := client.Transaction.Create().
-		AddTagIDs(tagIDs...).
-		SetNillableMerchantID(merchantID).
-		SetHouseholdID(householdID).
-		SetInput(*input.Transaction).
-		Save(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create transaction: %w", err)
-	}
-
-	// Validate amount (should be negative for expense)
-	amount := input.TransactionEntry.Amount
-	if amount.IsPositive() {
-		return nil, fmt.Errorf("expense amount must be negative")
-	}
-
-	// Create transaction entry for the expense
-	err = client.TransactionEntry.Create().
-		SetHouseholdID(householdID).
-		SetTransactionID(txn.ID).
-		SetAccountID(account.ID).
-		SetAmount(input.TransactionEntry.Amount).
-		Exec(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create transaction entry: %w", err)
-	}
-
-	// Create fee entries if any
-	for _, fee := range input.Fees {
-		feeAccount, err := client.Account.Get(ctx, fee.AccountID)
-		if err != nil {
-			return nil, fmt.Errorf("fee account not found: %w", err)
-		}
-		if feeAccount.Archived {
-			return nil, fmt.Errorf("cannot add transaction to archived account")
-		}
-
-		err = client.TransactionEntry.Create().
-			SetHouseholdID(householdID).
-			SetTransactionID(txn.ID).
-			SetAccountID(feeAccount.ID).
-			SetAmount(fee.Amount).
-			Exec(ctx)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create fee entry: %w", err)
-		}
-	}
-
-	// Reload transaction to get updated data
-	txn, err = client.Transaction.Get(ctx, txn.ID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to reload transaction: %w", err)
-	}
-
-	return &ent.TransactionEdge{
-		Node:   txn,
-		Cursor: gqlutil.EncodeCursor(txn.ID),
-	}, nil
+	return transactionEdge(r.ledgerService().CreateExpense(ctx, r.principalFromCtx(ctx), ledger.CreateExpenseInput{
+		CreateInput: ledger.CreateInput{
+			Transaction:      ledgerTransactionInput(input.Transaction),
+			TagNames:         input.TagNames,
+			ClientMutationID: input.ClientMutationID,
+		},
+		MerchantID:   input.MerchantID,
+		MerchantName: input.MerchantName,
+		Entry:        ledgerEntryInput(input.TransactionEntry),
+		Fees:         ledgerEntryInputs(input.Fees),
+	}))
 }
 
 // CreateIncome is the resolver for the createIncome field.
 func (r *mutationResolver) CreateIncome(ctx context.Context, input model.CreateIncomeInputCustom) (*ent.TransactionEdge, error) {
-	userID := contextkeys.GetUserID(ctx)
-	householdID := contextkeys.GetHouseholdID(ctx)
-
-	ctx, span := r.tracer.Start(ctx, "mutationResolver.CreateIncome",
-		trace.WithAttributes(
-			attribute.Int("householdID", householdID),
-			attribute.Int("userID", userID),
-		),
-	)
-	defer span.End()
-
-	if err := r.validateMutationOwner(ctx, householdID, input.Transaction.UserID); err != nil {
-		return nil, err
-	}
-
-	client := ent.FromContext(ctx)
-
-	// Validate account belongs to household
-	account, err := client.Account.Get(ctx, input.TransactionEntry.AccountID)
-	if err != nil {
-		return nil, fmt.Errorf("account not found: %w", err)
-	}
-	if account.Archived {
-		return nil, fmt.Errorf("cannot add transaction to archived account")
-	}
-
-	tagIDs, err := r.resolveTagNames(ctx, input.TagNames)
-	if err != nil {
-		return nil, err
-	}
-
-	// Create transaction
-	txn, err := client.Transaction.Create().
-		AddTagIDs(tagIDs...).
-		SetHouseholdID(householdID).
-		SetInput(*input.Transaction).
-		Save(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create transaction: %w", err)
-	}
-
-	// Validate amount (should be positive for income)
-	amount := input.TransactionEntry.Amount
-	if amount.IsNegative() {
-		return nil, fmt.Errorf("income amount must be positive")
-	}
-
-	// Create transaction entry for the income
-	err = client.TransactionEntry.Create().
-		SetHouseholdID(householdID).
-		SetTransactionID(txn.ID).
-		SetAccountID(account.ID).
-		SetAmount(amount).
-		Exec(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create transaction entry: %w", err)
-	}
-
-	// Create fee entries if any
-	for _, fee := range input.Fees {
-		feeAccount, err := client.Account.Get(ctx, fee.AccountID)
-		if err != nil {
-			return nil, fmt.Errorf("fee account not found: %w", err)
-		}
-		if feeAccount.HouseholdID != householdID {
-			return nil, fmt.Errorf("fee account does not belong to household")
-		}
-		if feeAccount.Archived {
-			return nil, fmt.Errorf("cannot add transaction to archived account")
-		}
-
-		err = client.TransactionEntry.Create().
-			SetHouseholdID(householdID).
-			SetTransactionID(txn.ID).
-			SetAccountID(feeAccount.ID).
-			SetAmount(fee.Amount).
-			Exec(ctx)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create fee entry: %w", err)
-		}
-	}
-
-	// Reload transaction to get updated data
-	txn, err = client.Transaction.Get(ctx, txn.ID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to reload transaction: %w", err)
-	}
-
-	return &ent.TransactionEdge{
-		Node:   txn,
-		Cursor: gqlutil.EncodeCursor(txn.ID),
-	}, nil
+	return transactionEdge(r.ledgerService().CreateIncome(ctx, r.principalFromCtx(ctx), ledger.CreateIncomeInput{
+		CreateInput: ledger.CreateInput{
+			Transaction:      ledgerTransactionInput(input.Transaction),
+			TagNames:         input.TagNames,
+			ClientMutationID: input.ClientMutationID,
+		},
+		Entry: ledgerEntryInput(input.TransactionEntry),
+		Fees:  ledgerEntryInputs(input.Fees),
+	}))
 }
 
 // CreateTransfer is the resolver for the createTransfer field.
 func (r *mutationResolver) CreateTransfer(ctx context.Context, input model.CreateTransferInputCustom) (*ent.TransactionEdge, error) {
-	userID := contextkeys.GetUserID(ctx)
-	householdID := contextkeys.GetHouseholdID(ctx)
-
-	ctx, span := r.tracer.Start(ctx, "mutationResolver.CreateTransfer",
-		trace.WithAttributes(
-			attribute.Int("householdID", householdID),
-			attribute.Int("userID", userID),
-		),
-	)
-	defer span.End()
-
-	if err := r.validateMutationOwner(ctx, householdID, input.Transaction.UserID); err != nil {
-		return nil, err
-	}
-
-	client := ent.FromContext(ctx)
-
-	// Validate we have at least 2 transaction entries
-	if len(input.TransactionEntries) < 2 {
-		return nil, fmt.Errorf("transfer requires at least 2 transaction entries")
-	}
-
-	// Validate accounts belong to household and get currencies
-	accountIDs := make(map[int]bool)
-	for _, entry := range input.TransactionEntries {
-		if accountIDs[entry.AccountID] {
-			return nil, fmt.Errorf("cannot transfer to the same account")
-		}
-		accountIDs[entry.AccountID] = true
-
-		_, err := client.Account.Get(ctx, entry.AccountID)
-		if err != nil {
-			return nil, fmt.Errorf("account not found: %w", err)
-		}
-	}
-
-	// Validate no account is archived
-	for _, entry := range input.TransactionEntries {
-		entryAccount, err := client.Account.Get(ctx, entry.AccountID)
-		if err != nil {
-			return nil, fmt.Errorf("account not found: %w", err)
-		}
-		if entryAccount.Archived {
-			return nil, fmt.Errorf("cannot add transaction to archived account")
-		}
-	}
-
-	tagIDs, err := r.resolveTagNames(ctx, input.TagNames)
-	if err != nil {
-		return nil, err
-	}
-
-	// Create transaction
-	txn, err := client.Transaction.Create().
-		AddTagIDs(tagIDs...).
-		SetHouseholdID(householdID).
-		SetInput(*input.Transaction).
-		Save(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create transaction: %w", err)
-	}
-
-	// Create transaction entries
-	for _, entry := range input.TransactionEntries {
-		account, err := client.Account.Get(ctx, entry.AccountID)
-		if err != nil {
-			return nil, fmt.Errorf("account not found: %w", err)
-		}
-
-		err = client.TransactionEntry.Create().
-			SetHouseholdID(householdID).
-			SetTransactionID(txn.ID).
-			SetAccountID(account.ID).
-			SetAmount(entry.Amount).
-			Exec(ctx)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create transaction entry: %w", err)
-		}
-	}
-
-	// Create fee entries if any
-	for _, fee := range input.Fees {
-		feeAccount, err := client.Account.Get(ctx, fee.AccountID)
-		if err != nil {
-			return nil, fmt.Errorf("fee account not found: %w", err)
-		}
-		if feeAccount.HouseholdID != householdID {
-			return nil, fmt.Errorf("fee account does not belong to household")
-		}
-		if feeAccount.Archived {
-			return nil, fmt.Errorf("cannot add transaction to archived account")
-		}
-
-		err = client.TransactionEntry.Create().
-			SetHouseholdID(householdID).
-			SetTransactionID(txn.ID).
-			SetAccountID(feeAccount.ID).
-			SetAmount(fee.Amount).
-			Exec(ctx)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create fee entry: %w", err)
-		}
-	}
-
-	// Reload transaction to get updated data
-	txn, err = client.Transaction.Get(ctx, txn.ID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to reload transaction: %w", err)
-	}
-
-	return &ent.TransactionEdge{
-		Node:   txn,
-		Cursor: gqlutil.EncodeCursor(txn.ID),
-	}, nil
+	return transactionEdge(r.ledgerService().CreateTransfer(ctx, r.principalFromCtx(ctx), ledger.CreateTransferInput{
+		CreateInput: ledger.CreateInput{
+			Transaction:      ledgerTransactionInput(input.Transaction),
+			TagNames:         input.TagNames,
+			ClientMutationID: input.ClientMutationID,
+		},
+		Entries: ledgerEntryInputs(input.TransactionEntries),
+		Fees:    ledgerEntryInputs(input.Fees),
+	}))
 }
 
 // BuyInvestment is the resolver for the buyInvestment field.
 func (r *mutationResolver) BuyInvestment(ctx context.Context, input model.BuyInvestmentInputCustom) (*ent.TransactionEdge, error) {
-	userID := contextkeys.GetUserID(ctx)
-	householdID := contextkeys.GetHouseholdID(ctx)
-
-	ctx, span := r.tracer.Start(ctx, "mutationResolver.BuyInvestment",
-		trace.WithAttributes(
-			attribute.Int("householdID", householdID),
-			attribute.Int("userID", userID),
-		),
-	)
-	defer span.End()
-
-	if err := r.validateMutationOwner(ctx, householdID, input.Transaction.UserID); err != nil {
-		return nil, err
-	}
-
-	client := ent.FromContext(ctx)
-
-	// Validate account belongs to household
-	account, err := client.Account.Get(ctx, input.TransactionEntry.AccountID)
-	if err != nil {
-		return nil, fmt.Errorf("account not found: %w", err)
-	}
-	if account.Archived {
-		return nil, fmt.Errorf("cannot add transaction to archived account")
-	}
-
-	// Validate investment belongs to the account
-	investment, err := client.Investment.Get(ctx, input.InvestmentLot.InvestmentID)
-	if err != nil {
-		return nil, fmt.Errorf("investment not found: %w", err)
-	}
-	if investment.Archived {
-		return nil, fmt.Errorf("restore the investment before adding a trade")
-	}
-	if investment.AccountID != account.ID {
-		return nil, fmt.Errorf("investment does not belong to account")
-	}
-
-	tagIDs, err := r.resolveTagNames(ctx, input.TagNames)
-	if err != nil {
-		return nil, err
-	}
-
-	// Create transaction
-	txn, err := client.Transaction.Create().
-		AddTagIDs(tagIDs...).
-		SetHouseholdID(householdID).
-		SetInput(*input.Transaction).
-		Save(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create transaction: %w", err)
-	}
-
-	// Validate amount (should be negative for buying - cash going out)
-	amount := input.TransactionEntry.Amount
-	if amount.IsPositive() {
-		return nil, fmt.Errorf("buy amount must be negative (cash going out)")
-	}
-
-	// Create transaction entry for the cash outflow
-	err = client.TransactionEntry.Create().
-		SetHouseholdID(householdID).
-		SetTransactionID(txn.ID).
-		SetAccountID(account.ID).
-		SetAmount(amount).
-		Exec(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create transaction entry: %w", err)
-	}
-
-	// Validate investment lot amount (should be positive - shares going in)
-	if input.InvestmentLot.Amount.IsNegative() || input.InvestmentLot.Amount.IsZero() {
-		return nil, fmt.Errorf("investment lot amount must be positive")
-	}
-
-	// Create investment lot
-	err = client.InvestmentLot.Create().
-		SetHouseholdID(householdID).
-		SetTransactionID(txn.ID).
-		SetInvestmentID(investment.ID).
-		SetAmount(input.InvestmentLot.Amount).
-		SetPrice(input.InvestmentLot.Price).
-		Exec(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create investment lot: %w", err)
-	}
-
-	// Create fee entries if any
-	for _, fee := range input.Fees {
-		feeAccount, err := client.Account.Get(ctx, fee.AccountID)
-		if err != nil {
-			return nil, fmt.Errorf("fee account not found: %w", err)
-		}
-		if feeAccount.HouseholdID != householdID {
-			return nil, fmt.Errorf("fee account does not belong to household")
-		}
-		if feeAccount.Archived {
-			return nil, fmt.Errorf("cannot add transaction to archived account")
-		}
-
-		err = client.TransactionEntry.Create().
-			SetHouseholdID(householdID).
-			SetTransactionID(txn.ID).
-			SetAccountID(feeAccount.ID).
-			SetAmount(fee.Amount).
-			Exec(ctx)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create fee entry: %w", err)
-		}
-	}
-
-	// Reload transaction to get updated data
-	txn, err = client.Transaction.Get(ctx, txn.ID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to reload transaction: %w", err)
-	}
-
-	return &ent.TransactionEdge{
-		Node:   txn,
-		Cursor: gqlutil.EncodeCursor(txn.ID),
-	}, nil
+	return transactionEdge(r.ledgerService().BuyInvestment(ctx, r.principalFromCtx(ctx), ledger.BuyInvestmentInput{
+		CreateInput: ledger.CreateInput{
+			Transaction:      ledgerTransactionInput(input.Transaction),
+			TagNames:         input.TagNames,
+			ClientMutationID: input.ClientMutationID,
+		},
+		Entry: ledgerEntryInput(input.TransactionEntry),
+		Lot:   ledgerLotInput(input.InvestmentLot),
+		Fees:  ledgerEntryInputs(input.Fees),
+	}))
 }
 
 // SellInvestment is the resolver for the sellInvestment field.
 func (r *mutationResolver) SellInvestment(ctx context.Context, input model.SellInvestmentInputCustom) (*ent.TransactionEdge, error) {
-	userID := contextkeys.GetUserID(ctx)
-	householdID := contextkeys.GetHouseholdID(ctx)
-
-	ctx, span := r.tracer.Start(ctx, "mutationResolver.SellInvestment",
-		trace.WithAttributes(
-			attribute.Int("householdID", householdID),
-			attribute.Int("userID", userID),
-		),
-	)
-	defer span.End()
-
-	if err := r.validateMutationOwner(ctx, householdID, input.Transaction.UserID); err != nil {
-		return nil, err
-	}
-
-	client := ent.FromContext(ctx)
-
-	// Validate account belongs to household
-	account, err := client.Account.Get(ctx, input.TransactionEntry.AccountID)
-	if err != nil {
-		return nil, fmt.Errorf("account not found: %w", err)
-	}
-	if account.Archived {
-		return nil, fmt.Errorf("cannot add transaction to archived account")
-	}
-
-	// Validate investment belongs to the account
-	investment, err := client.Investment.Get(ctx, input.InvestmentLot.InvestmentID)
-	if err != nil {
-		return nil, fmt.Errorf("investment not found: %w", err)
-	}
-	if investment.Archived {
-		return nil, fmt.Errorf("restore the investment before adding a trade")
-	}
-	if investment.AccountID != account.ID {
-		return nil, fmt.Errorf("investment does not belong to account")
-	}
-
-	tagIDs, err := r.resolveTagNames(ctx, input.TagNames)
-	if err != nil {
-		return nil, err
-	}
-
-	// Create transaction
-	txn, err := client.Transaction.Create().
-		AddTagIDs(tagIDs...).
-		SetHouseholdID(householdID).
-		SetInput(*input.Transaction).
-		Save(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create transaction: %w", err)
-	}
-
-	// Validate amount (should be positive for selling - cash coming in)
-	amount := input.TransactionEntry.Amount
-	if amount.IsNegative() {
-		return nil, fmt.Errorf("sell amount must be positive (cash coming in)")
-	}
-
-	// Create transaction entry for the cash inflow
-	err = client.TransactionEntry.Create().
-		SetHouseholdID(householdID).
-		SetTransactionID(txn.ID).
-		SetAccountID(account.ID).
-		SetAmount(amount).
-		Exec(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create transaction entry: %w", err)
-	}
-
-	// Validate investment lot amount (should be negative - shares going out)
-	if input.InvestmentLot.Amount.IsPositive() || input.InvestmentLot.Amount.IsZero() {
-		return nil, fmt.Errorf("investment lot amount must be negative (shares going out)")
-	}
-
-	// Create investment lot with negative amount
-	err = client.InvestmentLot.Create().
-		SetHouseholdID(householdID).
-		SetTransactionID(txn.ID).
-		SetInvestmentID(investment.ID).
-		SetAmount(input.InvestmentLot.Amount).
-		SetPrice(input.InvestmentLot.Price).
-		Exec(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create investment lot: %w", err)
-	}
-
-	// Create fee entries if any
-	for _, fee := range input.Fees {
-		feeAccount, err := client.Account.Get(ctx, fee.AccountID)
-		if err != nil {
-			return nil, fmt.Errorf("fee account not found: %w", err)
-		}
-		if feeAccount.HouseholdID != householdID {
-			return nil, fmt.Errorf("fee account does not belong to household")
-		}
-		if feeAccount.Archived {
-			return nil, fmt.Errorf("cannot add transaction to archived account")
-		}
-
-		err = client.TransactionEntry.Create().
-			SetHouseholdID(householdID).
-			SetTransactionID(txn.ID).
-			SetAccountID(feeAccount.ID).
-			SetAmount(fee.Amount).
-			Exec(ctx)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create fee entry: %w", err)
-		}
-	}
-
-	// Reload transaction to get updated data
-	txn, err = client.Transaction.Get(ctx, txn.ID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to reload transaction: %w", err)
-	}
-
-	return &ent.TransactionEdge{
-		Node:   txn,
-		Cursor: gqlutil.EncodeCursor(txn.ID),
-	}, nil
+	return transactionEdge(r.ledgerService().SellInvestment(ctx, r.principalFromCtx(ctx), ledger.SellInvestmentInput{
+		CreateInput: ledger.CreateInput{
+			Transaction:      ledgerTransactionInput(input.Transaction),
+			TagNames:         input.TagNames,
+			ClientMutationID: input.ClientMutationID,
+		},
+		Entry: ledgerEntryInput(input.TransactionEntry),
+		Lot:   ledgerLotInput(input.InvestmentLot),
+		Fees:  ledgerEntryInputs(input.Fees),
+	}))
 }
 
 // MoveInvestment is the resolver for the moveInvestment field.
 func (r *mutationResolver) MoveInvestment(ctx context.Context, input model.MoveInvestmentInputCustom) (*ent.TransactionEdge, error) {
-	userID := contextkeys.GetUserID(ctx)
-	householdID := contextkeys.GetHouseholdID(ctx)
-
-	ctx, span := r.tracer.Start(ctx, "mutationResolver.MoveInvestment",
-		trace.WithAttributes(
-			attribute.Int("householdID", householdID),
-			attribute.Int("userID", userID),
-		),
-	)
-	defer span.End()
-
-	if err := r.validateMutationOwner(ctx, householdID, input.Transaction.UserID); err != nil {
-		return nil, err
+	lots := make([]ledger.LotInput, 0, len(input.InvestmentLots))
+	for _, lot := range input.InvestmentLots {
+		lots = append(lots, ledgerLotInput(lot))
 	}
-
-	client := ent.FromContext(ctx)
-
-	// Validate we have exactly 2 lots (from and to)
-	if len(input.InvestmentLots) != 2 {
-		return nil, fmt.Errorf("move investment requires exactly 2 investment lots")
-	}
-
-	// Find from lot (negative amount) and to lot (positive amount)
-	var fromLot, toLot *ent.CreateInvestmentLotInput
-	for i := range input.InvestmentLots {
-		lot := input.InvestmentLots[i]
-		if lot.Amount.IsZero() {
-			return nil, fmt.Errorf("investment lot amount cannot be zero")
-		}
-		if lot.Amount.IsNegative() {
-			fromLot = lot
-		} else if lot.Amount.IsPositive() {
-			toLot = lot
-		}
-	}
-
-	// Validate from and to lots
-	if fromLot == nil || toLot == nil || fromLot.InvestmentID == 0 || toLot.InvestmentID == 0 {
-		return nil, fmt.Errorf("invalid investment lots: must have one negative (from) and one positive (to)")
-	}
-
-	// Validate amounts match
-	if !fromLot.Amount.Abs().Equal(toLot.Amount) {
-		return nil, fmt.Errorf("from and to amounts must match")
-	}
-
-	// Get investments and validate they belong to household and have same symbol
-	fromInvestment, err := client.Investment.Get(ctx, fromLot.InvestmentID)
-	if err != nil {
-		return nil, fmt.Errorf("from investment not found: %w", err)
-	}
-
-	toInvestment, err := client.Investment.Get(ctx, toLot.InvestmentID)
-	if err != nil {
-		return nil, fmt.Errorf("to investment not found: %w", err)
-	}
-
-	if fromInvestment.Archived || toInvestment.Archived {
-		return nil, fmt.Errorf("restore the investments before transferring shares")
-	}
-	// Validate both investments belong to household
-	fromAccount, err := fromInvestment.QueryAccount().Only(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to get from account: %w", err)
-	}
-	if fromAccount.HouseholdID != householdID {
-		return nil, fmt.Errorf("from investment does not belong to household")
-	}
-	if fromAccount.Archived {
-		return nil, fmt.Errorf("cannot add transaction to archived account")
-	}
-
-	toAccount, err := toInvestment.QueryAccount().Only(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to get to account: %w", err)
-	}
-	if toAccount.HouseholdID != householdID {
-		return nil, fmt.Errorf("to investment does not belong to household")
-	}
-	if toAccount.Archived {
-		return nil, fmt.Errorf("cannot add transaction to archived account")
-	}
-
-	if fromInvestment.AccountID == toInvestment.AccountID {
-		return nil, fmt.Errorf("choose two different accounts for a share transfer")
-	}
-
-	// Validate same symbol
-	if fromInvestment.Symbol != toInvestment.Symbol {
-		return nil, fmt.Errorf("investments must have the same symbol")
-	}
-
-	// Share transfers carry quantities, not a purchase or sale price.
-	fromLot.Price = decimal.Zero
-	toLot.Price = decimal.Zero
-
-	if fromInvestment.Amount.IsZero() || fromInvestment.Amount.IsNegative() {
-		return nil, fmt.Errorf("insufficient shares in from investment")
-	}
-
-	if fromInvestment.Amount.LessThan(toLot.Amount) {
-		return nil, fmt.Errorf("insufficient shares: have %s, trying to move %s", fromInvestment.Amount.String(), toLot.Amount.String())
-	}
-
-	tagIDs, err := r.resolveTagNames(ctx, input.TagNames)
-	if err != nil {
-		return nil, err
-	}
-
-	// Create transaction
-	txn, err := client.Transaction.Create().
-		AddTagIDs(tagIDs...).
-		SetHouseholdID(householdID).
-		SetInput(*input.Transaction).
-		Save(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create transaction: %w", err)
-	}
-
-	// Create investment lot for outgoing shares (negative)
-	err = client.InvestmentLot.Create().
-		SetHouseholdID(householdID).
-		SetTransactionID(txn.ID).
-		SetInvestmentID(fromInvestment.ID).
-		SetAmount(fromLot.Amount).
-		SetPrice(fromLot.Price).
-		Exec(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create from investment lot: %w", err)
-	}
-
-	// Create investment lot for incoming shares (positive)
-	err = client.InvestmentLot.Create().
-		SetHouseholdID(householdID).
-		SetTransactionID(txn.ID).
-		SetInvestmentID(toInvestment.ID).
-		SetAmount(toLot.Amount).
-		SetPrice(toLot.Price).
-		Exec(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create to investment lot: %w", err)
-	}
-
-	// Create fee entries if any
-	for _, fee := range input.Fees {
-		feeAccount, err := client.Account.Get(ctx, fee.AccountID)
-		if err != nil {
-			return nil, fmt.Errorf("fee account not found: %w", err)
-		}
-		if feeAccount.HouseholdID != householdID {
-			return nil, fmt.Errorf("fee account does not belong to household")
-		}
-		if feeAccount.Archived {
-			return nil, fmt.Errorf("cannot add transaction to archived account")
-		}
-
-		err = client.TransactionEntry.Create().
-			SetHouseholdID(householdID).
-			SetTransactionID(txn.ID).
-			SetAccountID(feeAccount.ID).
-			SetAmount(fee.Amount).
-			Exec(ctx)
-		if err != nil {
-			return nil, fmt.Errorf("failed to create fee entry: %w", err)
-		}
-	}
-
-	// Reload transaction to get updated data
-	txn, err = client.Transaction.Get(ctx, txn.ID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to reload transaction: %w", err)
-	}
-
-	return &ent.TransactionEdge{
-		Node:   txn,
-		Cursor: gqlutil.EncodeCursor(txn.ID),
-	}, nil
+	return transactionEdge(r.ledgerService().MoveInvestment(ctx, r.principalFromCtx(ctx), ledger.MoveInvestmentInput{
+		CreateInput: ledger.CreateInput{
+			Transaction:      ledgerTransactionInput(input.Transaction),
+			TagNames:         input.TagNames,
+			ClientMutationID: input.ClientMutationID,
+		},
+		Lots: lots,
+		Fees: ledgerEntryInputs(input.Fees),
+	}))
 }
 
 // UpdateTransaction is the resolver for the updateTransaction field.
@@ -2498,6 +1843,16 @@ func (r *mutationResolver) Refresh(ctx context.Context) (bool, error) {
 	}
 
 	return true, nil
+}
+
+// CreateAPIToken is the resolver for the createApiToken field.
+func (r *mutationResolver) CreateAPIToken(ctx context.Context, name string, householdID int, scopes []model.APITokenScope, expiresAt *time.Time) (*model.CreateAPITokenPayload, error) {
+	return r.createAPIToken(ctx, name, householdID, scopes, expiresAt)
+}
+
+// RevokeAPIToken is the resolver for the revokeApiToken field.
+func (r *mutationResolver) RevokeAPIToken(ctx context.Context, id int) (bool, error) {
+	return r.revokeAPIToken(ctx, id)
 }
 
 // Mutation returns MutationResolver implementation.

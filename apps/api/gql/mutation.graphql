@@ -80,6 +80,17 @@ type Mutation {
   deleteSnapshot(id: ID!): DeleteSnapshotPayload!
 
   refresh: Boolean!
+
+  """
+  Mint a personal access token for a household the current user belongs
+  to. Cookie-session only. The plaintext token is returned once.
+  """
+  createApiToken(name: String!, householdID: ID!, scopes: [ApiTokenScope!]!, expiresAt: Time): CreateApiTokenPayload!
+  """
+  Revoke one of the current user's API tokens. Cookie-session only.
+  Returns false when no such token exists for the current user.
+  """
+  revokeApiToken(id: ID!): Boolean!
 }
 
 type DeleteHouseholdPayload {
@@ -127,6 +138,8 @@ input CreateInvestmentInputCustom {
 
 # Expense: Money out from account
 input CreateExpenseInputCustom {
+  """Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs."""
+  clientMutationID: String
   merchantID: ID
   merchantName: String
   """Tags to attach, get-or-created by normalized name in the active household."""
@@ -138,6 +151,8 @@ input CreateExpenseInputCustom {
 
 # Income: Money in to account
 input CreateIncomeInputCustom {
+  """Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs."""
+  clientMutationID: String
   """Tags to attach, get-or-created by normalized name in the active household."""
   tagNames: [String!]
   transaction: CreateTransactionInput!
@@ -147,6 +162,8 @@ input CreateIncomeInputCustom {
 
 # Transfer: Between two accounts
 input CreateTransferInputCustom {
+  """Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs."""
+  clientMutationID: String
   """Tags to attach, get-or-created by normalized name in the active household."""
   tagNames: [String!]
   transaction: CreateTransactionInput!
@@ -157,6 +174,8 @@ input CreateTransferInputCustom {
 
 # Buy Investment: Cash -> Shares
 input BuyInvestmentInputCustom {
+  """Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs."""
+  clientMutationID: String
   """Tags to attach, get-or-created by normalized name in the active household."""
   tagNames: [String!]
   transaction: CreateTransactionInput!
@@ -167,6 +186,8 @@ input BuyInvestmentInputCustom {
 
 # Sell Investment: Shares -> Cash
 input SellInvestmentInputCustom {
+  """Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs."""
+  clientMutationID: String
   """Tags to attach, get-or-created by normalized name in the active household."""
   tagNames: [String!]
   transaction: CreateTransactionInput!
@@ -177,6 +198,8 @@ input SellInvestmentInputCustom {
 
 # 6. Move Investment: Shares between investment accounts
 input MoveInvestmentInputCustom {
+  """Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs."""
+  clientMutationID: String
   """Tags to attach, get-or-created by normalized name in the active household."""
   tagNames: [String!]
   transaction: CreateTransactionInput!

@@ -3390,6 +3390,16 @@ func (_q *TransactionQuery) collectField(ctx context.Context, oneNode bool, opCt
 				selectedFields = append(selectedFields, transaction.FieldPending)
 				fieldSeen[transaction.FieldPending] = struct{}{}
 			}
+		case "clientMutationID":
+			if _, ok := fieldSeen[transaction.FieldClientMutationID]; !ok {
+				selectedFields = append(selectedFields, transaction.FieldClientMutationID)
+				fieldSeen[transaction.FieldClientMutationID] = struct{}{}
+			}
+		case "source":
+			if _, ok := fieldSeen[transaction.FieldSource]; !ok {
+				selectedFields = append(selectedFields, transaction.FieldSource)
+				fieldSeen[transaction.FieldSource] = struct{}{}
+			}
 		case "id":
 		case "__typename":
 		default:

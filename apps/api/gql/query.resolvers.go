@@ -16,6 +16,11 @@ import (
 	"go.opentelemetry.io/otel/trace"
 )
 
+// Scopes is the resolver for the scopes field.
+func (r *apiTokenResolver) Scopes(ctx context.Context, obj *ent.ApiToken) ([]model.APITokenScope, error) {
+	return apiTokenScopes(obj), nil
+}
+
 // User is the resolver for the user field.
 func (r *queryResolver) User(ctx context.Context) (*ent.User, error) {
 	userID := contextkeys.GetUserID(ctx)
@@ -61,6 +66,11 @@ func (r *queryResolver) UserHousehold(ctx context.Context) (*ent.UserHousehold, 
 		userhousehold.UserIDEQ(userID),
 		userhousehold.HouseholdIDEQ(householdID),
 	).Only(ctx)
+}
+
+// APITokens is the resolver for the apiTokens field.
+func (r *queryResolver) APITokens(ctx context.Context) ([]*ent.ApiToken, error) {
+	return r.listAPITokens(ctx)
 }
 
 // StockQuote is the resolver for the stockQuote field.
@@ -116,3 +126,8 @@ func (r *queryResolver) CryptoQuote(ctx context.Context, symbol string) (*model.
 		CurrentPrice: cryptoQuote.CurrentPrice.String(),
 	}, nil
 }
+
+// ApiToken returns ApiTokenResolver implementation.
+func (r *Resolver) ApiToken() ApiTokenResolver { return &apiTokenResolver{r} }
+
+type apiTokenResolver struct{ *Resolver }

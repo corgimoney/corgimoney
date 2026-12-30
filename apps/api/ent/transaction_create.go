@@ -137,6 +137,34 @@ func (_c *TransactionCreate) SetNillablePending(v *bool) *TransactionCreate {
 	return _c
 }
 
+// SetClientMutationID sets the "client_mutation_id" field.
+func (_c *TransactionCreate) SetClientMutationID(v string) *TransactionCreate {
+	_c.mutation.SetClientMutationID(v)
+	return _c
+}
+
+// SetNillableClientMutationID sets the "client_mutation_id" field if the given value is not nil.
+func (_c *TransactionCreate) SetNillableClientMutationID(v *string) *TransactionCreate {
+	if v != nil {
+		_c.SetClientMutationID(*v)
+	}
+	return _c
+}
+
+// SetSource sets the "source" field.
+func (_c *TransactionCreate) SetSource(v string) *TransactionCreate {
+	_c.mutation.SetSource(v)
+	return _c
+}
+
+// SetNillableSource sets the "source" field if the given value is not nil.
+func (_c *TransactionCreate) SetNillableSource(v *string) *TransactionCreate {
+	if v != nil {
+		_c.SetSource(*v)
+	}
+	return _c
+}
+
 // SetMerchant sets the "merchant" edge to the Merchant entity.
 func (_c *TransactionCreate) SetMerchant(v *Merchant) *TransactionCreate {
 	return _c.SetMerchantID(v.ID)
@@ -300,6 +328,16 @@ func (_c *TransactionCreate) check() error {
 	if _, ok := _c.mutation.Pending(); !ok {
 		return &ValidationError{Name: "pending", err: errors.New(`ent: missing required field "Transaction.pending"`)}
 	}
+	if v, ok := _c.mutation.ClientMutationID(); ok {
+		if err := transaction.ClientMutationIDValidator(v); err != nil {
+			return &ValidationError{Name: "client_mutation_id", err: fmt.Errorf(`ent: validator failed for field "Transaction.client_mutation_id": %w`, err)}
+		}
+	}
+	if v, ok := _c.mutation.Source(); ok {
+		if err := transaction.SourceValidator(v); err != nil {
+			return &ValidationError{Name: "source", err: fmt.Errorf(`ent: validator failed for field "Transaction.source": %w`, err)}
+		}
+	}
 	if len(_c.mutation.UserIDs()) == 0 {
 		return &ValidationError{Name: "user", err: errors.New(`ent: missing required edge "Transaction.user"`)}
 	}
@@ -359,6 +397,14 @@ func (_c *TransactionCreate) createSpec() (*Transaction, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.Pending(); ok {
 		_spec.SetField(transaction.FieldPending, field.TypeBool, value)
 		_node.Pending = value
+	}
+	if value, ok := _c.mutation.ClientMutationID(); ok {
+		_spec.SetField(transaction.FieldClientMutationID, field.TypeString, value)
+		_node.ClientMutationID = &value
+	}
+	if value, ok := _c.mutation.Source(); ok {
+		_spec.SetField(transaction.FieldSource, field.TypeString, value)
+		_node.Source = &value
 	}
 	if nodes := _c.mutation.MerchantIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
@@ -636,6 +682,42 @@ func (u *TransactionUpsert) UpdatePending() *TransactionUpsert {
 	return u
 }
 
+// SetClientMutationID sets the "client_mutation_id" field.
+func (u *TransactionUpsert) SetClientMutationID(v string) *TransactionUpsert {
+	u.Set(transaction.FieldClientMutationID, v)
+	return u
+}
+
+// UpdateClientMutationID sets the "client_mutation_id" field to the value that was provided on create.
+func (u *TransactionUpsert) UpdateClientMutationID() *TransactionUpsert {
+	u.SetExcluded(transaction.FieldClientMutationID)
+	return u
+}
+
+// ClearClientMutationID clears the value of the "client_mutation_id" field.
+func (u *TransactionUpsert) ClearClientMutationID() *TransactionUpsert {
+	u.SetNull(transaction.FieldClientMutationID)
+	return u
+}
+
+// SetSource sets the "source" field.
+func (u *TransactionUpsert) SetSource(v string) *TransactionUpsert {
+	u.Set(transaction.FieldSource, v)
+	return u
+}
+
+// UpdateSource sets the "source" field to the value that was provided on create.
+func (u *TransactionUpsert) UpdateSource() *TransactionUpsert {
+	u.SetExcluded(transaction.FieldSource)
+	return u
+}
+
+// ClearSource clears the value of the "source" field.
+func (u *TransactionUpsert) ClearSource() *TransactionUpsert {
+	u.SetNull(transaction.FieldSource)
+	return u
+}
+
 // UpdateNewValues updates the mutable fields using the new values that were set on create.
 // Using this option is equivalent to using:
 //
@@ -807,6 +889,48 @@ func (u *TransactionUpsertOne) SetPending(v bool) *TransactionUpsertOne {
 func (u *TransactionUpsertOne) UpdatePending() *TransactionUpsertOne {
 	return u.Update(func(s *TransactionUpsert) {
 		s.UpdatePending()
+	})
+}
+
+// SetClientMutationID sets the "client_mutation_id" field.
+func (u *TransactionUpsertOne) SetClientMutationID(v string) *TransactionUpsertOne {
+	return u.Update(func(s *TransactionUpsert) {
+		s.SetClientMutationID(v)
+	})
+}
+
+// UpdateClientMutationID sets the "client_mutation_id" field to the value that was provided on create.
+func (u *TransactionUpsertOne) UpdateClientMutationID() *TransactionUpsertOne {
+	return u.Update(func(s *TransactionUpsert) {
+		s.UpdateClientMutationID()
+	})
+}
+
+// ClearClientMutationID clears the value of the "client_mutation_id" field.
+func (u *TransactionUpsertOne) ClearClientMutationID() *TransactionUpsertOne {
+	return u.Update(func(s *TransactionUpsert) {
+		s.ClearClientMutationID()
+	})
+}
+
+// SetSource sets the "source" field.
+func (u *TransactionUpsertOne) SetSource(v string) *TransactionUpsertOne {
+	return u.Update(func(s *TransactionUpsert) {
+		s.SetSource(v)
+	})
+}
+
+// UpdateSource sets the "source" field to the value that was provided on create.
+func (u *TransactionUpsertOne) UpdateSource() *TransactionUpsertOne {
+	return u.Update(func(s *TransactionUpsert) {
+		s.UpdateSource()
+	})
+}
+
+// ClearSource clears the value of the "source" field.
+func (u *TransactionUpsertOne) ClearSource() *TransactionUpsertOne {
+	return u.Update(func(s *TransactionUpsert) {
+		s.ClearSource()
 	})
 }
 
@@ -1147,6 +1271,48 @@ func (u *TransactionUpsertBulk) SetPending(v bool) *TransactionUpsertBulk {
 func (u *TransactionUpsertBulk) UpdatePending() *TransactionUpsertBulk {
 	return u.Update(func(s *TransactionUpsert) {
 		s.UpdatePending()
+	})
+}
+
+// SetClientMutationID sets the "client_mutation_id" field.
+func (u *TransactionUpsertBulk) SetClientMutationID(v string) *TransactionUpsertBulk {
+	return u.Update(func(s *TransactionUpsert) {
+		s.SetClientMutationID(v)
+	})
+}
+
+// UpdateClientMutationID sets the "client_mutation_id" field to the value that was provided on create.
+func (u *TransactionUpsertBulk) UpdateClientMutationID() *TransactionUpsertBulk {
+	return u.Update(func(s *TransactionUpsert) {
+		s.UpdateClientMutationID()
+	})
+}
+
+// ClearClientMutationID clears the value of the "client_mutation_id" field.
+func (u *TransactionUpsertBulk) ClearClientMutationID() *TransactionUpsertBulk {
+	return u.Update(func(s *TransactionUpsert) {
+		s.ClearClientMutationID()
+	})
+}
+
+// SetSource sets the "source" field.
+func (u *TransactionUpsertBulk) SetSource(v string) *TransactionUpsertBulk {
+	return u.Update(func(s *TransactionUpsert) {
+		s.SetSource(v)
+	})
+}
+
+// UpdateSource sets the "source" field to the value that was provided on create.
+func (u *TransactionUpsertBulk) UpdateSource() *TransactionUpsertBulk {
+	return u.Update(func(s *TransactionUpsert) {
+		s.UpdateSource()
+	})
+}
+
+// ClearSource clears the value of the "source" field.
+func (u *TransactionUpsertBulk) ClearSource() *TransactionUpsertBulk {
+	return u.Update(func(s *TransactionUpsert) {
+		s.ClearSource()
 	})
 }
 

@@ -55,8 +55,16 @@ func newSessionManager(store scs.Store, secure bool) *scs.SessionManager {
 
 // RequireCSRFHeader rejects state-changing requests that do not carry the
 // custom header our frontend always sends. Safe methods pass through.
+// Bearer-token requests pass through too: CSRF rides the ambient cookie,
+// and Middleware ignores the cookie entirely when an Authorization
+// header is present (an invalid token is a 401 there, never a fallback
+// to the session).
 func RequireCSRFHeader(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") != "" {
+			next.ServeHTTP(w, r)
+			return
+		}
 		switch r.Method {
 		case http.MethodGet, http.MethodHead, http.MethodOptions:
 		default:

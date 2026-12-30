@@ -6,128 +6,53 @@ import (
 	"sort"
 	"strings"
 	"time"
-	"unicode/utf8"
 
 	"corgimoney.com/ent"
 	"corgimoney.com/ent/merchant"
-	"corgimoney.com/ent/transaction"
 	"corgimoney.com/ent/transactioncategory"
 	"corgimoney.com/gql/model"
 	"corgimoney.com/internal/contextkeys"
+	"corgimoney.com/internal/ledger"
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
 	"github.com/shopspring/decimal"
-	"golang.org/x/text/cases"
 	"golang.org/x/text/unicode/norm"
 )
 
-// foldedNameKey is the shared household-uniqueness key for merchant and
-// tag names: NFKC-normalized display name, case-folded. Callers apply
-// their own display cleanup and length rules before folding.
+// Merchant name normalization and get-or-create live in
+// internal/ledger; these wrappers keep the resolver call sites (and
+// prepareMerchantUpdate below) unchanged.
 func foldedNameKey(display string) string {
-	return cases.Fold().String(display)
+	return ledger.FoldedNameKey(display)
 }
 
 func merchantNameKey(name string) (string, string, error) {
-	name = strings.Join(strings.Fields(norm.NFKC.String(name)), " ")
-	key := foldedNameKey(name)
-	if name == "" || utf8.RuneCountInString(name) > 120 || len(key) > 512 {
-		return "", "", fmt.Errorf("merchant name must contain 1–120 characters")
-	}
-	return name, key, nil
+	return ledger.MerchantNameKey(name)
+}
+
+func merchantIconDomain(value string) (string, error) {
+	return ledger.MerchantIconDomain(value)
 }
 
 func (r *mutationResolver) createMerchant(ctx context.Context, name string, icon *string) (*ent.Merchant, error) {
-	c := ent.FromContext(ctx)
-	if err := lockReviewState(ctx, c); err != nil {
-		return nil, err
-	}
-	display, key, err := merchantNameKey(name)
-	if err != nil {
-		return nil, err
-	}
-	if icon != nil {
-		normalized, err := merchantIconDomain(*icon)
-		if err != nil {
-			return nil, err
-		}
-		icon = &normalized
-	}
-	existing, err := c.Merchant.Query().Where(merchant.NameKeyEQ(key)).Only(ctx)
-	if err == nil {
-		if icon != nil && (existing.Icon == nil || *existing.Icon != *icon) {
-			return nil, fmt.Errorf("a merchant with this name already exists; edit its logo instead")
-		}
-		return existing, nil
-	}
-	if !ent.IsNotFound(err) {
-		return nil, err
-	}
-	return c.Merchant.Create().SetHouseholdID(contextkeys.GetHouseholdID(ctx)).SetName(display).SetNameKey(key).SetNillableIcon(icon).Save(ctx)
+	return r.ledgerService().CreateMerchant(ctx, r.principalFromCtx(ctx), name, icon)
 }
+
 func (r *mutationResolver) updateMerchant(ctx context.Context, id int, name, icon *string, clearIcon *bool) (*ent.Merchant, error) {
-	c := ent.FromContext(ctx)
-	if err := lockReviewState(ctx, c); err != nil {
-		return nil, err
-	}
-	if _, err := c.Merchant.Get(ctx, id); err != nil {
-		return nil, err
-	}
-	b := c.Merchant.UpdateOneID(id)
-	if name != nil {
-		display, key, err := merchantNameKey(*name)
-		if err != nil {
-			return nil, err
-		}
-		exists, err := c.Merchant.Query().Where(merchant.NameKeyEQ(key), merchant.IDNEQ(id)).Exist(ctx)
-		if err != nil {
-			return nil, err
-		}
-		if exists {
-			return nil, fmt.Errorf("a merchant with this name already exists; merge them instead")
-		}
-		b.SetName(display).SetNameKey(key)
-	}
-	if icon != nil {
-		if clearIcon != nil && *clearIcon {
-			return nil, fmt.Errorf("choose a logo or remove it, not both")
-		}
-		normalized, err := merchantIconDomain(*icon)
-		if err != nil {
-			return nil, err
-		}
-		icon = &normalized
-		b.SetIcon(*icon)
-	}
-	if clearIcon != nil && *clearIcon {
-		b.ClearIcon()
-	}
-	return b.Save(ctx)
+	return r.ledgerService().UpdateMerchant(ctx, r.principalFromCtx(ctx), id, name, icon, clearIcon)
 }
+
 func (r *mutationResolver) mergeMerchant(ctx context.Context, sourceID, targetID int) (*model.MergeMerchantPayload, error) {
-	if sourceID == targetID {
-		return nil, fmt.Errorf("choose a different destination merchant")
-	}
-	c := ent.FromContext(ctx)
-	if err := lockReviewState(ctx, c); err != nil {
-		return nil, err
-	}
-	if _, err := c.Merchant.Get(ctx, sourceID); err != nil {
-		return nil, err
-	}
-	target, err := c.Merchant.Get(ctx, targetID)
+	target, count, err := r.ledgerService().MergeMerchant(ctx, r.principalFromCtx(ctx), sourceID, targetID)
 	if err != nil {
-		return nil, err
-	}
-	count, err := c.Transaction.Update().Where(transaction.MerchantIDEQ(sourceID)).SetMerchantID(targetID).Save(ctx)
-	if err != nil {
-		return nil, err
-	}
-	if err := c.Merchant.DeleteOneID(sourceID).Exec(ctx); err != nil {
 		return nil, err
 	}
 	return &model.MergeMerchantPayload{DeletedMerchantID: sourceID, TargetMerchant: target, ReassignedCount: count}, nil
 }
+
+// expenseMerchant resolves the merchant for prepareMerchantUpdate; the
+// create-expense path uses the ledger's copy directly. The client
+// argument is retained for call-site compatibility.
 func (r *mutationResolver) expenseMerchant(ctx context.Context, c *ent.Client, categoryID int, id *int, name *string) (*int, error) {
 	if id != nil && name != nil {
 		return nil, fmt.Errorf("choose an existing merchant or enter a name, not both")
@@ -158,6 +83,7 @@ func (r *mutationResolver) expenseMerchant(ctx context.Context, c *ent.Client, c
 	}
 	return &m.ID, nil
 }
+
 func (r *mutationResolver) prepareMerchantUpdate(ctx context.Context, c *ent.Client, id int, input *ent.UpdateTransactionInput, name *string) error {
 	if input.ClearMerchant && (input.MerchantID != nil || name != nil) {
 		return fmt.Errorf("choose a merchant or remove it, not both")
@@ -384,32 +310,4 @@ func (r *Resolver) searchMerchants(ctx context.Context, hhID int, query string, 
 		s.OrderExpr(sql.Expr(fmt.Sprintf("(SELECT MAX(t.datetime) FROM transactions t WHERE t.merchant_id = %s) DESC NULLS LAST", s.C("id"))))
 		s.OrderBy(s.C("name_key"))
 	}).Limit(limit).All(ctx)
-}
-
-// Merchant icons follow Account.icon: a Logo.dev domain, never an uploaded file
-// reference or arbitrary URL. Keep the stored identity independent of CDN URLs.
-func merchantIconDomain(value string) (string, error) {
-	value = strings.ToLower(strings.TrimSpace(value))
-	invalid := func() (string, error) { return "", fmt.Errorf("enter a website domain such as example.com") }
-	if len(value) > 253 || !strings.Contains(value, ".") {
-		return invalid()
-	}
-	labels := strings.Split(value, ".")
-	for _, label := range labels {
-		if len(label) == 0 || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {
-			return invalid()
-		}
-		for _, r := range label {
-			switch {
-			case r >= 'a' && r <= 'z', r >= '0' && r <= '9', r == '-':
-			default:
-				return invalid()
-			}
-		}
-	}
-	// A DNS suffix starts with a letter; numeric IP addresses are not logo domains.
-	if labels[len(labels)-1][0] < 'a' || labels[len(labels)-1][0] > 'z' {
-		return invalid()
-	}
-	return value, nil
 }

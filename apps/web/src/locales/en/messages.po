@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#. placeholder {0}: revokeTarget.name
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "\"{0}\" will stop working immediately. Anything using it will lose access to this household."
+msgstr "\"{0}\" will stop working immediately. Anything using it will lose access to this household."
+
 #. placeholder {0}: transactions.length
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-table.tsx
 msgid "{0, plural, one {# transaction loaded} other {# transactions loaded}}"
@@ -133,12 +138,17 @@ msgid "1 month"
 msgstr "1 month"
 
 #: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart.tsx
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
 msgid "1 year"
 msgstr "1 year"
 
 #: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart.tsx
 msgid "3 months"
 msgstr "3 months"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "30 days"
+msgstr "30 days"
 
 #: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart.tsx
 msgid "6 months"
@@ -147,6 +157,10 @@ msgstr "6 months"
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 msgid "7 8 9 on the top row of the transaction number pad. Saved automatically on this device."
 msgstr "7 8 9 on the top row of the transaction number pad. Saved automatically on this device."
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "90 days"
+msgstr "90 days"
 
 #: src/routes/login.index.tsx
 msgid "A clearer view of your money starts here."
@@ -171,6 +185,10 @@ msgstr "A recognizable name and logo make your account easy to find."
 #: src/components/review-journal.tsx
 msgid "A record of what you reviewed, and what was happening in your life."
 msgstr "A record of what you reviewed, and what was happening in your life."
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Access"
+msgstr "Access"
 
 #: src/components/transaction-power-search.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
@@ -408,6 +426,19 @@ msgstr "Amounts use the exchange rates saved with this review."
 msgid "An unexpected error occurred. Please try again."
 msgstr "An unexpected error occurred. Please try again."
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "API token"
+msgstr "API token"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "API token revoked."
+msgstr "API token revoked."
+
+#: src/constant.ts
+#: src/routes/_user/household/$householdId/settings/route.tsx
+msgid "API tokens"
+msgstr "API tokens"
+
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 msgid "Appearance"
 msgstr "Appearance"
@@ -555,6 +586,7 @@ msgstr "Calculator"
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-editor.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merge-merchant.tsx
 #: src/routes/_user/household/$householdId/settings/-components/add-member-dialog.tsx
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 #: src/routes/_user/household/$householdId/settings/-components/members-settings.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/edit-subscription.tsx
@@ -784,6 +816,14 @@ msgstr "contains"
 msgid "Continue with Google"
 msgstr "Continue with Google"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Copy this token now and store it somewhere safe. It is shown only once and cannot be recovered later."
+msgstr "Copy this token now and store it somewhere safe. It is shown only once and cannot be recovered later."
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Copy token"
+msgstr "Copy token"
+
 #: src/routes/_user/household/$householdId/subscriptions/-components/subscriptions-panel.tsx
 msgid "Cost (High to Low)"
 msgstr "Cost (High to Low)"
@@ -805,6 +845,14 @@ msgstr "Cost per payment"
 #: src/routes/_user/household/$householdId/tags/-components/tag-editor.tsx
 msgid "Could not add this tag. It may already exist."
 msgstr "Could not add this tag. It may already exist."
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Could not copy the token. Copy it manually instead."
+msgstr "Could not copy the token. Copy it manually instead."
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Could not create the API token. Please try again."
+msgstr "Could not create the API token. Please try again."
 
 #: src/components/transaction-composer/delete-confirmation.tsx
 msgid "Could not delete this transaction. Please try again."
@@ -838,6 +886,10 @@ msgstr "Could not load transaction"
 msgid "Could not merge these merchants. Please try again."
 msgstr "Could not merge these merchants. Please try again."
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Could not revoke the API token. Please try again."
+msgstr "Could not revoke the API token. Please try again."
+
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-editor.tsx
 msgid "Could not save this merchant. Check the name and website domain, then try again."
 msgstr "Could not save this merchant. Check the name and website domain, then try again."
@@ -870,9 +922,17 @@ msgstr "Count"
 msgid "Create"
 msgstr "Create"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Create a token to let an agent or script access this household."
+msgstr "Create a token to let an agent or script access this household."
+
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 msgid "Create account"
 msgstr "Create account"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Create API token"
+msgstr "Create API token"
 
 #: src/routes/_user/household/new.tsx
 msgid "Create demo"
@@ -886,14 +946,24 @@ msgstr "Create Household"
 msgid "Create snapshot"
 msgstr "Create snapshot"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Create token"
+msgstr "Create token"
+
 #: src/routes/_user/household/new.tsx
 msgid "Create Your Household"
 msgstr "Create Your Household"
+
+#. placeholder {0}: formatDate(token.createTime)
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Created {0}"
+msgstr "Created {0}"
 
 #: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
 #: src/routes/_user/household/new.tsx
 msgid "Creating..."
@@ -1099,12 +1169,17 @@ msgid "does not contain"
 msgstr "does not contain"
 
 #: src/components/transaction-composer/composer.tsx
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
 msgid "Done"
 msgstr "Done"
 
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
 msgid "e.g. BTC-CAD"
 msgstr "e.g. BTC-CAD"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "e.g. Claude"
+msgstr "e.g. Claude"
 
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
 msgid "e.g. iShares Core Equity ETF Portfolio"
@@ -1296,6 +1371,15 @@ msgstr "Expenses"
 msgid "Expenses without a merchant. Open a transaction to assign one."
 msgstr "Expenses without a merchant. Open a transaction to assign one."
 
+#. placeholder {0}: formatDate(token.expiresAt)
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Expires {0}"
+msgstr "Expires {0}"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Expiry"
+msgstr "Expiry"
+
 #: src/routes/_user/household/$householdId/-components/snapshot-dialog.tsx
 msgid "Failed to save snapshot: {error}"
 msgstr "Failed to save snapshot: {error}"
@@ -1363,6 +1447,10 @@ msgstr "General"
 #: src/routes/_user/household/$householdId/settings/route.tsx
 msgid "General settings"
 msgstr "General settings"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Give the token a name."
+msgstr "Give the token a name."
 
 #: src/components/generic-error.tsx
 #: src/components/not-found-error.tsx
@@ -1669,6 +1757,15 @@ msgstr "Largest first"
 msgid "Last confirmed average"
 msgstr "Last confirmed average"
 
+#. placeholder {0}: formatDate(token.lastUsedAt)
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Last used {0}"
+msgstr "Last used {0}"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Last used: Never"
+msgstr "Last used: Never"
+
 #: src/components/date-period-filter.tsx
 msgid "Last week"
 msgstr "Last week"
@@ -1944,6 +2041,7 @@ msgstr "My Household"
 #: src/routes/_user/household/$householdId/categories/-components/edit-category.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/edit-subscription.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
@@ -1974,6 +2072,7 @@ msgid "Net Worth"
 msgstr "Net Worth"
 
 #: src/lib/time.ts
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
 msgid "Never"
 msgstr "Never"
 
@@ -2051,6 +2150,10 @@ msgstr "No accounts found"
 msgid "No activity yet"
 msgstr "No activity yet"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "No API tokens yet"
+msgstr "No API tokens yet"
+
 #: src/routes/_user/household/$householdId/settings/-components/account-settings.tsx
 msgid "No archived accounts"
 msgstr "No archived accounts"
@@ -2066,6 +2169,10 @@ msgstr "No currency found."
 #: src/routes/_user/household/$householdId/route.tsx
 msgid "No data was refreshed"
 msgstr "No data was refreshed"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "No expiry"
+msgstr "No expiry"
 
 #: src/routes/_user/household/$householdId/accounts/-components/account-ledger-row.tsx
 msgid "No holdings"
@@ -2261,6 +2368,10 @@ msgstr "per share"
 msgid "Permanently remove this household and all its data."
 msgstr "Permanently remove this household and all its data."
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Personal access tokens let agents, scripts, and other tools access this household through the API and the MCP endpoint at /api/mcp. Each token is tied to you and this household, so treat it like a password."
+msgstr "Personal access tokens let agents, scripts, and other tools access this household through the API and the MCP endpoint at /api/mcp. Each token is tied to you and this household, so treat it like a password."
+
 #: src/routes/login.index.tsx
 msgid "Personal finances. Shared perspective."
 msgstr "Personal finances. Shared perspective."
@@ -2410,9 +2521,21 @@ msgstr "Rank merchants by"
 msgid "Rank tags by"
 msgstr "Rank tags by"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Read"
+msgstr "Read"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Read + write"
+msgstr "Read + write"
+
 #: src/components/review-journal.tsx
 msgid "Read entry"
 msgstr "Read entry"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Read only"
+msgstr "Read only"
 
 #: src/constant.ts
 msgid "Real estate or other valuable property"
@@ -2513,6 +2636,27 @@ msgstr "Review latest holding"
 #: src/routes/_user/household/$householdId/-components/snapshot-dialog.tsx
 msgid "Review your net worth"
 msgstr "Review your net worth"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Revoke"
+msgstr "Revoke"
+
+#. placeholder {0}: token.name
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Revoke {0}"
+msgstr "Revoke {0}"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Revoke API token?"
+msgstr "Revoke API token?"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Revoke token"
+msgstr "Revoke token"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Revoking..."
+msgstr "Revoking..."
 
 #: src/routes/_user/household/$householdId/settings/-components/add-member-dialog.tsx
 msgid "Role"
@@ -2943,6 +3087,10 @@ msgstr "Tags: {0}"
 msgid "Tags: {joined}"
 msgstr "Tags: {joined}"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "That token no longer exists."
+msgstr "That token no longer exists."
+
 #: src/routes/_user/household/$householdId/settings/-components/add-member-dialog.tsx
 msgid "That user is already a household member."
 msgstr "That user is already a household member."
@@ -3057,6 +3205,14 @@ msgstr "today"
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-table.tsx
 msgid "Today"
 msgstr "Today"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Token copied."
+msgstr "Token copied."
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Token names can be at most 80 characters."
+msgstr "Token names can be at most 80 characters."
 
 #: src/lib/date-range.ts
 msgid "tomorrow"
@@ -3330,6 +3486,10 @@ msgstr "Welcome to {name}! Your household is ready."
 msgid "What happened today? Money decisions, milestones, or anything you want to remember."
 msgstr "What happened today? Money decisions, milestones, or anything you want to remember."
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Write"
+msgstr "Write"
+
 #: src/components/date-period-filter.tsx
 #: src/hooks/use-finance-label.ts
 msgid "Year"
@@ -3386,6 +3546,10 @@ msgstr "Your journal (optional)"
 #: src/routes/login.index.tsx
 msgid "Your money,<0/>made clearer."
 msgstr "Your money,<0/>made clearer."
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Your new API token"
+msgstr "Your new API token"
 
 #: src/routes/login.index.tsx
 msgid "YOUR NEXT CHAPTER"

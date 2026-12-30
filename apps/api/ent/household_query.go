@@ -10,6 +10,7 @@ import (
 	"math"
 
 	"corgimoney.com/ent/account"
+	"corgimoney.com/ent/apitoken"
 	"corgimoney.com/ent/household"
 	"corgimoney.com/ent/householdcurrency"
 	"corgimoney.com/ent/householdrate"
@@ -42,6 +43,7 @@ type HouseholdQuery struct {
 	order                           []household.OrderOption
 	inters                          []Interceptor
 	predicates                      []predicate.Household
+	withAPITokens                   *ApiTokenQuery
 	withMerchants                   *MerchantQuery
 	withTags                        *TagQuery
 	withSnapshotAccounts            *SnapshotAccountQuery
@@ -62,6 +64,7 @@ type HouseholdQuery struct {
 	withUserHouseholds              *UserHouseholdQuery
 	loadTotal                       []func(context.Context, []*Household) error
 	modifiers                       []func(*sql.Selector)
+	withNamedAPITokens              map[string]*ApiTokenQuery
 	withNamedMerchants              map[string]*MerchantQuery
 	withNamedTags                   map[string]*TagQuery
 	withNamedSnapshotAccounts       map[string]*SnapshotAccountQuery
@@ -114,6 +117,28 @@ func (_q *HouseholdQuery) Unique(unique bool) *HouseholdQuery {
 func (_q *HouseholdQuery) Order(o ...household.OrderOption) *HouseholdQuery {
 	_q.order = append(_q.order, o...)
 	return _q
+}
+
+// QueryAPITokens chains the current query on the "api_tokens" edge.
+func (_q *HouseholdQuery) QueryAPITokens() *ApiTokenQuery {
+	query := (&ApiTokenClient{config: _q.config}).Query()
+	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
+		if err := _q.prepareQuery(ctx); err != nil {
+			return nil, err
+		}
+		selector := _q.sqlQuery(ctx)
+		if err := selector.Err(); err != nil {
+			return nil, err
+		}
+		step := sqlgraph.NewStep(
+			sqlgraph.From(household.Table, household.FieldID, selector),
+			sqlgraph.To(apitoken.Table, apitoken.FieldID),
+			sqlgraph.Edge(sqlgraph.O2M, false, household.APITokensTable, household.APITokensColumn),
+		)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
+		return fromU, nil
+	}
+	return query
 }
 
 // QueryMerchants chains the current query on the "merchants" edge.
@@ -704,6 +729,7 @@ func (_q *HouseholdQuery) Clone() *HouseholdQuery {
 		order:                      append([]household.OrderOption{}, _q.order...),
 		inters:                     append([]Interceptor{}, _q.inters...),
 		predicates:                 append([]predicate.Household{}, _q.predicates...),
+		withAPITokens:              _q.withAPITokens.Clone(),
 		withMerchants:              _q.withMerchants.Clone(),
 		withTags:                   _q.withTags.Clone(),
 		withSnapshotAccounts:       _q.withSnapshotAccounts.Clone(),
@@ -727,6 +753,17 @@ func (_q *HouseholdQuery) Clone() *HouseholdQuery {
 		path:      _q.path,
 		modifiers: append([]func(*sql.Selector){}, _q.modifiers...),
 	}
+}
+
+// WithAPITokens tells the query-builder to eager-load the nodes that are connected to
+// the "api_tokens" edge. The optional arguments are used to configure the query builder of the edge.
+func (_q *HouseholdQuery) WithAPITokens(opts ...func(*ApiTokenQuery)) *HouseholdQuery {
+	query := (&ApiTokenClient{config: _q.config}).Query()
+	for _, opt := range opts {
+		opt(query)
+	}
+	_q.withAPITokens = query
+	return _q
 }
 
 // WithMerchants tells the query-builder to eager-load the nodes that are connected to
@@ -1011,7 +1048,8 @@ func (_q *HouseholdQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Ho
 	var (
 		nodes       = []*Household{}
 		_spec       = _q.querySpec()
-		loadedTypes = [18]bool{
+		loadedTypes = [19]bool{
+			_q.withAPITokens != nil,
 			_q.withMerchants != nil,
 			_q.withTags != nil,
 			_q.withSnapshotAccounts != nil,
@@ -1052,6 +1090,13 @@ func (_q *HouseholdQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Ho
 	}
 	if len(nodes) == 0 {
 		return nodes, nil
+	}
+	if query := _q.withAPITokens; query != nil {
+		if err := _q.loadAPITokens(ctx, query, nodes,
+			func(n *Household) { n.Edges.APITokens = []*ApiToken{} },
+			func(n *Household, e *ApiToken) { n.Edges.APITokens = append(n.Edges.APITokens, e) }); err != nil {
+			return nil, err
+		}
 	}
 	if query := _q.withMerchants; query != nil {
 		if err := _q.loadMerchants(ctx, query, nodes,
@@ -1189,6 +1234,13 @@ func (_q *HouseholdQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Ho
 			return nil, err
 		}
 	}
+	for name, query := range _q.withNamedAPITokens {
+		if err := _q.loadAPITokens(ctx, query, nodes,
+			func(n *Household) { n.appendNamedAPITokens(name) },
+			func(n *Household, e *ApiToken) { n.appendNamedAPITokens(name, e) }); err != nil {
+			return nil, err
+		}
+	}
 	for name, query := range _q.withNamedMerchants {
 		if err := _q.loadMerchants(ctx, query, nodes,
 			func(n *Household) { n.appendNamedMerchants(name) },
@@ -1323,6 +1375,36 @@ func (_q *HouseholdQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Ho
 	return nodes, nil
 }
 
+func (_q *HouseholdQuery) loadAPITokens(ctx context.Context, query *ApiTokenQuery, nodes []*Household, init func(*Household), assign func(*Household, *ApiToken)) error {
+	fks := make([]driver.Value, 0, len(nodes))
+	nodeids := make(map[int]*Household)
+	for i := range nodes {
+		fks = append(fks, nodes[i].ID)
+		nodeids[nodes[i].ID] = nodes[i]
+		if init != nil {
+			init(nodes[i])
+		}
+	}
+	if len(query.ctx.Fields) > 0 {
+		query.ctx.AppendFieldOnce(apitoken.FieldHouseholdID)
+	}
+	query.Where(predicate.ApiToken(func(s *sql.Selector) {
+		s.Where(sql.InValues(s.C(household.APITokensColumn), fks...))
+	}))
+	neighbors, err := query.All(ctx)
+	if err != nil {
+		return err
+	}
+	for _, n := range neighbors {
+		fk := n.HouseholdID
+		node, ok := nodeids[fk]
+		if !ok {
+			return fmt.Errorf(`unexpected referenced foreign-key "household_id" returned %v for node %v`, fk, n.ID)
+		}
+		assign(node, n)
+	}
+	return nil
+}
 func (_q *HouseholdQuery) loadMerchants(ctx context.Context, query *MerchantQuery, nodes []*Household, init func(*Household), assign func(*Household, *Merchant)) error {
 	fks := make([]driver.Value, 0, len(nodes))
 	nodeids := make(map[int]*Household)
@@ -1986,6 +2068,20 @@ func (_q *HouseholdQuery) sqlQuery(ctx context.Context) *sql.Selector {
 func (_q *HouseholdQuery) Modify(modifiers ...func(s *sql.Selector)) *HouseholdSelect {
 	_q.modifiers = append(_q.modifiers, modifiers...)
 	return _q.Select()
+}
+
+// WithNamedAPITokens tells the query-builder to eager-load the nodes that are connected to the "api_tokens"
+// edge with the given name. The optional arguments are used to configure the query builder of the edge.
+func (_q *HouseholdQuery) WithNamedAPITokens(name string, opts ...func(*ApiTokenQuery)) *HouseholdQuery {
+	query := (&ApiTokenClient{config: _q.config}).Query()
+	for _, opt := range opts {
+		opt(query)
+	}
+	if _q.withNamedAPITokens == nil {
+		_q.withNamedAPITokens = make(map[string]*ApiTokenQuery)
+	}
+	_q.withNamedAPITokens[name] = query
+	return _q
 }
 
 // WithNamedMerchants tells the query-builder to eager-load the nodes that are connected to the "merchants"

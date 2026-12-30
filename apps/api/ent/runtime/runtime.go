@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"corgimoney.com/ent/account"
+	"corgimoney.com/ent/apitoken"
 	"corgimoney.com/ent/household"
 	"corgimoney.com/ent/householdcurrency"
 	"corgimoney.com/ent/householdrate"
@@ -85,6 +86,82 @@ func init() {
 	accountDescArchived := accountFields[8].Descriptor()
 	// account.DefaultArchived holds the default value on creation for the archived field.
 	account.DefaultArchived = accountDescArchived.Default.(bool)
+	apitokenMixin := schema.ApiToken{}.Mixin()
+	apitoken.Policy = privacy.NewPolicies(schema.ApiToken{})
+	apitoken.Hooks[0] = func(next ent.Mutator) ent.Mutator {
+		return ent.MutateFunc(func(ctx context.Context, m ent.Mutation) (ent.Value, error) {
+			if err := apitoken.Policy.EvalMutation(ctx, m); err != nil {
+				return nil, err
+			}
+			return next.Mutate(ctx, m)
+		})
+	}
+	apitokenMixinFields0 := apitokenMixin[0].Fields()
+	_ = apitokenMixinFields0
+	apitokenFields := schema.ApiToken{}.Fields()
+	_ = apitokenFields
+	// apitokenDescCreateTime is the schema descriptor for create_time field.
+	apitokenDescCreateTime := apitokenMixinFields0[0].Descriptor()
+	// apitoken.DefaultCreateTime holds the default value on creation for the create_time field.
+	apitoken.DefaultCreateTime = apitokenDescCreateTime.Default.(func() time.Time)
+	// apitokenDescUpdateTime is the schema descriptor for update_time field.
+	apitokenDescUpdateTime := apitokenMixinFields0[1].Descriptor()
+	// apitoken.DefaultUpdateTime holds the default value on creation for the update_time field.
+	apitoken.DefaultUpdateTime = apitokenDescUpdateTime.Default.(func() time.Time)
+	// apitoken.UpdateDefaultUpdateTime holds the default value on update for the update_time field.
+	apitoken.UpdateDefaultUpdateTime = apitokenDescUpdateTime.UpdateDefault.(func() time.Time)
+	// apitokenDescName is the schema descriptor for name field.
+	apitokenDescName := apitokenFields[0].Descriptor()
+	// apitoken.NameValidator is a validator for the "name" field. It is called by the builders before save.
+	apitoken.NameValidator = func() func(string) error {
+		validators := apitokenDescName.Validators
+		fns := [...]func(string) error{
+			validators[0].(func(string) error),
+			validators[1].(func(string) error),
+		}
+		return func(name string) error {
+			for _, fn := range fns {
+				if err := fn(name); err != nil {
+					return err
+				}
+			}
+			return nil
+		}
+	}()
+	// apitokenDescTokenHash is the schema descriptor for token_hash field.
+	apitokenDescTokenHash := apitokenFields[1].Descriptor()
+	// apitoken.TokenHashValidator is a validator for the "token_hash" field. It is called by the builders before save.
+	apitoken.TokenHashValidator = func() func(string) error {
+		validators := apitokenDescTokenHash.Validators
+		fns := [...]func(string) error{
+			validators[0].(func(string) error),
+			validators[1].(func(string) error),
+		}
+		return func(token_hash string) error {
+			for _, fn := range fns {
+				if err := fn(token_hash); err != nil {
+					return err
+				}
+			}
+			return nil
+		}
+	}()
+	// apitokenDescCanRead is the schema descriptor for can_read field.
+	apitokenDescCanRead := apitokenFields[2].Descriptor()
+	// apitoken.DefaultCanRead holds the default value on creation for the can_read field.
+	apitoken.DefaultCanRead = apitokenDescCanRead.Default.(bool)
+	// apitokenDescCanWrite is the schema descriptor for can_write field.
+	apitokenDescCanWrite := apitokenFields[3].Descriptor()
+	// apitoken.DefaultCanWrite holds the default value on creation for the can_write field.
+	apitoken.DefaultCanWrite = apitokenDescCanWrite.Default.(bool)
+	// apitokenDescUserID is the schema descriptor for user_id field.
+	apitokenDescUserID := apitokenFields[6].Descriptor()
+	// apitoken.UserIDValidator is a validator for the "user_id" field. It is called by the builders before save.
+	apitoken.UserIDValidator = apitokenDescUserID.Validators[0].(func(int) error)
+	// apitokenDescHouseholdID is the schema descriptor for household_id field.
+	apitokenDescHouseholdID := apitokenFields[7].Descriptor()
+	// apitoken.HouseholdIDValidator is a validator for the "household_id" field. It is called by the builders before save.
+	apitoken.HouseholdIDValidator = apitokenDescHouseholdID.Validators[0].(func(int) error)
 	householdMixin := schema.Household{}.Mixin()
 	household.Policy = privacy.NewPolicies(schema.Household{})
 	household.Hooks[0] = func(next ent.Mutator) ent.Mutator {
@@ -619,6 +696,14 @@ func init() {
 	transactionDescPending := transactionFields[6].Descriptor()
 	// transaction.DefaultPending holds the default value on creation for the pending field.
 	transaction.DefaultPending = transactionDescPending.Default.(bool)
+	// transactionDescClientMutationID is the schema descriptor for client_mutation_id field.
+	transactionDescClientMutationID := transactionFields[7].Descriptor()
+	// transaction.ClientMutationIDValidator is a validator for the "client_mutation_id" field. It is called by the builders before save.
+	transaction.ClientMutationIDValidator = transactionDescClientMutationID.Validators[0].(func(string) error)
+	// transactionDescSource is the schema descriptor for source field.
+	transactionDescSource := transactionFields[8].Descriptor()
+	// transaction.SourceValidator is a validator for the "source" field. It is called by the builders before save.
+	transaction.SourceValidator = transactionDescSource.Validators[0].(func(string) error)
 	transactioncategoryMixin := schema.TransactionCategory{}.Mixin()
 	transactioncategory.Policy = privacy.NewPolicies(transactioncategoryMixin[1], schema.TransactionCategory{})
 	transactioncategory.Hooks[0] = func(next ent.Mutator) ent.Mutator {

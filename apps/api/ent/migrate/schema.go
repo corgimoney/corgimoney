@@ -58,6 +58,47 @@ var (
 			},
 		},
 	}
+	// APITokensColumns holds the columns for the "api_tokens" table.
+	APITokensColumns = []*schema.Column{
+		{Name: "id", Type: field.TypeInt, Increment: true},
+		{Name: "create_time", Type: field.TypeTime},
+		{Name: "update_time", Type: field.TypeTime},
+		{Name: "name", Type: field.TypeString, Size: 80, SchemaType: map[string]string{"postgres": "varchar(80)"}},
+		{Name: "token_hash", Type: field.TypeString, Unique: true, Size: 64, SchemaType: map[string]string{"postgres": "varchar(64)"}},
+		{Name: "can_read", Type: field.TypeBool, Default: false},
+		{Name: "can_write", Type: field.TypeBool, Default: false},
+		{Name: "expires_at", Type: field.TypeTime, Nullable: true},
+		{Name: "last_used_at", Type: field.TypeTime, Nullable: true},
+		{Name: "household_id", Type: field.TypeInt},
+		{Name: "user_id", Type: field.TypeInt},
+	}
+	// APITokensTable holds the schema information for the "api_tokens" table.
+	APITokensTable = &schema.Table{
+		Name:       "api_tokens",
+		Columns:    APITokensColumns,
+		PrimaryKey: []*schema.Column{APITokensColumns[0]},
+		ForeignKeys: []*schema.ForeignKey{
+			{
+				Symbol:     "api_tokens_households_api_tokens",
+				Columns:    []*schema.Column{APITokensColumns[9]},
+				RefColumns: []*schema.Column{HouseholdsColumns[0]},
+				OnDelete:   schema.Cascade,
+			},
+			{
+				Symbol:     "api_tokens_users_api_tokens",
+				Columns:    []*schema.Column{APITokensColumns[10]},
+				RefColumns: []*schema.Column{UsersColumns[0]},
+				OnDelete:   schema.Cascade,
+			},
+		},
+		Indexes: []*schema.Index{
+			{
+				Name:    "apitoken_user_id_household_id",
+				Unique:  false,
+				Columns: []*schema.Column{APITokensColumns[10], APITokensColumns[9]},
+			},
+		},
+	}
 	// HouseholdsColumns holds the columns for the "households" table.
 	HouseholdsColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeInt, Increment: true},
@@ -611,6 +652,8 @@ var (
 		{Name: "datetime", Type: field.TypeTime},
 		{Name: "exclude_from_reports", Type: field.TypeBool, Default: false},
 		{Name: "pending", Type: field.TypeBool, Default: false},
+		{Name: "client_mutation_id", Type: field.TypeString, Nullable: true, Size: 128},
+		{Name: "source", Type: field.TypeString, Nullable: true, Size: 80},
 		{Name: "household_id", Type: field.TypeInt},
 		{Name: "merchant_id", Type: field.TypeInt, Nullable: true},
 		{Name: "category_id", Type: field.TypeInt},
@@ -624,25 +667,25 @@ var (
 		ForeignKeys: []*schema.ForeignKey{
 			{
 				Symbol:     "transactions_households_transactions",
-				Columns:    []*schema.Column{TransactionsColumns[7]},
+				Columns:    []*schema.Column{TransactionsColumns[9]},
 				RefColumns: []*schema.Column{HouseholdsColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
 			{
 				Symbol:     "transactions_merchants_transactions",
-				Columns:    []*schema.Column{TransactionsColumns[8]},
+				Columns:    []*schema.Column{TransactionsColumns[10]},
 				RefColumns: []*schema.Column{MerchantsColumns[0]},
 				OnDelete:   schema.Restrict,
 			},
 			{
 				Symbol:     "transactions_transaction_categories_transactions",
-				Columns:    []*schema.Column{TransactionsColumns[9]},
+				Columns:    []*schema.Column{TransactionsColumns[11]},
 				RefColumns: []*schema.Column{TransactionCategoriesColumns[0]},
 				OnDelete:   schema.Restrict,
 			},
 			{
 				Symbol:     "transactions_users_transactions",
-				Columns:    []*schema.Column{TransactionsColumns[10]},
+				Columns:    []*schema.Column{TransactionsColumns[12]},
 				RefColumns: []*schema.Column{UsersColumns[0]},
 				OnDelete:   schema.NoAction,
 			},
@@ -651,7 +694,7 @@ var (
 			{
 				Name:    "transaction_household_id_merchant_id_datetime",
 				Unique:  false,
-				Columns: []*schema.Column{TransactionsColumns[7], TransactionsColumns[8], TransactionsColumns[4]},
+				Columns: []*schema.Column{TransactionsColumns[9], TransactionsColumns[10], TransactionsColumns[4]},
 			},
 			{
 				Name:    "transaction_datetime",
@@ -661,12 +704,17 @@ var (
 			{
 				Name:    "transaction_category_id_datetime",
 				Unique:  false,
-				Columns: []*schema.Column{TransactionsColumns[9], TransactionsColumns[4]},
+				Columns: []*schema.Column{TransactionsColumns[11], TransactionsColumns[4]},
 			},
 			{
 				Name:    "transaction_household_id_user_id_datetime",
 				Unique:  false,
-				Columns: []*schema.Column{TransactionsColumns[7], TransactionsColumns[10], TransactionsColumns[4]},
+				Columns: []*schema.Column{TransactionsColumns[9], TransactionsColumns[12], TransactionsColumns[4]},
+			},
+			{
+				Name:    "transaction_household_id_client_mutation_id",
+				Unique:  true,
+				Columns: []*schema.Column{TransactionsColumns[9], TransactionsColumns[7]},
 			},
 		},
 	}
@@ -866,6 +914,7 @@ var (
 	// Tables holds all the tables in the schema.
 	Tables = []*schema.Table{
 		AccountsTable,
+		APITokensTable,
 		HouseholdsTable,
 		HouseholdCurrenciesTable,
 		HouseholdRatesTable,
@@ -898,6 +947,11 @@ func init() {
 	}
 	AccountsTable.Annotation.Checks = map[string]string{
 		"archived_account_empty": "NOT archived OR (balance = 0 AND value = 0)",
+	}
+	APITokensTable.ForeignKeys[0].RefTable = HouseholdsTable
+	APITokensTable.ForeignKeys[1].RefTable = UsersTable
+	APITokensTable.Annotation = &entsql.Annotation{
+		IncrementStart: func(i int) *int { return &i }(98784247808),
 	}
 	HouseholdsTable.Annotation = &entsql.Annotation{
 		IncrementStart: func(i int) *int { return &i }(8589934592),

@@ -45,6 +45,8 @@ type UserEdges struct {
 	Transactions []*Transaction `json:"transactions,omitempty"`
 	// UserKeys holds the value of the user_keys edge.
 	UserKeys []*UserKey `json:"user_keys,omitempty"`
+	// APITokens holds the value of the api_tokens edge.
+	APITokens []*ApiToken `json:"api_tokens,omitempty"`
 	// RecurringSubscriptions holds the value of the recurring_subscriptions edge.
 	RecurringSubscriptions []*RecurringSubscription `json:"recurring_subscriptions,omitempty"`
 	// SnapshotEntries holds the value of the snapshot_entries edge.
@@ -53,7 +55,7 @@ type UserEdges struct {
 	UserHouseholds []*UserHousehold `json:"user_households,omitempty"`
 	// loadedTypes holds the information for reporting if a
 	// type was loaded (or requested) in eager-loading or not.
-	loadedTypes [8]bool
+	loadedTypes [9]bool
 	// totalCount holds the count of the edges above.
 	totalCount [8]map[string]int
 
@@ -62,6 +64,7 @@ type UserEdges struct {
 	namedInvestments            map[string][]*Investment
 	namedTransactions           map[string][]*Transaction
 	namedUserKeys               map[string][]*UserKey
+	namedAPITokens              map[string][]*ApiToken
 	namedRecurringSubscriptions map[string][]*RecurringSubscription
 	namedSnapshotEntries        map[string][]*SnapshotEntry
 	namedUserHouseholds         map[string][]*UserHousehold
@@ -112,10 +115,19 @@ func (e UserEdges) UserKeysOrErr() ([]*UserKey, error) {
 	return nil, &NotLoadedError{edge: "user_keys"}
 }
 
+// APITokensOrErr returns the APITokens value or an error if the edge
+// was not loaded in eager-loading.
+func (e UserEdges) APITokensOrErr() ([]*ApiToken, error) {
+	if e.loadedTypes[5] {
+		return e.APITokens, nil
+	}
+	return nil, &NotLoadedError{edge: "api_tokens"}
+}
+
 // RecurringSubscriptionsOrErr returns the RecurringSubscriptions value or an error if the edge
 // was not loaded in eager-loading.
 func (e UserEdges) RecurringSubscriptionsOrErr() ([]*RecurringSubscription, error) {
-	if e.loadedTypes[5] {
+	if e.loadedTypes[6] {
 		return e.RecurringSubscriptions, nil
 	}
 	return nil, &NotLoadedError{edge: "recurring_subscriptions"}
@@ -124,7 +136,7 @@ func (e UserEdges) RecurringSubscriptionsOrErr() ([]*RecurringSubscription, erro
 // SnapshotEntriesOrErr returns the SnapshotEntries value or an error if the edge
 // was not loaded in eager-loading.
 func (e UserEdges) SnapshotEntriesOrErr() ([]*SnapshotEntry, error) {
-	if e.loadedTypes[6] {
+	if e.loadedTypes[7] {
 		return e.SnapshotEntries, nil
 	}
 	return nil, &NotLoadedError{edge: "snapshot_entries"}
@@ -133,7 +145,7 @@ func (e UserEdges) SnapshotEntriesOrErr() ([]*SnapshotEntry, error) {
 // UserHouseholdsOrErr returns the UserHouseholds value or an error if the edge
 // was not loaded in eager-loading.
 func (e UserEdges) UserHouseholdsOrErr() ([]*UserHousehold, error) {
-	if e.loadedTypes[7] {
+	if e.loadedTypes[8] {
 		return e.UserHouseholds, nil
 	}
 	return nil, &NotLoadedError{edge: "user_households"}
@@ -240,6 +252,11 @@ func (_m *User) QueryTransactions() *TransactionQuery {
 // QueryUserKeys queries the "user_keys" edge of the User entity.
 func (_m *User) QueryUserKeys() *UserKeyQuery {
 	return NewUserClient(_m.config).QueryUserKeys(_m)
+}
+
+// QueryAPITokens queries the "api_tokens" edge of the User entity.
+func (_m *User) QueryAPITokens() *ApiTokenQuery {
+	return NewUserClient(_m.config).QueryAPITokens(_m)
 }
 
 // QueryRecurringSubscriptions queries the "recurring_subscriptions" edge of the User entity.
@@ -417,6 +434,30 @@ func (_m *User) appendNamedUserKeys(name string, edges ...*UserKey) {
 		_m.Edges.namedUserKeys[name] = []*UserKey{}
 	} else {
 		_m.Edges.namedUserKeys[name] = append(_m.Edges.namedUserKeys[name], edges...)
+	}
+}
+
+// NamedAPITokens returns the APITokens named value or an error if the edge was not
+// loaded in eager-loading with this name.
+func (_m *User) NamedAPITokens(name string) ([]*ApiToken, error) {
+	if _m.Edges.namedAPITokens == nil {
+		return nil, &NotLoadedError{edge: name}
+	}
+	nodes, ok := _m.Edges.namedAPITokens[name]
+	if !ok {
+		return nil, &NotLoadedError{edge: name}
+	}
+	return nodes, nil
+}
+
+func (_m *User) appendNamedAPITokens(name string, edges ...*ApiToken) {
+	if _m.Edges.namedAPITokens == nil {
+		_m.Edges.namedAPITokens = make(map[string][]*ApiToken)
+	}
+	if len(edges) == 0 {
+		_m.Edges.namedAPITokens[name] = []*ApiToken{}
+	} else {
+		_m.Edges.namedAPITokens[name] = append(_m.Edges.namedAPITokens[name], edges...)
 	}
 }
 

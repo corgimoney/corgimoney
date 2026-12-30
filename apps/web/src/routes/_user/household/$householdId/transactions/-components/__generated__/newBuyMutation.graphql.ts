@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<b1933d3d444b26ad123b7747a29f111e>>
+ * @generated SignedSource<<f1a412a9f30b13abbc865a6356992e49>>
  * @lightSyntaxTransform
  */
 
@@ -10,6 +10,7 @@
 import { ConcreteRequest } from 'relay-runtime';
 import { FragmentRefs } from "relay-runtime";
 export type BuyInvestmentInputCustom = {
+  clientMutationID?: string | null | undefined;
   fees?: ReadonlyArray<CreateTransactionEntryInput>;
   investmentLot: CreateInvestmentLotInput;
   tagNames?: ReadonlyArray<string> | null | undefined;

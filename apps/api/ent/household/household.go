@@ -25,6 +25,8 @@ const (
 	FieldLocale = "locale"
 	// FieldIsDemo holds the string denoting the is_demo field in the database.
 	FieldIsDemo = "is_demo"
+	// EdgeAPITokens holds the string denoting the api_tokens edge name in mutations.
+	EdgeAPITokens = "api_tokens"
 	// EdgeMerchants holds the string denoting the merchants edge name in mutations.
 	EdgeMerchants = "merchants"
 	// EdgeTags holds the string denoting the tags edge name in mutations.
@@ -63,6 +65,13 @@ const (
 	EdgeUserHouseholds = "user_households"
 	// Table holds the table name of the household in the database.
 	Table = "households"
+	// APITokensTable is the table that holds the api_tokens relation/edge.
+	APITokensTable = "api_tokens"
+	// APITokensInverseTable is the table name for the ApiToken entity.
+	// It exists in this package in order to avoid circular dependency with the "apitoken" package.
+	APITokensInverseTable = "api_tokens"
+	// APITokensColumn is the table column denoting the api_tokens relation/edge.
+	APITokensColumn = "household_id"
 	// MerchantsTable is the table that holds the merchants relation/edge.
 	MerchantsTable = "merchants"
 	// MerchantsInverseTable is the table name for the Merchant entity.
@@ -268,6 +277,20 @@ func ByLocale(opts ...sql.OrderTermOption) OrderOption {
 // ByIsDemo orders the results by the is_demo field.
 func ByIsDemo(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldIsDemo, opts...).ToFunc()
+}
+
+// ByAPITokensCount orders the results by api_tokens count.
+func ByAPITokensCount(opts ...sql.OrderTermOption) OrderOption {
+	return func(s *sql.Selector) {
+		sqlgraph.OrderByNeighborsCount(s, newAPITokensStep(), opts...)
+	}
+}
+
+// ByAPITokens orders the results by api_tokens terms.
+func ByAPITokens(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
+	return func(s *sql.Selector) {
+		sqlgraph.OrderByNeighborTerms(s, newAPITokensStep(), append([]sql.OrderTerm{term}, terms...)...)
+	}
 }
 
 // ByMerchantsCount orders the results by merchants count.
@@ -520,6 +543,13 @@ func ByUserHouseholds(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
 	return func(s *sql.Selector) {
 		sqlgraph.OrderByNeighborTerms(s, newUserHouseholdsStep(), append([]sql.OrderTerm{term}, terms...)...)
 	}
+}
+func newAPITokensStep() *sqlgraph.Step {
+	return sqlgraph.NewStep(
+		sqlgraph.From(Table, FieldID),
+		sqlgraph.To(APITokensInverseTable, FieldID),
+		sqlgraph.Edge(sqlgraph.O2M, false, APITokensTable, APITokensColumn),
+	)
 }
 func newMerchantsStep() *sqlgraph.Step {
 	return sqlgraph.NewStep(

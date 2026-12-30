@@ -10,6 +10,7 @@ import (
 	"math"
 
 	"corgimoney.com/ent/account"
+	"corgimoney.com/ent/apitoken"
 	"corgimoney.com/ent/household"
 	"corgimoney.com/ent/investment"
 	"corgimoney.com/ent/predicate"
@@ -37,6 +38,7 @@ type UserQuery struct {
 	withInvestments                 *InvestmentQuery
 	withTransactions                *TransactionQuery
 	withUserKeys                    *UserKeyQuery
+	withAPITokens                   *ApiTokenQuery
 	withRecurringSubscriptions      *RecurringSubscriptionQuery
 	withSnapshotEntries             *SnapshotEntryQuery
 	withUserHouseholds              *UserHouseholdQuery
@@ -47,6 +49,7 @@ type UserQuery struct {
 	withNamedInvestments            map[string]*InvestmentQuery
 	withNamedTransactions           map[string]*TransactionQuery
 	withNamedUserKeys               map[string]*UserKeyQuery
+	withNamedAPITokens              map[string]*ApiTokenQuery
 	withNamedRecurringSubscriptions map[string]*RecurringSubscriptionQuery
 	withNamedSnapshotEntries        map[string]*SnapshotEntryQuery
 	withNamedUserHouseholds         map[string]*UserHouseholdQuery
@@ -189,6 +192,28 @@ func (_q *UserQuery) QueryUserKeys() *UserKeyQuery {
 			sqlgraph.From(user.Table, user.FieldID, selector),
 			sqlgraph.To(userkey.Table, userkey.FieldID),
 			sqlgraph.Edge(sqlgraph.O2M, false, user.UserKeysTable, user.UserKeysColumn),
+		)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
+		return fromU, nil
+	}
+	return query
+}
+
+// QueryAPITokens chains the current query on the "api_tokens" edge.
+func (_q *UserQuery) QueryAPITokens() *ApiTokenQuery {
+	query := (&ApiTokenClient{config: _q.config}).Query()
+	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
+		if err := _q.prepareQuery(ctx); err != nil {
+			return nil, err
+		}
+		selector := _q.sqlQuery(ctx)
+		if err := selector.Err(); err != nil {
+			return nil, err
+		}
+		step := sqlgraph.NewStep(
+			sqlgraph.From(user.Table, user.FieldID, selector),
+			sqlgraph.To(apitoken.Table, apitoken.FieldID),
+			sqlgraph.Edge(sqlgraph.O2M, false, user.APITokensTable, user.APITokensColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -459,6 +484,7 @@ func (_q *UserQuery) Clone() *UserQuery {
 		withInvestments:            _q.withInvestments.Clone(),
 		withTransactions:           _q.withTransactions.Clone(),
 		withUserKeys:               _q.withUserKeys.Clone(),
+		withAPITokens:              _q.withAPITokens.Clone(),
 		withRecurringSubscriptions: _q.withRecurringSubscriptions.Clone(),
 		withSnapshotEntries:        _q.withSnapshotEntries.Clone(),
 		withUserHouseholds:         _q.withUserHouseholds.Clone(),
@@ -521,6 +547,17 @@ func (_q *UserQuery) WithUserKeys(opts ...func(*UserKeyQuery)) *UserQuery {
 		opt(query)
 	}
 	_q.withUserKeys = query
+	return _q
+}
+
+// WithAPITokens tells the query-builder to eager-load the nodes that are connected to
+// the "api_tokens" edge. The optional arguments are used to configure the query builder of the edge.
+func (_q *UserQuery) WithAPITokens(opts ...func(*ApiTokenQuery)) *UserQuery {
+	query := (&ApiTokenClient{config: _q.config}).Query()
+	for _, opt := range opts {
+		opt(query)
+	}
+	_q.withAPITokens = query
 	return _q
 }
 
@@ -641,12 +678,13 @@ func (_q *UserQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*User, e
 	var (
 		nodes       = []*User{}
 		_spec       = _q.querySpec()
-		loadedTypes = [8]bool{
+		loadedTypes = [9]bool{
 			_q.withHouseholds != nil,
 			_q.withAccounts != nil,
 			_q.withInvestments != nil,
 			_q.withTransactions != nil,
 			_q.withUserKeys != nil,
+			_q.withAPITokens != nil,
 			_q.withRecurringSubscriptions != nil,
 			_q.withSnapshotEntries != nil,
 			_q.withUserHouseholds != nil,
@@ -708,6 +746,13 @@ func (_q *UserQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*User, e
 			return nil, err
 		}
 	}
+	if query := _q.withAPITokens; query != nil {
+		if err := _q.loadAPITokens(ctx, query, nodes,
+			func(n *User) { n.Edges.APITokens = []*ApiToken{} },
+			func(n *User, e *ApiToken) { n.Edges.APITokens = append(n.Edges.APITokens, e) }); err != nil {
+			return nil, err
+		}
+	}
 	if query := _q.withRecurringSubscriptions; query != nil {
 		if err := _q.loadRecurringSubscriptions(ctx, query, nodes,
 			func(n *User) { n.Edges.RecurringSubscriptions = []*RecurringSubscription{} },
@@ -763,6 +808,13 @@ func (_q *UserQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*User, e
 		if err := _q.loadUserKeys(ctx, query, nodes,
 			func(n *User) { n.appendNamedUserKeys(name) },
 			func(n *User, e *UserKey) { n.appendNamedUserKeys(name, e) }); err != nil {
+			return nil, err
+		}
+	}
+	for name, query := range _q.withNamedAPITokens {
+		if err := _q.loadAPITokens(ctx, query, nodes,
+			func(n *User) { n.appendNamedAPITokens(name) },
+			func(n *User, e *ApiToken) { n.appendNamedAPITokens(name, e) }); err != nil {
 			return nil, err
 		}
 	}
@@ -961,6 +1013,36 @@ func (_q *UserQuery) loadUserKeys(ctx context.Context, query *UserKeyQuery, node
 	}
 	query.Where(predicate.UserKey(func(s *sql.Selector) {
 		s.Where(sql.InValues(s.C(user.UserKeysColumn), fks...))
+	}))
+	neighbors, err := query.All(ctx)
+	if err != nil {
+		return err
+	}
+	for _, n := range neighbors {
+		fk := n.UserID
+		node, ok := nodeids[fk]
+		if !ok {
+			return fmt.Errorf(`unexpected referenced foreign-key "user_id" returned %v for node %v`, fk, n.ID)
+		}
+		assign(node, n)
+	}
+	return nil
+}
+func (_q *UserQuery) loadAPITokens(ctx context.Context, query *ApiTokenQuery, nodes []*User, init func(*User), assign func(*User, *ApiToken)) error {
+	fks := make([]driver.Value, 0, len(nodes))
+	nodeids := make(map[int]*User)
+	for i := range nodes {
+		fks = append(fks, nodes[i].ID)
+		nodeids[nodes[i].ID] = nodes[i]
+		if init != nil {
+			init(nodes[i])
+		}
+	}
+	if len(query.ctx.Fields) > 0 {
+		query.ctx.AppendFieldOnce(apitoken.FieldUserID)
+	}
+	query.Where(predicate.ApiToken(func(s *sql.Selector) {
+		s.Where(sql.InValues(s.C(user.APITokensColumn), fks...))
 	}))
 	neighbors, err := query.All(ctx)
 	if err != nil {
@@ -1227,6 +1309,20 @@ func (_q *UserQuery) WithNamedUserKeys(name string, opts ...func(*UserKeyQuery))
 		_q.withNamedUserKeys = make(map[string]*UserKeyQuery)
 	}
 	_q.withNamedUserKeys[name] = query
+	return _q
+}
+
+// WithNamedAPITokens tells the query-builder to eager-load the nodes that are connected to the "api_tokens"
+// edge with the given name. The optional arguments are used to configure the query builder of the edge.
+func (_q *UserQuery) WithNamedAPITokens(name string, opts ...func(*ApiTokenQuery)) *UserQuery {
+	query := (&ApiTokenClient{config: _q.config}).Query()
+	for _, opt := range opts {
+		opt(query)
+	}
+	if _q.withNamedAPITokens == nil {
+		_q.withNamedAPITokens = make(map[string]*ApiTokenQuery)
+	}
+	_q.withNamedAPITokens[name] = query
 	return _q
 }
 

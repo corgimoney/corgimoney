@@ -5,6 +5,7 @@ import (
 	"corgimoney.com/ent/rules"
 	"entgo.io/contrib/entgql"
 	"entgo.io/ent"
+	"entgo.io/ent/dialect/entsql"
 	"entgo.io/ent/schema"
 	"entgo.io/ent/schema/edge"
 	"entgo.io/ent/schema/field"
@@ -39,6 +40,7 @@ func (User) Edges() []ent.Edge {
 		edge.To("investments", Investment.Type),
 		edge.To("transactions", Transaction.Type),
 		edge.To("user_keys", UserKey.Type),
+		edge.To("api_tokens", ApiToken.Type).Annotations(entgql.Skip(), entsql.OnDelete(entsql.Cascade)),
 		edge.To("recurring_subscriptions", RecurringSubscription.Type),
 		edge.To("snapshot_entries", SnapshotEntry.Type),
 	}

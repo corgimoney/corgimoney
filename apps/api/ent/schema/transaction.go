@@ -33,6 +33,31 @@ func (Transaction) Fields() []ent.Field {
 		field.Int("category_id").Positive(),
 		field.Bool("exclude_from_reports").Default(false),
 		field.Bool("pending").Default(false),
+
+		// Client-supplied idempotency key for transaction creation
+		// (GraphQL clientMutationID / MCP idempotency_key). Unique per
+		// household when present; NULL (the common case, and every
+		// legacy row) never collides. Set only by the ledger service,
+		// never through the generated create/update inputs.
+		field.String("client_mutation_id").
+			Optional().
+			Nillable().
+			MaxLen(128).
+			Annotations(entgql.Skip(
+				entgql.SkipMutationCreateInput,
+				entgql.SkipMutationUpdateInput,
+			)),
+		// Who created the transaction: "web" for a browser session, the
+		// API token's name for PAT/MCP writes, NULL for rows that
+		// predate source stamping. Display/audit only, never authz.
+		field.String("source").
+			Optional().
+			Nillable().
+			MaxLen(80).
+			Annotations(entgql.Skip(
+				entgql.SkipMutationCreateInput,
+				entgql.SkipMutationUpdateInput,
+			)),
 	}
 }
 
@@ -100,6 +125,11 @@ func (Transaction) Indexes() []ent.Index {
 		index.Fields("datetime"),
 		index.Fields("category_id", "datetime"),
 		index.Fields("household_id", "user_id", "datetime"),
+		// Idempotency: one transaction per (household, client mutation
+		// ID). Both Postgres and SQLite treat NULLs as distinct in a
+		// unique index, so keyless creates never collide; the migration
+		// uses a partial index to say the same thing explicitly.
+		index.Fields("household_id", "client_mutation_id").Unique(),
 	}
 }
 
