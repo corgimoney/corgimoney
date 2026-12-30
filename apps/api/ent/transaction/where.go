@@ -105,6 +105,16 @@ func Pending(v bool) predicate.Transaction {
 	return predicate.Transaction(sql.FieldEQ(FieldPending, v))
 }
 
+// ClientMutationID applies equality check predicate on the "client_mutation_id" field. It's identical to ClientMutationIDEQ.
+func ClientMutationID(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldEQ(FieldClientMutationID, v))
+}
+
+// Source applies equality check predicate on the "source" field. It's identical to SourceEQ.
+func Source(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldEQ(FieldSource, v))
+}
+
 // CreateTimeEQ applies the EQ predicate on the "create_time" field.
 func CreateTimeEQ(v time.Time) predicate.Transaction {
 	return predicate.Transaction(sql.FieldEQ(FieldCreateTime, v))
@@ -408,6 +418,156 @@ func PendingEQ(v bool) predicate.Transaction {
 // PendingNEQ applies the NEQ predicate on the "pending" field.
 func PendingNEQ(v bool) predicate.Transaction {
 	return predicate.Transaction(sql.FieldNEQ(FieldPending, v))
+}
+
+// ClientMutationIDEQ applies the EQ predicate on the "client_mutation_id" field.
+func ClientMutationIDEQ(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldEQ(FieldClientMutationID, v))
+}
+
+// ClientMutationIDNEQ applies the NEQ predicate on the "client_mutation_id" field.
+func ClientMutationIDNEQ(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldNEQ(FieldClientMutationID, v))
+}
+
+// ClientMutationIDIn applies the In predicate on the "client_mutation_id" field.
+func ClientMutationIDIn(vs ...string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldIn(FieldClientMutationID, vs...))
+}
+
+// ClientMutationIDNotIn applies the NotIn predicate on the "client_mutation_id" field.
+func ClientMutationIDNotIn(vs ...string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldNotIn(FieldClientMutationID, vs...))
+}
+
+// ClientMutationIDGT applies the GT predicate on the "client_mutation_id" field.
+func ClientMutationIDGT(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldGT(FieldClientMutationID, v))
+}
+
+// ClientMutationIDGTE applies the GTE predicate on the "client_mutation_id" field.
+func ClientMutationIDGTE(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldGTE(FieldClientMutationID, v))
+}
+
+// ClientMutationIDLT applies the LT predicate on the "client_mutation_id" field.
+func ClientMutationIDLT(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldLT(FieldClientMutationID, v))
+}
+
+// ClientMutationIDLTE applies the LTE predicate on the "client_mutation_id" field.
+func ClientMutationIDLTE(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldLTE(FieldClientMutationID, v))
+}
+
+// ClientMutationIDContains applies the Contains predicate on the "client_mutation_id" field.
+func ClientMutationIDContains(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldContains(FieldClientMutationID, v))
+}
+
+// ClientMutationIDHasPrefix applies the HasPrefix predicate on the "client_mutation_id" field.
+func ClientMutationIDHasPrefix(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldHasPrefix(FieldClientMutationID, v))
+}
+
+// ClientMutationIDHasSuffix applies the HasSuffix predicate on the "client_mutation_id" field.
+func ClientMutationIDHasSuffix(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldHasSuffix(FieldClientMutationID, v))
+}
+
+// ClientMutationIDIsNil applies the IsNil predicate on the "client_mutation_id" field.
+func ClientMutationIDIsNil() predicate.Transaction {
+	return predicate.Transaction(sql.FieldIsNull(FieldClientMutationID))
+}
+
+// ClientMutationIDNotNil applies the NotNil predicate on the "client_mutation_id" field.
+func ClientMutationIDNotNil() predicate.Transaction {
+	return predicate.Transaction(sql.FieldNotNull(FieldClientMutationID))
+}
+
+// ClientMutationIDEqualFold applies the EqualFold predicate on the "client_mutation_id" field.
+func ClientMutationIDEqualFold(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldEqualFold(FieldClientMutationID, v))
+}
+
+// ClientMutationIDContainsFold applies the ContainsFold predicate on the "client_mutation_id" field.
+func ClientMutationIDContainsFold(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldContainsFold(FieldClientMutationID, v))
+}
+
+// SourceEQ applies the EQ predicate on the "source" field.
+func SourceEQ(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldEQ(FieldSource, v))
+}
+
+// SourceNEQ applies the NEQ predicate on the "source" field.
+func SourceNEQ(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldNEQ(FieldSource, v))
+}
+
+// SourceIn applies the In predicate on the "source" field.
+func SourceIn(vs ...string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldIn(FieldSource, vs...))
+}
+
+// SourceNotIn applies the NotIn predicate on the "source" field.
+func SourceNotIn(vs ...string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldNotIn(FieldSource, vs...))
+}
+
+// SourceGT applies the GT predicate on the "source" field.
+func SourceGT(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldGT(FieldSource, v))
+}
+
+// SourceGTE applies the GTE predicate on the "source" field.
+func SourceGTE(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldGTE(FieldSource, v))
+}
+
+// SourceLT applies the LT predicate on the "source" field.
+func SourceLT(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldLT(FieldSource, v))
+}
+
+// SourceLTE applies the LTE predicate on the "source" field.
+func SourceLTE(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldLTE(FieldSource, v))
+}
+
+// SourceContains applies the Contains predicate on the "source" field.
+func SourceContains(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldContains(FieldSource, v))
+}
+
+// SourceHasPrefix applies the HasPrefix predicate on the "source" field.
+func SourceHasPrefix(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldHasPrefix(FieldSource, v))
+}
+
+// SourceHasSuffix applies the HasSuffix predicate on the "source" field.
+func SourceHasSuffix(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldHasSuffix(FieldSource, v))
+}
+
+// SourceIsNil applies the IsNil predicate on the "source" field.
+func SourceIsNil() predicate.Transaction {
+	return predicate.Transaction(sql.FieldIsNull(FieldSource))
+}
+
+// SourceNotNil applies the NotNil predicate on the "source" field.
+func SourceNotNil() predicate.Transaction {
+	return predicate.Transaction(sql.FieldNotNull(FieldSource))
+}
+
+// SourceEqualFold applies the EqualFold predicate on the "source" field.
+func SourceEqualFold(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldEqualFold(FieldSource, v))
+}
+
+// SourceContainsFold applies the ContainsFold predicate on the "source" field.
+func SourceContainsFold(v string) predicate.Transaction {
+	return predicate.Transaction(sql.FieldContainsFold(FieldSource, v))
 }
 
 // HasMerchant applies the HasEdge predicate on the "merchant" edge.

@@ -151,6 +151,46 @@ func (_u *TransactionUpdate) SetNillablePending(v *bool) *TransactionUpdate {
 	return _u
 }
 
+// SetClientMutationID sets the "client_mutation_id" field.
+func (_u *TransactionUpdate) SetClientMutationID(v string) *TransactionUpdate {
+	_u.mutation.SetClientMutationID(v)
+	return _u
+}
+
+// SetNillableClientMutationID sets the "client_mutation_id" field if the given value is not nil.
+func (_u *TransactionUpdate) SetNillableClientMutationID(v *string) *TransactionUpdate {
+	if v != nil {
+		_u.SetClientMutationID(*v)
+	}
+	return _u
+}
+
+// ClearClientMutationID clears the value of the "client_mutation_id" field.
+func (_u *TransactionUpdate) ClearClientMutationID() *TransactionUpdate {
+	_u.mutation.ClearClientMutationID()
+	return _u
+}
+
+// SetSource sets the "source" field.
+func (_u *TransactionUpdate) SetSource(v string) *TransactionUpdate {
+	_u.mutation.SetSource(v)
+	return _u
+}
+
+// SetNillableSource sets the "source" field if the given value is not nil.
+func (_u *TransactionUpdate) SetNillableSource(v *string) *TransactionUpdate {
+	if v != nil {
+		_u.SetSource(*v)
+	}
+	return _u
+}
+
+// ClearSource clears the value of the "source" field.
+func (_u *TransactionUpdate) ClearSource() *TransactionUpdate {
+	_u.mutation.ClearSource()
+	return _u
+}
+
 // SetMerchant sets the "merchant" edge to the Merchant entity.
 func (_u *TransactionUpdate) SetMerchant(v *Merchant) *TransactionUpdate {
 	return _u.SetMerchantID(v.ID)
@@ -351,6 +391,16 @@ func (_u *TransactionUpdate) check() error {
 			return &ValidationError{Name: "category_id", err: fmt.Errorf(`ent: validator failed for field "Transaction.category_id": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.ClientMutationID(); ok {
+		if err := transaction.ClientMutationIDValidator(v); err != nil {
+			return &ValidationError{Name: "client_mutation_id", err: fmt.Errorf(`ent: validator failed for field "Transaction.client_mutation_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.Source(); ok {
+		if err := transaction.SourceValidator(v); err != nil {
+			return &ValidationError{Name: "source", err: fmt.Errorf(`ent: validator failed for field "Transaction.source": %w`, err)}
+		}
+	}
 	if _u.mutation.UserCleared() && len(_u.mutation.UserIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "Transaction.user"`)
 	}
@@ -398,6 +448,18 @@ func (_u *TransactionUpdate) sqlSave(ctx context.Context) (_node int, err error)
 	}
 	if value, ok := _u.mutation.Pending(); ok {
 		_spec.SetField(transaction.FieldPending, field.TypeBool, value)
+	}
+	if value, ok := _u.mutation.ClientMutationID(); ok {
+		_spec.SetField(transaction.FieldClientMutationID, field.TypeString, value)
+	}
+	if _u.mutation.ClientMutationIDCleared() {
+		_spec.ClearField(transaction.FieldClientMutationID, field.TypeString)
+	}
+	if value, ok := _u.mutation.Source(); ok {
+		_spec.SetField(transaction.FieldSource, field.TypeString, value)
+	}
+	if _u.mutation.SourceCleared() {
+		_spec.ClearField(transaction.FieldSource, field.TypeString)
 	}
 	if _u.mutation.MerchantCleared() {
 		edge := &sqlgraph.EdgeSpec{
@@ -759,6 +821,46 @@ func (_u *TransactionUpdateOne) SetNillablePending(v *bool) *TransactionUpdateOn
 	return _u
 }
 
+// SetClientMutationID sets the "client_mutation_id" field.
+func (_u *TransactionUpdateOne) SetClientMutationID(v string) *TransactionUpdateOne {
+	_u.mutation.SetClientMutationID(v)
+	return _u
+}
+
+// SetNillableClientMutationID sets the "client_mutation_id" field if the given value is not nil.
+func (_u *TransactionUpdateOne) SetNillableClientMutationID(v *string) *TransactionUpdateOne {
+	if v != nil {
+		_u.SetClientMutationID(*v)
+	}
+	return _u
+}
+
+// ClearClientMutationID clears the value of the "client_mutation_id" field.
+func (_u *TransactionUpdateOne) ClearClientMutationID() *TransactionUpdateOne {
+	_u.mutation.ClearClientMutationID()
+	return _u
+}
+
+// SetSource sets the "source" field.
+func (_u *TransactionUpdateOne) SetSource(v string) *TransactionUpdateOne {
+	_u.mutation.SetSource(v)
+	return _u
+}
+
+// SetNillableSource sets the "source" field if the given value is not nil.
+func (_u *TransactionUpdateOne) SetNillableSource(v *string) *TransactionUpdateOne {
+	if v != nil {
+		_u.SetSource(*v)
+	}
+	return _u
+}
+
+// ClearSource clears the value of the "source" field.
+func (_u *TransactionUpdateOne) ClearSource() *TransactionUpdateOne {
+	_u.mutation.ClearSource()
+	return _u
+}
+
 // SetMerchant sets the "merchant" edge to the Merchant entity.
 func (_u *TransactionUpdateOne) SetMerchant(v *Merchant) *TransactionUpdateOne {
 	return _u.SetMerchantID(v.ID)
@@ -972,6 +1074,16 @@ func (_u *TransactionUpdateOne) check() error {
 			return &ValidationError{Name: "category_id", err: fmt.Errorf(`ent: validator failed for field "Transaction.category_id": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.ClientMutationID(); ok {
+		if err := transaction.ClientMutationIDValidator(v); err != nil {
+			return &ValidationError{Name: "client_mutation_id", err: fmt.Errorf(`ent: validator failed for field "Transaction.client_mutation_id": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.Source(); ok {
+		if err := transaction.SourceValidator(v); err != nil {
+			return &ValidationError{Name: "source", err: fmt.Errorf(`ent: validator failed for field "Transaction.source": %w`, err)}
+		}
+	}
 	if _u.mutation.UserCleared() && len(_u.mutation.UserIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "Transaction.user"`)
 	}
@@ -1036,6 +1148,18 @@ func (_u *TransactionUpdateOne) sqlSave(ctx context.Context) (_node *Transaction
 	}
 	if value, ok := _u.mutation.Pending(); ok {
 		_spec.SetField(transaction.FieldPending, field.TypeBool, value)
+	}
+	if value, ok := _u.mutation.ClientMutationID(); ok {
+		_spec.SetField(transaction.FieldClientMutationID, field.TypeString, value)
+	}
+	if _u.mutation.ClientMutationIDCleared() {
+		_spec.ClearField(transaction.FieldClientMutationID, field.TypeString)
+	}
+	if value, ok := _u.mutation.Source(); ok {
+		_spec.SetField(transaction.FieldSource, field.TypeString, value)
+	}
+	if _u.mutation.SourceCleared() {
+		_spec.ClearField(transaction.FieldSource, field.TypeString)
 	}
 	if _u.mutation.MerchantCleared() {
 		edge := &sqlgraph.EdgeSpec{

@@ -35,6 +35,10 @@ const (
 	FieldExcludeFromReports = "exclude_from_reports"
 	// FieldPending holds the string denoting the pending field in the database.
 	FieldPending = "pending"
+	// FieldClientMutationID holds the string denoting the client_mutation_id field in the database.
+	FieldClientMutationID = "client_mutation_id"
+	// FieldSource holds the string denoting the source field in the database.
+	FieldSource = "source"
 	// EdgeMerchant holds the string denoting the merchant edge name in mutations.
 	EdgeMerchant = "merchant"
 	// EdgeTags holds the string denoting the tags edge name in mutations.
@@ -113,6 +117,8 @@ var Columns = []string{
 	FieldCategoryID,
 	FieldExcludeFromReports,
 	FieldPending,
+	FieldClientMutationID,
+	FieldSource,
 }
 
 var (
@@ -153,6 +159,10 @@ var (
 	DefaultExcludeFromReports bool
 	// DefaultPending holds the default value on creation for the "pending" field.
 	DefaultPending bool
+	// ClientMutationIDValidator is a validator for the "client_mutation_id" field. It is called by the builders before save.
+	ClientMutationIDValidator func(string) error
+	// SourceValidator is a validator for the "source" field. It is called by the builders before save.
+	SourceValidator func(string) error
 )
 
 // OrderOption defines the ordering options for the Transaction queries.
@@ -211,6 +221,16 @@ func ByExcludeFromReports(opts ...sql.OrderTermOption) OrderOption {
 // ByPending orders the results by the pending field.
 func ByPending(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldPending, opts...).ToFunc()
+}
+
+// ByClientMutationID orders the results by the client_mutation_id field.
+func ByClientMutationID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldClientMutationID, opts...).ToFunc()
+}
+
+// BySource orders the results by the source field.
+func BySource(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldSource, opts...).ToFunc()
 }
 
 // ByMerchantField orders the results by merchant field.

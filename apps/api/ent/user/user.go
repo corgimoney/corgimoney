@@ -35,6 +35,8 @@ const (
 	EdgeTransactions = "transactions"
 	// EdgeUserKeys holds the string denoting the user_keys edge name in mutations.
 	EdgeUserKeys = "user_keys"
+	// EdgeAPITokens holds the string denoting the api_tokens edge name in mutations.
+	EdgeAPITokens = "api_tokens"
 	// EdgeRecurringSubscriptions holds the string denoting the recurring_subscriptions edge name in mutations.
 	EdgeRecurringSubscriptions = "recurring_subscriptions"
 	// EdgeSnapshotEntries holds the string denoting the snapshot_entries edge name in mutations.
@@ -76,6 +78,13 @@ const (
 	UserKeysInverseTable = "user_keys"
 	// UserKeysColumn is the table column denoting the user_keys relation/edge.
 	UserKeysColumn = "user_id"
+	// APITokensTable is the table that holds the api_tokens relation/edge.
+	APITokensTable = "api_tokens"
+	// APITokensInverseTable is the table name for the ApiToken entity.
+	// It exists in this package in order to avoid circular dependency with the "apitoken" package.
+	APITokensInverseTable = "api_tokens"
+	// APITokensColumn is the table column denoting the api_tokens relation/edge.
+	APITokensColumn = "user_id"
 	// RecurringSubscriptionsTable is the table that holds the recurring_subscriptions relation/edge.
 	RecurringSubscriptionsTable = "recurring_subscriptions"
 	// RecurringSubscriptionsInverseTable is the table name for the RecurringSubscription entity.
@@ -248,6 +257,20 @@ func ByUserKeys(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
 	}
 }
 
+// ByAPITokensCount orders the results by api_tokens count.
+func ByAPITokensCount(opts ...sql.OrderTermOption) OrderOption {
+	return func(s *sql.Selector) {
+		sqlgraph.OrderByNeighborsCount(s, newAPITokensStep(), opts...)
+	}
+}
+
+// ByAPITokens orders the results by api_tokens terms.
+func ByAPITokens(term sql.OrderTerm, terms ...sql.OrderTerm) OrderOption {
+	return func(s *sql.Selector) {
+		sqlgraph.OrderByNeighborTerms(s, newAPITokensStep(), append([]sql.OrderTerm{term}, terms...)...)
+	}
+}
+
 // ByRecurringSubscriptionsCount orders the results by recurring_subscriptions count.
 func ByRecurringSubscriptionsCount(opts ...sql.OrderTermOption) OrderOption {
 	return func(s *sql.Selector) {
@@ -322,6 +345,13 @@ func newUserKeysStep() *sqlgraph.Step {
 		sqlgraph.From(Table, FieldID),
 		sqlgraph.To(UserKeysInverseTable, FieldID),
 		sqlgraph.Edge(sqlgraph.O2M, false, UserKeysTable, UserKeysColumn),
+	)
+}
+func newAPITokensStep() *sqlgraph.Step {
+	return sqlgraph.NewStep(
+		sqlgraph.From(Table, FieldID),
+		sqlgraph.To(APITokensInverseTable, FieldID),
+		sqlgraph.Edge(sqlgraph.O2M, false, APITokensTable, APITokensColumn),
 	)
 }
 func newRecurringSubscriptionsStep() *sqlgraph.Step {

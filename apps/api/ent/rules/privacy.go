@@ -3,7 +3,6 @@ package rules
 import (
 	"context"
 
-	"corgimoney.com/ent"
 	"corgimoney.com/ent/household"
 	"corgimoney.com/ent/predicate"
 	"corgimoney.com/ent/privacy"
@@ -106,10 +105,14 @@ func FilterMeOrCoMember() privacy.QueryMutationRule {
 	)
 }
 
-// FilterOwner is used by the UserKey schema, such that anyone can only see their own user keys.
+// FilterOwner restricts rows to their owner via the user_id column
+// (UserKey, ApiToken): anyone can only see and mutate their own.
+// It previously filtered through WhereHasUserWith with a signature no
+// generated filter implements, so it denied everything that was not
+// privacy-bypassed; the column filter is what was always intended.
 func FilterOwner() privacy.QueryMutationRule {
 	type OwnerFilter interface {
-		WhereHasUserWith(func(*ent.UserFilter))
+		WhereUserID(entql.IntP)
 	}
 
 	return privacy.FilterFunc(
@@ -124,9 +127,7 @@ func FilterOwner() privacy.QueryMutationRule {
 				return privacy.Denyf("cannot apply owner filter")
 			}
 
-			tf.WhereHasUserWith(func(uf *ent.UserFilter) {
-				uf.WhereID(entql.IntEQ(uid))
-			})
+			tf.WhereUserID(entql.IntEQ(uid))
 
 			return privacy.Skip
 		},
@@ -242,5 +243,3 @@ func BlockDemoHouseholdMutation() privacy.QueryMutationRule {
 		},
 	)
 }
-
-

@@ -14,6 +14,8 @@ type Tx struct {
 	config
 	// Account is the client for interacting with the Account builders.
 	Account *AccountClient
+	// ApiToken is the client for interacting with the ApiToken builders.
+	ApiToken *ApiTokenClient
 	// Household is the client for interacting with the Household builders.
 	Household *HouseholdClient
 	// HouseholdCurrency is the client for interacting with the HouseholdCurrency builders.
@@ -184,6 +186,7 @@ func (tx *Tx) Client() *Client {
 
 func (tx *Tx) init() {
 	tx.Account = NewAccountClient(tx.config)
+	tx.ApiToken = NewApiTokenClient(tx.config)
 	tx.Household = NewHouseholdClient(tx.config)
 	tx.HouseholdCurrency = NewHouseholdCurrencyClient(tx.config)
 	tx.HouseholdRate = NewHouseholdRateClient(tx.config)
