@@ -2118,6 +2118,11 @@ type Query {
   user: User!
   household: Household!
   userHousehold: UserHousehold!
+  """
+  The current user's API tokens in the current household. Cookie-session
+  only: a request authenticated with an API token cannot list tokens.
+  """
+  apiTokens: [ApiToken!]!
   stockQuote(symbol: String!): StockQuoteResult
   cryptoQuote(symbol: String!): CryptoQuoteResult
 }
@@ -3014,6 +3019,8 @@ type Transaction implements Node {
   categoryID: ID!
   excludeFromReports: Boolean!
   pending: Boolean!
+  clientMutationID: String
+  source: String
   merchant: Merchant
   tags(
     """
@@ -3508,6 +3515,42 @@ input TransactionWhereInput {
   """
   pending: Boolean
   pendingNEQ: Boolean
+  """
+  client_mutation_id field predicates
+  """
+  clientMutationID: String
+  clientMutationIDNEQ: String
+  clientMutationIDIn: [String!]
+  clientMutationIDNotIn: [String!]
+  clientMutationIDGT: String
+  clientMutationIDGTE: String
+  clientMutationIDLT: String
+  clientMutationIDLTE: String
+  clientMutationIDContains: String
+  clientMutationIDHasPrefix: String
+  clientMutationIDHasSuffix: String
+  clientMutationIDIsNil: Boolean
+  clientMutationIDNotNil: Boolean
+  clientMutationIDEqualFold: String
+  clientMutationIDContainsFold: String
+  """
+  source field predicates
+  """
+  source: String
+  sourceNEQ: String
+  sourceIn: [String!]
+  sourceNotIn: [String!]
+  sourceGT: String
+  sourceGTE: String
+  sourceLT: String
+  sourceLTE: String
+  sourceContains: String
+  sourceHasPrefix: String
+  sourceHasSuffix: String
+  sourceIsNil: Boolean
+  sourceNotNil: Boolean
+  sourceEqualFold: String
+  sourceContainsFold: String
   """
   merchant edge predicates
   """
@@ -4222,6 +4265,21 @@ type Mutation {
   updateSnapshot(id: ID!, input: UpdateSnapshotInput!): SnapshotEdge!
   deleteSnapshot(id: ID!): DeleteSnapshotPayload!
   refresh: Boolean!
+  """
+  Mint a personal access token for a household the current user belongs
+  to. Cookie-session only. The plaintext token is returned once.
+  """
+  createApiToken(
+    name: String!
+    householdID: ID!
+    scopes: [ApiTokenScope!]!
+    expiresAt: Time
+  ): CreateApiTokenPayload!
+  """
+  Revoke one of the current user's API tokens. Cookie-session only.
+  Returns false when no such token exists for the current user.
+  """
+  revokeApiToken(id: ID!): Boolean!
 }
 
 type DeleteHouseholdPayload {
@@ -4268,6 +4326,10 @@ input CreateInvestmentInputCustom {
 }
 
 input CreateExpenseInputCustom {
+  """
+  Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs.
+  """
+  clientMutationID: String
   merchantID: ID
   merchantName: String
   """
@@ -4281,6 +4343,10 @@ input CreateExpenseInputCustom {
 
 input CreateIncomeInputCustom {
   """
+  Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs.
+  """
+  clientMutationID: String
+  """
   Tags to attach, get-or-created by normalized name in the active household.
   """
   tagNames: [String!]
@@ -4291,6 +4357,10 @@ input CreateIncomeInputCustom {
 
 input CreateTransferInputCustom {
   """
+  Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs.
+  """
+  clientMutationID: String
+  """
   Tags to attach, get-or-created by normalized name in the active household.
   """
   tagNames: [String!]
@@ -4300,6 +4370,10 @@ input CreateTransferInputCustom {
 }
 
 input BuyInvestmentInputCustom {
+  """
+  Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs.
+  """
+  clientMutationID: String
   """
   Tags to attach, get-or-created by normalized name in the active household.
   """
@@ -4312,6 +4386,10 @@ input BuyInvestmentInputCustom {
 
 input SellInvestmentInputCustom {
   """
+  Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs.
+  """
+  clientMutationID: String
+  """
   Tags to attach, get-or-created by normalized name in the active household.
   """
   tagNames: [String!]
@@ -4322,6 +4400,10 @@ input SellInvestmentInputCustom {
 }
 
 input MoveInvestmentInputCustom {
+  """
+  Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs.
+  """
+  clientMutationID: String
   """
   Tags to attach, get-or-created by normalized name in the active household.
   """
@@ -4387,6 +4469,35 @@ type CategoryAggregate {
   category: TransactionCategory!
   total: String!
   transactionCount: Int!
+}
+
+"""
+Personal access token scope. WRITE also allows reading; READ is
+read-only and cannot run any mutation.
+"""
+enum ApiTokenScope {
+  READ
+  WRITE
+}
+
+"""
+A personal access token minted by the current user for one household.
+The token secret itself is only returned once, by createApiToken.
+"""
+type ApiToken {
+  id: ID!
+  name: String!
+  householdID: ID!
+  scopes: [ApiTokenScope!]!
+  expiresAt: Time
+  lastUsedAt: Time
+  createTime: Time!
+}
+
+type CreateApiTokenPayload {
+  "The plaintext token (corgi_pat_…). Shown once; only its hash is stored."
+  token: String!
+  apiToken: ApiToken!
 }
 
 schema {

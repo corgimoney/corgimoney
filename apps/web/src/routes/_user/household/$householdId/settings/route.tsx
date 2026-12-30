@@ -41,6 +41,9 @@ function RouteComponent() {
     members: {
       title: t`Members`,
     },
+    'api-tokens': {
+      title: t`API tokens`,
+    },
   }
 
   const pathname = useRouterState({

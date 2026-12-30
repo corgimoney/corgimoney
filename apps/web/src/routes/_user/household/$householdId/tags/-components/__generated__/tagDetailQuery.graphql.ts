@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<fe5a3236262b4d52b24093fbbf5ec0d7>>
+ * @generated SignedSource<<93e195f3c02c649636beb354d76420a7>>
  * @lightSyntaxTransform
  */
 
@@ -22,6 +22,21 @@ export type TransactionWhereInput = {
   categoryIDIn?: ReadonlyArray<string> | null | undefined;
   categoryIDNEQ?: string | null | undefined;
   categoryIDNotIn?: ReadonlyArray<string> | null | undefined;
+  clientMutationID?: string | null | undefined;
+  clientMutationIDContains?: string | null | undefined;
+  clientMutationIDContainsFold?: string | null | undefined;
+  clientMutationIDEqualFold?: string | null | undefined;
+  clientMutationIDGT?: string | null | undefined;
+  clientMutationIDGTE?: string | null | undefined;
+  clientMutationIDHasPrefix?: string | null | undefined;
+  clientMutationIDHasSuffix?: string | null | undefined;
+  clientMutationIDIn?: ReadonlyArray<string> | null | undefined;
+  clientMutationIDIsNil?: boolean | null | undefined;
+  clientMutationIDLT?: string | null | undefined;
+  clientMutationIDLTE?: string | null | undefined;
+  clientMutationIDNEQ?: string | null | undefined;
+  clientMutationIDNotIn?: ReadonlyArray<string> | null | undefined;
+  clientMutationIDNotNil?: boolean | null | undefined;
   createTime?: any | null | undefined;
   createTimeGT?: any | null | undefined;
   createTimeGTE?: any | null | undefined;
@@ -91,6 +106,21 @@ export type TransactionWhereInput = {
   or?: ReadonlyArray<TransactionWhereInput> | null | undefined;
   pending?: boolean | null | undefined;
   pendingNEQ?: boolean | null | undefined;
+  source?: string | null | undefined;
+  sourceContains?: string | null | undefined;
+  sourceContainsFold?: string | null | undefined;
+  sourceEqualFold?: string | null | undefined;
+  sourceGT?: string | null | undefined;
+  sourceGTE?: string | null | undefined;
+  sourceHasPrefix?: string | null | undefined;
+  sourceHasSuffix?: string | null | undefined;
+  sourceIn?: ReadonlyArray<string> | null | undefined;
+  sourceIsNil?: boolean | null | undefined;
+  sourceLT?: string | null | undefined;
+  sourceLTE?: string | null | undefined;
+  sourceNEQ?: string | null | undefined;
+  sourceNotIn?: ReadonlyArray<string> | null | undefined;
+  sourceNotNil?: boolean | null | undefined;
   updateTime?: any | null | undefined;
   updateTimeGT?: any | null | undefined;
   updateTimeGTE?: any | null | undefined;
