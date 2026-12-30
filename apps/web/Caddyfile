@@ -33,6 +33,11 @@
 		# Keep service-to-service requests inside Railway's private network.
 		reverse_proxy {$API_UPSTREAM:http://server.railway.internal:8080} {
 			header_up Host {upstream_hostport}
+			# Overwrite X-Forwarded-For with the client IP Caddy resolved
+			# using trusted_proxies above, so the API sees one trustworthy
+			# address instead of the raw Cloudflare/Railway proxy chain
+			# (which the API would otherwise mistake for the client).
+			header_up X-Forwarded-For {client_ip}
 		}
 	}
 

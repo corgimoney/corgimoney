@@ -18,7 +18,6 @@ import (
 
 	_ "corgimoney.com/ent/runtime"
 	"corgimoney.com/gql"
-	"github.com/go-chi/httprate"
 
 	"corgimoney.com/cmd/server/auth"
 	"corgimoney.com/cmd/server/config"
@@ -188,10 +187,12 @@ func main() {
 	r.Use(middleware.Recoverer)
 	r.Use(middleware.RequestID)
 	r.Use(middleware.Compress(5))
-	r.Use(middleware.ClientIPFromRemoteAddr)
-	r.Use(httprate.LimitBy(100, time.Minute, func(req *http.Request) (string, error) {
-		return httprate.CanonicalizeIP(middleware.GetClientIP(req.Context())), nil
-	}))
+	// Resolve the real client IP (X-Forwarded-For only from trusted proxy
+	// hops). Rate limiting itself is per-route-group below: per-user for
+	// GraphQL, per-IP for unauthenticated endpoints, none for /health.
+	// See ratelimit.go.
+	r.Use(clientIPMiddleware)
+	ipRateLimiter := newIPRateLimiter()
 	r.Use(sentryMiddleware.Handle) // must be after Recoverer
 
 	// Setup GQL
@@ -211,13 +212,14 @@ func main() {
 
 	r.Group(func(r chi.Router) {
 		r.Use(sessionManager.LoadAndSave)
+		r.Use(queryRateLimiter(sessionManager))
 		r.Use(auth.RequireCSRFHeader)
 		r.Use(auth.Middleware(sessionManager, entClient))
 
 		r.Handle("/query", gqlHandler)
 	})
 
-	r.Handle("/", playground.Handler("GraphQL playground", "/query"))
+	r.With(ipRateLimiter).Handle("/", playground.Handler("GraphQL playground", "/query"))
 
 	// Auth routes. Everything runs on the app origin: in prod Caddy
 	// proxies /api/auth/* to this server like the rest of /api/*, so the
@@ -226,6 +228,7 @@ func main() {
 	// handoff, and no credential in any redirect URL.
 	r.Group(func(r chi.Router) {
 		r.Use(sessionManager.LoadAndSave)
+		r.Use(ipRateLimiter)
 
 		r.Get("/auth/{provider}/callback", func(res http.ResponseWriter, req *http.Request) {
 			provider := req.PathValue("provider")
@@ -273,9 +276,10 @@ func main() {
 		r.With(auth.RequireCSRFHeader).Post("/auth/logout", sessionHandler.Logout)
 	})
 
-	r.Get("/auth/{provider}", gothic.BeginAuthHandler)
+	r.With(ipRateLimiter).Get("/auth/{provider}", gothic.BeginAuthHandler)
 
-	// Health check endpoint
+	// Health check endpoint. Deliberately not rate limited: platform
+	// health probes must never compete with user traffic.
 	r.Get(
 		"/health",
 		http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
