@@ -169,7 +169,7 @@ ports 3000 or 5173, and do not start a second app process outside `just worktree
 - Frontend uses `ky` HTTP client (not `fetch`) inside `apps/web/src/environment.ts` for the GraphQL transport. App code never calls `ky` or `fetch` directly — Relay only.
 - Data invalidation: Relay `useSubscribeToInvalidationState` + `invalidateRecord()` on the household record (no GraphQL subscriptions, no WebSocket)
 - Observability: Sentry (BE + FE) + OpenTelemetry tracing on the GraphQL handler (`gqlgen-opentelemetry` + Sentry OTel span processor). `SENTRY_DSN` / `VITE_SENTRY_DSN` env vars.
-- Rate limiting: `httprate.LimitByIP(100, time.Minute)` on all routes (Chi middleware)
+- Rate limiting: per-user 600/min for authenticated GraphQL, per-IP 60/min for unauthenticated endpoints, `/health` exempt; client IP from X-Forwarded-For only via trusted proxy hops (see `apps/api/cmd/server/ratelimit.go`)
 - Market data: EODHD provider when `EODHD_API_KEY` is set, otherwise Yahoo Finance fallback (see `apps/api/internal/market`)
 - Dev login shortcut: `/auth/local/callback` creates a session for `joey@corgimoney.com` when `!cfg.IsProd` (uses `PrivacyBypass` context)
 - Tests: 3 Go test files in `apps/api/gql/` (member mutations, aggregations, view-user resolvers) + `apps/api/ent/rules/privacy_test.go`. Frontend: Vitest configured, minimal coverage today (`apps/web/src/lib/date-range.test.ts`).
