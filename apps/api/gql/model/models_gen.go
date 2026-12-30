@@ -3,6 +3,10 @@
 package model
 
 import (
+	"bytes"
+	"fmt"
+	"io"
+	"strconv"
 	"time"
 
 	"corgimoney.com/ent"
@@ -17,6 +21,8 @@ type AddHouseholdUserInput struct {
 }
 
 type BuyInvestmentInputCustom struct {
+	// Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs.
+	ClientMutationID *string `json:"clientMutationID,omitempty"`
 	// Tags to attach, get-or-created by normalized name in the active household.
 	TagNames         []string                           `json:"tagNames,omitempty"`
 	Transaction      *ent.CreateTransactionInput        `json:"transaction"`
@@ -38,9 +44,17 @@ type CategoryTypeAggregate struct {
 	Categories       []*CategoryAggregate     `json:"categories"`
 }
 
+type CreateAPITokenPayload struct {
+	// The plaintext token (corgi_pat_…). Shown once; only its hash is stored.
+	Token    string        `json:"token"`
+	APIToken *ent.ApiToken `json:"apiToken"`
+}
+
 type CreateExpenseInputCustom struct {
-	MerchantID   *int    `json:"merchantID,omitempty"`
-	MerchantName *string `json:"merchantName,omitempty"`
+	// Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs.
+	ClientMutationID *string `json:"clientMutationID,omitempty"`
+	MerchantID       *int    `json:"merchantID,omitempty"`
+	MerchantName     *string `json:"merchantName,omitempty"`
 	// Tags to attach, get-or-created by normalized name in the active household.
 	TagNames         []string                           `json:"tagNames,omitempty"`
 	Transaction      *ent.CreateTransactionInput        `json:"transaction"`
@@ -54,6 +68,8 @@ type CreateHouseholdInputCustom struct {
 }
 
 type CreateIncomeInputCustom struct {
+	// Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs.
+	ClientMutationID *string `json:"clientMutationID,omitempty"`
 	// Tags to attach, get-or-created by normalized name in the active household.
 	TagNames         []string                           `json:"tagNames,omitempty"`
 	Transaction      *ent.CreateTransactionInput        `json:"transaction"`
@@ -67,6 +83,8 @@ type CreateInvestmentInputCustom struct {
 }
 
 type CreateTransferInputCustom struct {
+	// Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs.
+	ClientMutationID *string `json:"clientMutationID,omitempty"`
 	// Tags to attach, get-or-created by normalized name in the active household.
 	TagNames           []string                           `json:"tagNames,omitempty"`
 	Transaction        *ent.CreateTransactionInput        `json:"transaction"`
@@ -163,6 +181,8 @@ type MergeMerchantPayload struct {
 }
 
 type MoveInvestmentInputCustom struct {
+	// Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs.
+	ClientMutationID *string `json:"clientMutationID,omitempty"`
 	// Tags to attach, get-or-created by normalized name in the active household.
 	TagNames       []string                           `json:"tagNames,omitempty"`
 	Transaction    *ent.CreateTransactionInput        `json:"transaction"`
@@ -180,6 +200,8 @@ type ReviewAccountVersion struct {
 }
 
 type SellInvestmentInputCustom struct {
+	// Optional idempotency key: retrying with the same key in the same household returns the originally created transaction instead of creating a duplicate, even if the payload differs.
+	ClientMutationID *string `json:"clientMutationID,omitempty"`
 	// Tags to attach, get-or-created by normalized name in the active household.
 	TagNames         []string                           `json:"tagNames,omitempty"`
 	Transaction      *ent.CreateTransactionInput        `json:"transaction"`
@@ -297,4 +319,61 @@ type TagSummary struct {
 type TimePeriodInput struct {
 	StartDate time.Time `json:"startDate"`
 	EndDate   time.Time `json:"endDate"`
+}
+
+// Personal access token scope. WRITE also allows reading; READ is
+// read-only and cannot run any mutation.
+type APITokenScope string
+
+const (
+	APITokenScopeRead  APITokenScope = "READ"
+	APITokenScopeWrite APITokenScope = "WRITE"
+)
+
+var AllAPITokenScope = []APITokenScope{
+	APITokenScopeRead,
+	APITokenScopeWrite,
+}
+
+func (e APITokenScope) IsValid() bool {
+	switch e {
+	case APITokenScopeRead, APITokenScopeWrite:
+		return true
+	}
+	return false
+}
+
+func (e APITokenScope) String() string {
+	return string(e)
+}
+
+func (e *APITokenScope) UnmarshalGQL(v any) error {
+	str, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("enums must be strings")
+	}
+
+	*e = APITokenScope(str)
+	if !e.IsValid() {
+		return fmt.Errorf("%s is not a valid ApiTokenScope", str)
+	}
+	return nil
+}
+
+func (e APITokenScope) MarshalGQL(w io.Writer) {
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *APITokenScope) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e APITokenScope) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
 }

@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-CN\n"
 
+#. placeholder {0}: revokeTarget.name
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "\"{0}\" will stop working immediately. Anything using it will lose access to this household."
+msgstr "“{0}”将立即失效，使用它的工具将无法再访问这个家庭。"
+
 #. placeholder {0}: transactions.length
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-table.tsx
 msgid "{0, plural, one {# transaction loaded} other {# transactions loaded}}"
@@ -133,12 +138,17 @@ msgid "1 month"
 msgstr "1 个月"
 
 #: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart.tsx
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
 msgid "1 year"
 msgstr "1 年"
 
 #: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart.tsx
 msgid "3 months"
 msgstr "3 个月"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "30 days"
+msgstr "30 天"
 
 #: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart.tsx
 msgid "6 months"
@@ -147,6 +157,10 @@ msgstr "6 个月"
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 msgid "7 8 9 on the top row of the transaction number pad. Saved automatically on this device."
 msgstr "交易数字键盘的首行为 7 8 9。设置会自动保存在此设备上。"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "90 days"
+msgstr "90 天"
 
 #: src/routes/login.index.tsx
 msgid "A clearer view of your money starts here."
@@ -171,6 +185,10 @@ msgstr "清晰的名称和标志，让账户更容易辨认。"
 #: src/components/review-journal.tsx
 msgid "A record of what you reviewed, and what was happening in your life."
 msgstr "记录每次财务回顾，也记录当时的生活。"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Access"
+msgstr "访问权限"
 
 #: src/components/transaction-power-search.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
@@ -408,6 +426,19 @@ msgstr "金额按本次回顾保存的汇率换算。"
 msgid "An unexpected error occurred. Please try again."
 msgstr "发生意外错误，请重试。"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "API token"
+msgstr "API 令牌"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "API token revoked."
+msgstr "API 令牌已撤销。"
+
+#: src/constant.ts
+#: src/routes/_user/household/$householdId/settings/route.tsx
+msgid "API tokens"
+msgstr "API 令牌"
+
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 msgid "Appearance"
 msgstr "外观"
@@ -555,6 +586,7 @@ msgstr "计算器式"
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-editor.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merge-merchant.tsx
 #: src/routes/_user/household/$householdId/settings/-components/add-member-dialog.tsx
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 #: src/routes/_user/household/$householdId/settings/-components/members-settings.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/edit-subscription.tsx
@@ -784,6 +816,14 @@ msgstr "包含"
 msgid "Continue with Google"
 msgstr "使用 Google 继续"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Copy this token now and store it somewhere safe. It is shown only once and cannot be recovered later."
+msgstr "请立即复制这个令牌并妥善保存。它只会显示这一次，之后无法找回。"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Copy token"
+msgstr "复制令牌"
+
 #: src/routes/_user/household/$householdId/subscriptions/-components/subscriptions-panel.tsx
 msgid "Cost (High to Low)"
 msgstr "费用从高到低"
@@ -805,6 +845,14 @@ msgstr "每次付款金额"
 #: src/routes/_user/household/$householdId/tags/-components/tag-editor.tsx
 msgid "Could not add this tag. It may already exist."
 msgstr "无法添加此标签，它可能已存在。"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Could not copy the token. Copy it manually instead."
+msgstr "无法复制令牌，请手动复制。"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Could not create the API token. Please try again."
+msgstr "无法创建 API 令牌，请重试。"
 
 #: src/components/transaction-composer/delete-confirmation.tsx
 msgid "Could not delete this transaction. Please try again."
@@ -838,6 +886,10 @@ msgstr "无法加载交易"
 msgid "Could not merge these merchants. Please try again."
 msgstr "无法合并商户，请重试。"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Could not revoke the API token. Please try again."
+msgstr "无法撤销 API 令牌，请重试。"
+
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-editor.tsx
 msgid "Could not save this merchant. Check the name and website domain, then try again."
 msgstr "无法保存商户，请检查名称和网站域名后重试。"
@@ -870,9 +922,17 @@ msgstr "笔数"
 msgid "Create"
 msgstr "创建"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Create a token to let an agent or script access this household."
+msgstr "创建一个令牌，让智能体或脚本可以访问这个家庭。"
+
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 msgid "Create account"
 msgstr "创建账户"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Create API token"
+msgstr "创建 API 令牌"
 
 #: src/routes/_user/household/new.tsx
 msgid "Create demo"
@@ -886,14 +946,24 @@ msgstr "创建家庭"
 msgid "Create snapshot"
 msgstr "创建快照"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Create token"
+msgstr "创建令牌"
+
 #: src/routes/_user/household/new.tsx
 msgid "Create Your Household"
 msgstr "创建你的家庭"
+
+#. placeholder {0}: formatDate(token.createTime)
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Created {0}"
+msgstr "创建于 {0}"
 
 #: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
 #: src/routes/_user/household/new.tsx
 msgid "Creating..."
@@ -1099,12 +1169,17 @@ msgid "does not contain"
 msgstr "不包含"
 
 #: src/components/transaction-composer/composer.tsx
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
 msgid "Done"
 msgstr "完成"
 
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
 msgid "e.g. BTC-CAD"
 msgstr "例如 BTC-CAD"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "e.g. Claude"
+msgstr "例如 Claude"
 
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
 msgid "e.g. iShares Core Equity ETF Portfolio"
@@ -1296,6 +1371,15 @@ msgstr "支出"
 msgid "Expenses without a merchant. Open a transaction to assign one."
 msgstr "尚未关联商户的支出。打开交易即可选择商户。"
 
+#. placeholder {0}: formatDate(token.expiresAt)
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Expires {0}"
+msgstr "将于 {0} 过期"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Expiry"
+msgstr "有效期"
+
 #: src/routes/_user/household/$householdId/-components/snapshot-dialog.tsx
 msgid "Failed to save snapshot: {error}"
 msgstr "无法保存快照：{error}"
@@ -1363,6 +1447,10 @@ msgstr "通用"
 #: src/routes/_user/household/$householdId/settings/route.tsx
 msgid "General settings"
 msgstr "通用设置"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Give the token a name."
+msgstr "请给令牌起个名称。"
 
 #: src/components/generic-error.tsx
 #: src/components/not-found-error.tsx
@@ -1669,6 +1757,15 @@ msgstr "金额从大到小"
 msgid "Last confirmed average"
 msgstr "上次确认的平均成本"
 
+#. placeholder {0}: formatDate(token.lastUsedAt)
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Last used {0}"
+msgstr "上次使用于 {0}"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Last used: Never"
+msgstr "从未使用"
+
 #: src/components/date-period-filter.tsx
 msgid "Last week"
 msgstr "上周"
@@ -1944,6 +2041,7 @@ msgstr "我的家庭"
 #: src/routes/_user/household/$householdId/categories/-components/edit-category.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/edit-subscription.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
@@ -1974,6 +2072,7 @@ msgid "Net Worth"
 msgstr "净资产"
 
 #: src/lib/time.ts
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
 msgid "Never"
 msgstr "从未"
 
@@ -2051,6 +2150,10 @@ msgstr "未找到账户"
 msgid "No activity yet"
 msgstr "暂无记录"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "No API tokens yet"
+msgstr "还没有 API 令牌"
+
 #: src/routes/_user/household/$householdId/settings/-components/account-settings.tsx
 msgid "No archived accounts"
 msgstr "没有已归档账户"
@@ -2066,6 +2169,10 @@ msgstr "未找到货币。"
 #: src/routes/_user/household/$householdId/route.tsx
 msgid "No data was refreshed"
 msgstr "没有刷新任何数据"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "No expiry"
+msgstr "永不过期"
 
 #: src/routes/_user/household/$householdId/accounts/-components/account-ledger-row.tsx
 msgid "No holdings"
@@ -2261,6 +2368,10 @@ msgstr "每股"
 msgid "Permanently remove this household and all its data."
 msgstr "永久删除此家庭及其所有数据。"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Personal access tokens let agents, scripts, and other tools access this household through the API and the MCP endpoint at /api/mcp. Each token is tied to you and this household, so treat it like a password."
+msgstr "个人访问令牌让智能体、脚本和其他工具可以通过 API 以及 /api/mcp 的 MCP 端点访问这个家庭。每个令牌都与你和这个家庭绑定，请像对待密码一样保管它。"
+
 #: src/routes/login.index.tsx
 msgid "Personal finances. Shared perspective."
 msgstr "个人财务，家人共览。"
@@ -2410,9 +2521,21 @@ msgstr "商家排名依据"
 msgid "Rank tags by"
 msgstr "标签排序方式"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Read"
+msgstr "读取"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Read + write"
+msgstr "读取 + 写入"
+
 #: src/components/review-journal.tsx
 msgid "Read entry"
 msgstr "阅读记录"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Read only"
+msgstr "仅读取"
 
 #: src/constant.ts
 msgid "Real estate or other valuable property"
@@ -2513,6 +2636,27 @@ msgstr "重新核对最新持仓"
 #: src/routes/_user/household/$householdId/-components/snapshot-dialog.tsx
 msgid "Review your net worth"
 msgstr "回顾你的净资产"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Revoke"
+msgstr "撤销"
+
+#. placeholder {0}: token.name
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Revoke {0}"
+msgstr "撤销 {0}"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Revoke API token?"
+msgstr "撤销 API 令牌？"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Revoke token"
+msgstr "撤销令牌"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Revoking..."
+msgstr "正在撤销…"
 
 #: src/routes/_user/household/$householdId/settings/-components/add-member-dialog.tsx
 msgid "Role"
@@ -2943,6 +3087,10 @@ msgstr "标签：{0}"
 msgid "Tags: {joined}"
 msgstr "标签：{joined}"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "That token no longer exists."
+msgstr "该令牌已不存在。"
+
 #: src/routes/_user/household/$householdId/settings/-components/add-member-dialog.tsx
 msgid "That user is already a household member."
 msgstr "该用户已经是家庭成员。"
@@ -3057,6 +3205,14 @@ msgstr "今天"
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-table.tsx
 msgid "Today"
 msgstr "今天"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Token copied."
+msgstr "令牌已复制。"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Token names can be at most 80 characters."
+msgstr "令牌名称最多 80 个字符。"
 
 #: src/lib/date-range.ts
 msgid "tomorrow"
@@ -3330,6 +3486,10 @@ msgstr "欢迎加入 {name}！你的家庭已创建。"
 msgid "What happened today? Money decisions, milestones, or anything you want to remember."
 msgstr "今天发生了什么？记下财务决定、重要时刻，或任何想留下的回忆。"
 
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Write"
+msgstr "写入"
+
 #: src/components/date-period-filter.tsx
 #: src/hooks/use-finance-label.ts
 msgid "Year"
@@ -3386,6 +3546,10 @@ msgstr "你的日记（可选）"
 #: src/routes/login.index.tsx
 msgid "Your money,<0/>made clearer."
 msgstr "每一笔钱，<0/>都更清楚。"
+
+#: src/routes/_user/household/$householdId/settings/-components/api-tokens-settings.tsx
+msgid "Your new API token"
+msgstr "你的新 API 令牌"
 
 #: src/routes/login.index.tsx
 msgid "YOUR NEXT CHAPTER"

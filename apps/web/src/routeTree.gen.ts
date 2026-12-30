@@ -41,6 +41,7 @@ import { Route as UserHouseholdHouseholdIdMerchantsMerchantIdRouteImport } from 
 import { Route as UserHouseholdHouseholdIdMerchantsUnassignedRouteImport } from './routes/_user/household/$householdId/merchants/unassigned'
 import { Route as UserHouseholdHouseholdIdSettingsIndexRouteImport } from './routes/_user/household/$householdId/settings/index'
 import { Route as UserHouseholdHouseholdIdSettingsAccountsRouteImport } from './routes/_user/household/$householdId/settings/accounts'
+import { Route as UserHouseholdHouseholdIdSettingsApiTokensRouteImport } from './routes/_user/household/$householdId/settings/api-tokens'
 import { Route as UserHouseholdHouseholdIdSettingsGeneralRouteImport } from './routes/_user/household/$householdId/settings/general'
 import { Route as UserHouseholdHouseholdIdSettingsMembersRouteImport } from './routes/_user/household/$householdId/settings/members'
 import { Route as UserHouseholdHouseholdIdSubscriptionsIndexRouteImport } from './routes/_user/household/$householdId/subscriptions/index'
@@ -240,6 +241,12 @@ const UserHouseholdHouseholdIdSettingsAccountsRoute =
     path: '/accounts',
     getParentRoute: () => UserHouseholdHouseholdIdSettingsRouteRoute,
   } as any)
+const UserHouseholdHouseholdIdSettingsApiTokensRoute =
+  UserHouseholdHouseholdIdSettingsApiTokensRouteImport.update({
+    id: '/api-tokens',
+    path: '/api-tokens',
+    getParentRoute: () => UserHouseholdHouseholdIdSettingsRouteRoute,
+  } as any)
 const UserHouseholdHouseholdIdSettingsGeneralRoute =
   UserHouseholdHouseholdIdSettingsGeneralRouteImport.update({
     id: '/general',
@@ -333,6 +340,7 @@ export interface FileRoutesByFullPath {
   '/household/$householdId/merchants/$merchantId': typeof UserHouseholdHouseholdIdMerchantsMerchantIdRoute
   '/household/$householdId/merchants/unassigned': typeof UserHouseholdHouseholdIdMerchantsUnassignedRoute
   '/household/$householdId/settings/accounts': typeof UserHouseholdHouseholdIdSettingsAccountsRoute
+  '/household/$householdId/settings/api-tokens': typeof UserHouseholdHouseholdIdSettingsApiTokensRoute
   '/household/$householdId/settings/general': typeof UserHouseholdHouseholdIdSettingsGeneralRoute
   '/household/$householdId/settings/members': typeof UserHouseholdHouseholdIdSettingsMembersRoute
   '/household/$householdId/subscriptions/$subscriptionId': typeof UserHouseholdHouseholdIdSubscriptionsSubscriptionIdRoute
@@ -366,6 +374,7 @@ export interface FileRoutesByTo {
   '/household/$householdId/merchants/$merchantId': typeof UserHouseholdHouseholdIdMerchantsMerchantIdRoute
   '/household/$householdId/merchants/unassigned': typeof UserHouseholdHouseholdIdMerchantsUnassignedRoute
   '/household/$householdId/settings/accounts': typeof UserHouseholdHouseholdIdSettingsAccountsRoute
+  '/household/$householdId/settings/api-tokens': typeof UserHouseholdHouseholdIdSettingsApiTokensRoute
   '/household/$householdId/settings/general': typeof UserHouseholdHouseholdIdSettingsGeneralRoute
   '/household/$householdId/settings/members': typeof UserHouseholdHouseholdIdSettingsMembersRoute
   '/household/$householdId/subscriptions/$subscriptionId': typeof UserHouseholdHouseholdIdSubscriptionsSubscriptionIdRoute
@@ -412,6 +421,7 @@ export interface FileRoutesById {
   '/_user/household/$householdId/merchants/$merchantId': typeof UserHouseholdHouseholdIdMerchantsMerchantIdRoute
   '/_user/household/$householdId/merchants/unassigned': typeof UserHouseholdHouseholdIdMerchantsUnassignedRoute
   '/_user/household/$householdId/settings/accounts': typeof UserHouseholdHouseholdIdSettingsAccountsRoute
+  '/_user/household/$householdId/settings/api-tokens': typeof UserHouseholdHouseholdIdSettingsApiTokensRoute
   '/_user/household/$householdId/settings/general': typeof UserHouseholdHouseholdIdSettingsGeneralRoute
   '/_user/household/$householdId/settings/members': typeof UserHouseholdHouseholdIdSettingsMembersRoute
   '/_user/household/$householdId/subscriptions/$subscriptionId': typeof UserHouseholdHouseholdIdSubscriptionsSubscriptionIdRoute
@@ -459,6 +469,7 @@ export interface FileRouteTypes {
     | '/household/$householdId/merchants/$merchantId'
     | '/household/$householdId/merchants/unassigned'
     | '/household/$householdId/settings/accounts'
+    | '/household/$householdId/settings/api-tokens'
     | '/household/$householdId/settings/general'
     | '/household/$householdId/settings/members'
     | '/household/$householdId/subscriptions/$subscriptionId'
@@ -492,6 +503,7 @@ export interface FileRouteTypes {
     | '/household/$householdId/merchants/$merchantId'
     | '/household/$householdId/merchants/unassigned'
     | '/household/$householdId/settings/accounts'
+    | '/household/$householdId/settings/api-tokens'
     | '/household/$householdId/settings/general'
     | '/household/$householdId/settings/members'
     | '/household/$householdId/subscriptions/$subscriptionId'
@@ -537,6 +549,7 @@ export interface FileRouteTypes {
     | '/_user/household/$householdId/merchants/$merchantId'
     | '/_user/household/$householdId/merchants/unassigned'
     | '/_user/household/$householdId/settings/accounts'
+    | '/_user/household/$householdId/settings/api-tokens'
     | '/_user/household/$householdId/settings/general'
     | '/_user/household/$householdId/settings/members'
     | '/_user/household/$householdId/subscriptions/$subscriptionId'
@@ -789,6 +802,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UserHouseholdHouseholdIdSettingsAccountsRouteImport
       parentRoute: typeof UserHouseholdHouseholdIdSettingsRouteRoute
     }
+    '/_user/household/$householdId/settings/api-tokens': {
+      id: '/_user/household/$householdId/settings/api-tokens'
+      path: '/api-tokens'
+      fullPath: '/household/$householdId/settings/api-tokens'
+      preLoaderRoute: typeof UserHouseholdHouseholdIdSettingsApiTokensRouteImport
+      parentRoute: typeof UserHouseholdHouseholdIdSettingsRouteRoute
+    }
     '/_user/household/$householdId/settings/general': {
       id: '/_user/household/$householdId/settings/general'
       path: '/general'
@@ -988,6 +1008,7 @@ const UserHouseholdHouseholdIdMerchantsRouteRouteWithChildren =
 
 interface UserHouseholdHouseholdIdSettingsRouteRouteChildren {
   UserHouseholdHouseholdIdSettingsAccountsRoute: typeof UserHouseholdHouseholdIdSettingsAccountsRoute
+  UserHouseholdHouseholdIdSettingsApiTokensRoute: typeof UserHouseholdHouseholdIdSettingsApiTokensRoute
   UserHouseholdHouseholdIdSettingsGeneralRoute: typeof UserHouseholdHouseholdIdSettingsGeneralRoute
   UserHouseholdHouseholdIdSettingsMembersRoute: typeof UserHouseholdHouseholdIdSettingsMembersRoute
   UserHouseholdHouseholdIdSettingsIndexRoute: typeof UserHouseholdHouseholdIdSettingsIndexRoute
@@ -997,6 +1018,8 @@ const UserHouseholdHouseholdIdSettingsRouteRouteChildren: UserHouseholdHousehold
   {
     UserHouseholdHouseholdIdSettingsAccountsRoute:
       UserHouseholdHouseholdIdSettingsAccountsRoute,
+    UserHouseholdHouseholdIdSettingsApiTokensRoute:
+      UserHouseholdHouseholdIdSettingsApiTokensRoute,
     UserHouseholdHouseholdIdSettingsGeneralRoute:
       UserHouseholdHouseholdIdSettingsGeneralRoute,
     UserHouseholdHouseholdIdSettingsMembersRoute:

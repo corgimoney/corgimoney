@@ -14,6 +14,7 @@ import {
   StoreIcon,
   TagIcon,
   HashIcon,
+  KeyRoundIcon,
   TrendingUpIcon,
 } from 'lucide-react'
 
@@ -261,6 +262,12 @@ export const SETTINGS_NAV = [
     value: 'members',
     icon: UsersIcon,
     link: { to: '/household/$householdId/settings/members' },
+  },
+  {
+    name: msg`API tokens`,
+    value: 'api-tokens',
+    icon: KeyRoundIcon,
+    link: { to: '/household/$householdId/settings/api-tokens' },
   },
 ] as const satisfies ReadonlyArray<{
   name: MessageDescriptor

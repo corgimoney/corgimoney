@@ -46,3 +46,9 @@ models:
     fields:
       latestTransaction:
         resolver: true
+  # ApiToken is autobound to ent.ApiToken; scopes is derived from the
+  # can_read/can_write columns by a field resolver.
+  ApiToken:
+    fields:
+      scopes:
+        resolver: true

@@ -3,6 +3,12 @@ extend type Query {
   household: Household!
   userHousehold: UserHousehold!
 
+  """
+  The current user's API tokens in the current household. Cookie-session
+  only: a request authenticated with an API token cannot list tokens.
+  """
+  apiTokens: [ApiToken!]!
+
   stockQuote(symbol: String!): StockQuoteResult
   cryptoQuote(symbol: String!): CryptoQuoteResult
 }
@@ -51,3 +57,32 @@ type CategoryAggregate {
   transactionCount: Int!
 }
 
+
+"""
+Personal access token scope. WRITE also allows reading; READ is
+read-only and cannot run any mutation.
+"""
+enum ApiTokenScope {
+  READ
+  WRITE
+}
+
+"""
+A personal access token minted by the current user for one household.
+The token secret itself is only returned once, by createApiToken.
+"""
+type ApiToken {
+  id: ID!
+  name: String!
+  householdID: ID!
+  scopes: [ApiTokenScope!]!
+  expiresAt: Time
+  lastUsedAt: Time
+  createTime: Time!
+}
+
+type CreateApiTokenPayload {
+  "The plaintext token (corgi_pat_…). Shown once; only its hash is stored."
+  token: String!
+  apiToken: ApiToken!
+}
