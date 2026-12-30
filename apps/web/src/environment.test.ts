@@ -7,7 +7,9 @@ import { fetchGraphQL } from './environment'
 vi.mock('./env', () => ({
   env: { VITE_SERVER_URL: 'https://api.example.test' },
 }))
-vi.mock('ky', () => ({ default: { post: vi.fn() } }))
+vi.mock('ky', () => ({
+  default: { post: vi.fn(), create: () => ({ get: vi.fn(), post: vi.fn() }) },
+}))
 
 const request: RequestParameters = {
   name: 'TestQuery',
@@ -38,7 +40,6 @@ beforeEach(() => {
   post.mockReset()
   vi.stubGlobal('crypto', webcrypto)
   const values: Record<string, string> = {
-    token: 'test-token',
     householdId: '7',
     displayCurrencyId: '9',
   }
@@ -58,10 +59,11 @@ describe('Relay automatic persisted queries', () => {
       {
         headers: {
           'Content-Type': 'application/json',
-          Authorization: 'Bearer test-token',
+          'X-Requested-With': 'XMLHttpRequest',
           'X-Household-ID': '7',
           'X-Display-Currency-ID': '9',
         },
+        credentials: 'include',
         json: {
           operationName: request.name,
           variables: { id: 42 },

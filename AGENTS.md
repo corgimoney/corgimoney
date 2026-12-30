@@ -38,7 +38,7 @@ corgimoney/
 | Add frontend component     | Route: `-components/`, Shared: `apps/web/src/components/` | See `apps/web/AGENTS.md`                             |
 | Add custom hook            | `apps/web/src/hooks/`                                     | Context+Relay fragment pattern                  |
 | Add utility                | `apps/web/src/lib/`                                       | Direct imports, no barrel files (except relay/) |
-| Modify auth flow           | `apps/api/cmd/server/auth/` + `apps/api/cmd/server/main.go`            | JWT + Goth OAuth                                |
+| Modify auth flow           | `apps/api/cmd/server/auth/` + `apps/api/cmd/server/main.go`            | scs sessions + Goth OAuth                                |
 | Database migration         | `just migrate <name>` then `just migrate-hash`       | Atlas-managed                                   |
 | Environment vars           | `apps/api/.env` (backend), `apps/web/.env` (frontend)              | See `.env.example` files                        |
 
@@ -69,7 +69,7 @@ Privacy rules (`apps/api/ent/rules/privacy.go`) enforce access control: `FilterB
 - **Routing**: TanStack Router only (not React Router)
 - **Decimal fields**: PostgreSQL `numeric(36,18)` for money
 - **GraphQL IDs**: `IntID` (Go int, not string)
-- **Auth headers**: `Authorization: Bearer <jwt>`, `X-Household-ID`, `X-Display-Currency-ID`
+- **Auth**: httpOnly session cookie (scs, server-side) + `X-Requested-With` CSRF header, `X-Household-ID`, `X-Display-Currency-ID`
 - **Generated code**: Never edit files in `__generated__/`, `apps/api/ent/*.go` (except `apps/api/ent/schema/`), `apps/api/gql/generated.go`, `apps/api/gql/ent.graphql`, `contracts/graphql/schema.graphql`, `routeTree.gen.ts`
 
 ## ANTI-PATTERNS (THIS PROJECT)
@@ -147,7 +147,7 @@ ports 3000 or 5173, and do not start a second app process outside `just worktree
 | ORM            | Ent                       | 0.14.5   |
 | GraphQL (BE)   | gqlgen                    | 0.17.86  |
 | HTTP Router    | Chi v5                    | 5.2.4    |
-| Auth           | JWT + Goth (Google OAuth) | —        |
+| Auth           | scs sessions + Goth (Google OAuth) | —        |
 | Database       | PostgreSQL 17             | —        |
 | Cache          | Redis 8.2                 | —        |
 | Language (FE)  | TypeScript                | 5.9.3    |
@@ -171,7 +171,7 @@ ports 3000 or 5173, and do not start a second app process outside `just worktree
 - Observability: Sentry (BE + FE) + OpenTelemetry tracing on the GraphQL handler (`gqlgen-opentelemetry` + Sentry OTel span processor). `SENTRY_DSN` / `VITE_SENTRY_DSN` env vars.
 - Rate limiting: `httprate.LimitByIP(100, time.Minute)` on all routes (Chi middleware)
 - Market data: EODHD provider when `EODHD_API_KEY` is set, otherwise Yahoo Finance fallback (see `apps/api/internal/market`)
-- Dev login shortcut: `/auth/local/callback` issues a JWT for `joey@corgimoney.com` when `!cfg.IsProd` (uses `PrivacyBypass` context)
+- Dev login shortcut: `/auth/local/callback` creates a session for `joey@corgimoney.com` when `!cfg.IsProd` (uses `PrivacyBypass` context)
 - Tests: 3 Go test files in `apps/api/gql/` (member mutations, aggregations, view-user resolvers) + `apps/api/ent/rules/privacy_test.go`. Frontend: Vitest configured, minimal coverage today (`apps/web/src/lib/date-range.test.ts`).
 - CI (`.github/workflows/ci.yml`): frontend Vitest + Prettier + ESLint + TSC + Vite build, server `golangci-lint v2.15.0` + `go mod tidy` + `go build ./...`
 - Not implemented (by design today): GraphQL subscriptions, WebSocket/SSE push, background job queue, cron jobs, feature flags, A/B tests

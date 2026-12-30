@@ -18,7 +18,8 @@ import {
 } from 'lucide-react'
 
 export const LOCAL_STORAGE_HOUSEHOLD_ID_KEY = 'householdId'
-export const LOCAL_STORAGE_TOKEN_KEY = 'token'
+// Pre-session JWTs lived here. Kept only so logout/bootstrap can delete it.
+export const LEGACY_LOCAL_STORAGE_TOKEN_KEY = 'token'
 export const LOCAL_STORAGE_PRIVACY_MODE_KEY = 'privacyMode'
 export const LOCAL_STORAGE_THEME_KEY = 'theme'
 export const LOCAL_STORAGE_RND_POSITION_KEY = 'rndPosition'

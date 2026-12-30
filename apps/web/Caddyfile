@@ -27,12 +27,8 @@
 	}
 	respond /health 200
 
-	# OAuth starts and returns on the existing registered callback host.
-	# Otherwise its host-only state cookie would be stranded on app.corgimoney.com.
-	handle_path /api/auth/* {
-		redir {$AUTH_ORIGIN:https://api.corgimoney.com}/auth{uri} 302
-	}
-
+	# Everything API, auth included, is same-origin on the app host: the
+	# OAuth callback lands here and sets a host-only session cookie.
 	handle_path /api/* {
 		# Keep service-to-service requests inside Railway's private network.
 		reverse_proxy {$API_UPSTREAM:http://server.railway.internal:8080} {
