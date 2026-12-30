@@ -28,8 +28,10 @@ import (
 	"corgimoney.com/ent/userkey"
 	"corgimoney.com/internal/contextkeys"
 	"corgimoney.com/internal/frankfurter"
+	"corgimoney.com/internal/ledger"
 	"corgimoney.com/internal/market/crypto"
 	"corgimoney.com/internal/market/stock"
+	"corgimoney.com/internal/mcpserver"
 	"corgimoney.com/internal/seed"
 	"entgo.io/contrib/entgql"
 	entsql "entgo.io/ent/dialect/sql"
@@ -172,6 +174,7 @@ func main() {
 		AllowedMethods: []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
 		AllowedHeaders: []string{
 			"Accept",
+			"Authorization",
 			"Content-Type",
 			auth.CSRFHeader,
 			"sentry-trace",
@@ -207,6 +210,7 @@ func main() {
 		),
 	)
 	gqlHandler.Use(entgql.Transactioner{TxOpener: entClient})
+	gqlHandler.AroundOperations(gql.ReadOnlyTokenGuard)
 	gqlHandler.AroundOperations(gql.WithSnapshotReviewCache)
 
 	r.Group(func(r chi.Router) {
@@ -215,6 +219,15 @@ func main() {
 		r.Use(auth.Middleware(sessionManager, entClient))
 
 		r.Handle("/query", gqlHandler)
+	})
+
+	// MCP endpoint for AI clients, authenticated by personal access
+	// token only (no cookie session, no CSRF header: bearer credentials
+	// are not ambient). In prod Caddy strips /api, so this is /api/mcp.
+	r.Group(func(r chi.Router) {
+		r.Use(auth.PATMiddleware(entClient))
+
+		r.Handle("/mcp", mcpserver.Handler(ledger.New(entClient, otel.Tracer("corgimoney-server"))))
 	})
 
 	r.Handle("/", playground.Handler("GraphQL playground", "/query"))

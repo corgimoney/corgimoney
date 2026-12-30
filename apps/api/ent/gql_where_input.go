@@ -5855,6 +5855,40 @@ type TransactionWhereInput struct {
 	Pending    *bool `json:"pending,omitempty"`
 	PendingNEQ *bool `json:"pendingNEQ,omitempty"`
 
+	// "client_mutation_id" field predicates.
+	ClientMutationID             *string  `json:"clientMutationID,omitempty"`
+	ClientMutationIDNEQ          *string  `json:"clientMutationIDNEQ,omitempty"`
+	ClientMutationIDIn           []string `json:"clientMutationIDIn,omitempty"`
+	ClientMutationIDNotIn        []string `json:"clientMutationIDNotIn,omitempty"`
+	ClientMutationIDGT           *string  `json:"clientMutationIDGT,omitempty"`
+	ClientMutationIDGTE          *string  `json:"clientMutationIDGTE,omitempty"`
+	ClientMutationIDLT           *string  `json:"clientMutationIDLT,omitempty"`
+	ClientMutationIDLTE          *string  `json:"clientMutationIDLTE,omitempty"`
+	ClientMutationIDContains     *string  `json:"clientMutationIDContains,omitempty"`
+	ClientMutationIDHasPrefix    *string  `json:"clientMutationIDHasPrefix,omitempty"`
+	ClientMutationIDHasSuffix    *string  `json:"clientMutationIDHasSuffix,omitempty"`
+	ClientMutationIDIsNil        bool     `json:"clientMutationIDIsNil,omitempty"`
+	ClientMutationIDNotNil       bool     `json:"clientMutationIDNotNil,omitempty"`
+	ClientMutationIDEqualFold    *string  `json:"clientMutationIDEqualFold,omitempty"`
+	ClientMutationIDContainsFold *string  `json:"clientMutationIDContainsFold,omitempty"`
+
+	// "source" field predicates.
+	Source             *string  `json:"source,omitempty"`
+	SourceNEQ          *string  `json:"sourceNEQ,omitempty"`
+	SourceIn           []string `json:"sourceIn,omitempty"`
+	SourceNotIn        []string `json:"sourceNotIn,omitempty"`
+	SourceGT           *string  `json:"sourceGT,omitempty"`
+	SourceGTE          *string  `json:"sourceGTE,omitempty"`
+	SourceLT           *string  `json:"sourceLT,omitempty"`
+	SourceLTE          *string  `json:"sourceLTE,omitempty"`
+	SourceContains     *string  `json:"sourceContains,omitempty"`
+	SourceHasPrefix    *string  `json:"sourceHasPrefix,omitempty"`
+	SourceHasSuffix    *string  `json:"sourceHasSuffix,omitempty"`
+	SourceIsNil        bool     `json:"sourceIsNil,omitempty"`
+	SourceNotNil       bool     `json:"sourceNotNil,omitempty"`
+	SourceEqualFold    *string  `json:"sourceEqualFold,omitempty"`
+	SourceContainsFold *string  `json:"sourceContainsFold,omitempty"`
+
 	// "merchant" edge predicates.
 	HasMerchant     *bool                 `json:"hasMerchant,omitempty"`
 	HasMerchantWith []*MerchantWhereInput `json:"hasMerchantWith,omitempty"`
@@ -6161,6 +6195,96 @@ func (i *TransactionWhereInput) P() (predicate.Transaction, error) {
 	}
 	if i.PendingNEQ != nil {
 		predicates = append(predicates, transaction.PendingNEQ(*i.PendingNEQ))
+	}
+	if i.ClientMutationID != nil {
+		predicates = append(predicates, transaction.ClientMutationIDEQ(*i.ClientMutationID))
+	}
+	if i.ClientMutationIDNEQ != nil {
+		predicates = append(predicates, transaction.ClientMutationIDNEQ(*i.ClientMutationIDNEQ))
+	}
+	if len(i.ClientMutationIDIn) > 0 {
+		predicates = append(predicates, transaction.ClientMutationIDIn(i.ClientMutationIDIn...))
+	}
+	if len(i.ClientMutationIDNotIn) > 0 {
+		predicates = append(predicates, transaction.ClientMutationIDNotIn(i.ClientMutationIDNotIn...))
+	}
+	if i.ClientMutationIDGT != nil {
+		predicates = append(predicates, transaction.ClientMutationIDGT(*i.ClientMutationIDGT))
+	}
+	if i.ClientMutationIDGTE != nil {
+		predicates = append(predicates, transaction.ClientMutationIDGTE(*i.ClientMutationIDGTE))
+	}
+	if i.ClientMutationIDLT != nil {
+		predicates = append(predicates, transaction.ClientMutationIDLT(*i.ClientMutationIDLT))
+	}
+	if i.ClientMutationIDLTE != nil {
+		predicates = append(predicates, transaction.ClientMutationIDLTE(*i.ClientMutationIDLTE))
+	}
+	if i.ClientMutationIDContains != nil {
+		predicates = append(predicates, transaction.ClientMutationIDContains(*i.ClientMutationIDContains))
+	}
+	if i.ClientMutationIDHasPrefix != nil {
+		predicates = append(predicates, transaction.ClientMutationIDHasPrefix(*i.ClientMutationIDHasPrefix))
+	}
+	if i.ClientMutationIDHasSuffix != nil {
+		predicates = append(predicates, transaction.ClientMutationIDHasSuffix(*i.ClientMutationIDHasSuffix))
+	}
+	if i.ClientMutationIDIsNil {
+		predicates = append(predicates, transaction.ClientMutationIDIsNil())
+	}
+	if i.ClientMutationIDNotNil {
+		predicates = append(predicates, transaction.ClientMutationIDNotNil())
+	}
+	if i.ClientMutationIDEqualFold != nil {
+		predicates = append(predicates, transaction.ClientMutationIDEqualFold(*i.ClientMutationIDEqualFold))
+	}
+	if i.ClientMutationIDContainsFold != nil {
+		predicates = append(predicates, transaction.ClientMutationIDContainsFold(*i.ClientMutationIDContainsFold))
+	}
+	if i.Source != nil {
+		predicates = append(predicates, transaction.SourceEQ(*i.Source))
+	}
+	if i.SourceNEQ != nil {
+		predicates = append(predicates, transaction.SourceNEQ(*i.SourceNEQ))
+	}
+	if len(i.SourceIn) > 0 {
+		predicates = append(predicates, transaction.SourceIn(i.SourceIn...))
+	}
+	if len(i.SourceNotIn) > 0 {
+		predicates = append(predicates, transaction.SourceNotIn(i.SourceNotIn...))
+	}
+	if i.SourceGT != nil {
+		predicates = append(predicates, transaction.SourceGT(*i.SourceGT))
+	}
+	if i.SourceGTE != nil {
+		predicates = append(predicates, transaction.SourceGTE(*i.SourceGTE))
+	}
+	if i.SourceLT != nil {
+		predicates = append(predicates, transaction.SourceLT(*i.SourceLT))
+	}
+	if i.SourceLTE != nil {
+		predicates = append(predicates, transaction.SourceLTE(*i.SourceLTE))
+	}
+	if i.SourceContains != nil {
+		predicates = append(predicates, transaction.SourceContains(*i.SourceContains))
+	}
+	if i.SourceHasPrefix != nil {
+		predicates = append(predicates, transaction.SourceHasPrefix(*i.SourceHasPrefix))
+	}
+	if i.SourceHasSuffix != nil {
+		predicates = append(predicates, transaction.SourceHasSuffix(*i.SourceHasSuffix))
+	}
+	if i.SourceIsNil {
+		predicates = append(predicates, transaction.SourceIsNil())
+	}
+	if i.SourceNotNil {
+		predicates = append(predicates, transaction.SourceNotNil())
+	}
+	if i.SourceEqualFold != nil {
+		predicates = append(predicates, transaction.SourceEqualFold(*i.SourceEqualFold))
+	}
+	if i.SourceContainsFold != nil {
+		predicates = append(predicates, transaction.SourceContainsFold(*i.SourceContainsFold))
 	}
 
 	if i.HasMerchant != nil {

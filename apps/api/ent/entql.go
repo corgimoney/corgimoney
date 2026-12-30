@@ -4,6 +4,7 @@ package ent
 
 import (
 	"corgimoney.com/ent/account"
+	"corgimoney.com/ent/apitoken"
 	"corgimoney.com/ent/household"
 	"corgimoney.com/ent/householdcurrency"
 	"corgimoney.com/ent/householdrate"
@@ -33,7 +34,7 @@ import (
 
 // schemaGraph holds a representation of ent/schema at runtime.
 var schemaGraph = func() *sqlgraph.Schema {
-	graph := &sqlgraph.Schema{Nodes: make([]*sqlgraph.Node, 20)}
+	graph := &sqlgraph.Schema{Nodes: make([]*sqlgraph.Node, 21)}
 	graph.Nodes[0] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   account.Table,
@@ -61,6 +62,29 @@ var schemaGraph = func() *sqlgraph.Schema {
 	}
 	graph.Nodes[1] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
+			Table:   apitoken.Table,
+			Columns: apitoken.Columns,
+			ID: &sqlgraph.FieldSpec{
+				Type:   field.TypeInt,
+				Column: apitoken.FieldID,
+			},
+		},
+		Type: "ApiToken",
+		Fields: map[string]*sqlgraph.FieldSpec{
+			apitoken.FieldCreateTime:  {Type: field.TypeTime, Column: apitoken.FieldCreateTime},
+			apitoken.FieldUpdateTime:  {Type: field.TypeTime, Column: apitoken.FieldUpdateTime},
+			apitoken.FieldName:        {Type: field.TypeString, Column: apitoken.FieldName},
+			apitoken.FieldTokenHash:   {Type: field.TypeString, Column: apitoken.FieldTokenHash},
+			apitoken.FieldCanRead:     {Type: field.TypeBool, Column: apitoken.FieldCanRead},
+			apitoken.FieldCanWrite:    {Type: field.TypeBool, Column: apitoken.FieldCanWrite},
+			apitoken.FieldExpiresAt:   {Type: field.TypeTime, Column: apitoken.FieldExpiresAt},
+			apitoken.FieldLastUsedAt:  {Type: field.TypeTime, Column: apitoken.FieldLastUsedAt},
+			apitoken.FieldUserID:      {Type: field.TypeInt, Column: apitoken.FieldUserID},
+			apitoken.FieldHouseholdID: {Type: field.TypeInt, Column: apitoken.FieldHouseholdID},
+		},
+	}
+	graph.Nodes[2] = &sqlgraph.Node{
+		NodeSpec: sqlgraph.NodeSpec{
 			Table:   household.Table,
 			Columns: household.Columns,
 			ID: &sqlgraph.FieldSpec{
@@ -77,7 +101,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			household.FieldIsDemo:     {Type: field.TypeBool, Column: household.FieldIsDemo},
 		},
 	}
-	graph.Nodes[2] = &sqlgraph.Node{
+	graph.Nodes[3] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   householdcurrency.Table,
 			Columns: householdcurrency.Columns,
@@ -95,7 +119,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			householdcurrency.FieldImportant:   {Type: field.TypeBool, Column: householdcurrency.FieldImportant},
 		},
 	}
-	graph.Nodes[3] = &sqlgraph.Node{
+	graph.Nodes[4] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   householdrate.Table,
 			Columns: householdrate.Columns,
@@ -114,7 +138,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			householdrate.FieldToHouseholdCurrencyID:   {Type: field.TypeInt, Column: householdrate.FieldToHouseholdCurrencyID},
 		},
 	}
-	graph.Nodes[4] = &sqlgraph.Node{
+	graph.Nodes[5] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   investment.Table,
 			Columns: investment.Columns,
@@ -143,7 +167,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			investment.FieldUserID:                 {Type: field.TypeInt, Column: investment.FieldUserID},
 		},
 	}
-	graph.Nodes[5] = &sqlgraph.Node{
+	graph.Nodes[6] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   investmentlot.Table,
 			Columns: investmentlot.Columns,
@@ -163,7 +187,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			investmentlot.FieldTransactionID: {Type: field.TypeInt, Column: investmentlot.FieldTransactionID},
 		},
 	}
-	graph.Nodes[6] = &sqlgraph.Node{
+	graph.Nodes[7] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   merchant.Table,
 			Columns: merchant.Columns,
@@ -182,7 +206,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			merchant.FieldIcon:        {Type: field.TypeString, Column: merchant.FieldIcon},
 		},
 	}
-	graph.Nodes[7] = &sqlgraph.Node{
+	graph.Nodes[8] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   recurringsubscription.Table,
 			Columns: recurringsubscription.Columns,
@@ -207,7 +231,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			recurringsubscription.FieldUserID:              {Type: field.TypeInt, Column: recurringsubscription.FieldUserID},
 		},
 	}
-	graph.Nodes[8] = &sqlgraph.Node{
+	graph.Nodes[9] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   snapshot.Table,
 			Columns: snapshot.Columns,
@@ -225,7 +249,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			snapshot.FieldNote:          {Type: field.TypeString, Column: snapshot.FieldNote},
 		},
 	}
-	graph.Nodes[9] = &sqlgraph.Node{
+	graph.Nodes[10] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   snapshotaccount.Table,
 			Columns: snapshotaccount.Columns,
@@ -243,7 +267,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			snapshotaccount.FieldArchived:    {Type: field.TypeBool, Column: snapshotaccount.FieldArchived},
 		},
 	}
-	graph.Nodes[10] = &sqlgraph.Node{
+	graph.Nodes[11] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   snapshotentry.Table,
 			Columns: snapshotentry.Columns,
@@ -267,7 +291,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			snapshotentry.FieldSnapshotID:          {Type: field.TypeInt, Column: snapshotentry.FieldSnapshotID},
 		},
 	}
-	graph.Nodes[11] = &sqlgraph.Node{
+	graph.Nodes[12] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   snapshotinvestment.Table,
 			Columns: snapshotinvestment.Columns,
@@ -289,7 +313,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			snapshotinvestment.FieldArchived:           {Type: field.TypeBool, Column: snapshotinvestment.FieldArchived},
 		},
 	}
-	graph.Nodes[12] = &sqlgraph.Node{
+	graph.Nodes[13] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   snapshotrate.Table,
 			Columns: snapshotrate.Columns,
@@ -309,7 +333,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			snapshotrate.FieldToHouseholdCurrencyID:   {Type: field.TypeInt, Column: snapshotrate.FieldToHouseholdCurrencyID},
 		},
 	}
-	graph.Nodes[13] = &sqlgraph.Node{
+	graph.Nodes[14] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   tag.Table,
 			Columns: tag.Columns,
@@ -327,7 +351,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			tag.FieldNameKey:     {Type: field.TypeString, Column: tag.FieldNameKey},
 		},
 	}
-	graph.Nodes[14] = &sqlgraph.Node{
+	graph.Nodes[15] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   transaction.Table,
 			Columns: transaction.Columns,
@@ -348,9 +372,11 @@ var schemaGraph = func() *sqlgraph.Schema {
 			transaction.FieldCategoryID:         {Type: field.TypeInt, Column: transaction.FieldCategoryID},
 			transaction.FieldExcludeFromReports: {Type: field.TypeBool, Column: transaction.FieldExcludeFromReports},
 			transaction.FieldPending:            {Type: field.TypeBool, Column: transaction.FieldPending},
+			transaction.FieldClientMutationID:   {Type: field.TypeString, Column: transaction.FieldClientMutationID},
+			transaction.FieldSource:             {Type: field.TypeString, Column: transaction.FieldSource},
 		},
 	}
-	graph.Nodes[15] = &sqlgraph.Node{
+	graph.Nodes[16] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   transactioncategory.Table,
 			Columns: transactioncategory.Columns,
@@ -370,7 +396,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			transactioncategory.FieldIsImmutable: {Type: field.TypeBool, Column: transactioncategory.FieldIsImmutable},
 		},
 	}
-	graph.Nodes[16] = &sqlgraph.Node{
+	graph.Nodes[17] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   transactionentry.Table,
 			Columns: transactionentry.Columns,
@@ -389,7 +415,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			transactionentry.FieldTransactionID: {Type: field.TypeInt, Column: transactionentry.FieldTransactionID},
 		},
 	}
-	graph.Nodes[17] = &sqlgraph.Node{
+	graph.Nodes[18] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   user.Table,
 			Columns: user.Columns,
@@ -407,7 +433,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			user.FieldIsSynthetic: {Type: field.TypeBool, Column: user.FieldIsSynthetic},
 		},
 	}
-	graph.Nodes[18] = &sqlgraph.Node{
+	graph.Nodes[19] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   userhousehold.Table,
 			Columns: userhousehold.Columns,
@@ -426,7 +452,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			userhousehold.FieldHouseholdCurrencyID: {Type: field.TypeInt, Column: userhousehold.FieldHouseholdCurrencyID},
 		},
 	}
-	graph.Nodes[19] = &sqlgraph.Node{
+	graph.Nodes[20] = &sqlgraph.Node{
 		NodeSpec: sqlgraph.NodeSpec{
 			Table:   userkey.Table,
 			Columns: userkey.Columns,
@@ -515,6 +541,42 @@ var schemaGraph = func() *sqlgraph.Schema {
 		},
 		"Account",
 		"Investment",
+	)
+	graph.MustAddE(
+		"user",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.M2O,
+			Inverse: true,
+			Table:   apitoken.UserTable,
+			Columns: []string{apitoken.UserColumn},
+			Bidi:    false,
+		},
+		"ApiToken",
+		"User",
+	)
+	graph.MustAddE(
+		"household",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.M2O,
+			Inverse: true,
+			Table:   apitoken.HouseholdTable,
+			Columns: []string{apitoken.HouseholdColumn},
+			Bidi:    false,
+		},
+		"ApiToken",
+		"Household",
+	)
+	graph.MustAddE(
+		"api_tokens",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: false,
+			Table:   household.APITokensTable,
+			Columns: []string{household.APITokensColumn},
+			Bidi:    false,
+		},
+		"Household",
+		"ApiToken",
 	)
 	graph.MustAddE(
 		"merchants",
@@ -1453,6 +1515,18 @@ var schemaGraph = func() *sqlgraph.Schema {
 		"UserKey",
 	)
 	graph.MustAddE(
+		"api_tokens",
+		&sqlgraph.EdgeSpec{
+			Rel:     sqlgraph.O2M,
+			Inverse: false,
+			Table:   user.APITokensTable,
+			Columns: []string{user.APITokensColumn},
+			Bidi:    false,
+		},
+		"User",
+		"ApiToken",
+	)
+	graph.MustAddE(
 		"recurring_subscriptions",
 		&sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
@@ -1730,6 +1804,124 @@ func (f *AccountFilter) WhereHasInvestmentsWith(preds ...predicate.Investment) {
 }
 
 // addPredicate implements the predicateAdder interface.
+func (_q *ApiTokenQuery) addPredicate(pred func(s *sql.Selector)) {
+	_q.predicates = append(_q.predicates, pred)
+}
+
+// Filter returns a Filter implementation to apply filters on the ApiTokenQuery builder.
+func (_q *ApiTokenQuery) Filter() *ApiTokenFilter {
+	return &ApiTokenFilter{config: _q.config, predicateAdder: _q}
+}
+
+// addPredicate implements the predicateAdder interface.
+func (m *ApiTokenMutation) addPredicate(pred func(s *sql.Selector)) {
+	m.predicates = append(m.predicates, pred)
+}
+
+// Filter returns an entql.Where implementation to apply filters on the ApiTokenMutation builder.
+func (m *ApiTokenMutation) Filter() *ApiTokenFilter {
+	return &ApiTokenFilter{config: m.config, predicateAdder: m}
+}
+
+// ApiTokenFilter provides a generic filtering capability at runtime for ApiTokenQuery.
+type ApiTokenFilter struct {
+	predicateAdder
+	config
+}
+
+// Where applies the entql predicate on the query filter.
+func (f *ApiTokenFilter) Where(p entql.P) {
+	f.addPredicate(func(s *sql.Selector) {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[1].Type, p, s); err != nil {
+			s.AddError(err)
+		}
+	})
+}
+
+// WhereID applies the entql int predicate on the id field.
+func (f *ApiTokenFilter) WhereID(p entql.IntP) {
+	f.Where(p.Field(apitoken.FieldID))
+}
+
+// WhereCreateTime applies the entql time.Time predicate on the create_time field.
+func (f *ApiTokenFilter) WhereCreateTime(p entql.TimeP) {
+	f.Where(p.Field(apitoken.FieldCreateTime))
+}
+
+// WhereUpdateTime applies the entql time.Time predicate on the update_time field.
+func (f *ApiTokenFilter) WhereUpdateTime(p entql.TimeP) {
+	f.Where(p.Field(apitoken.FieldUpdateTime))
+}
+
+// WhereName applies the entql string predicate on the name field.
+func (f *ApiTokenFilter) WhereName(p entql.StringP) {
+	f.Where(p.Field(apitoken.FieldName))
+}
+
+// WhereTokenHash applies the entql string predicate on the token_hash field.
+func (f *ApiTokenFilter) WhereTokenHash(p entql.StringP) {
+	f.Where(p.Field(apitoken.FieldTokenHash))
+}
+
+// WhereCanRead applies the entql bool predicate on the can_read field.
+func (f *ApiTokenFilter) WhereCanRead(p entql.BoolP) {
+	f.Where(p.Field(apitoken.FieldCanRead))
+}
+
+// WhereCanWrite applies the entql bool predicate on the can_write field.
+func (f *ApiTokenFilter) WhereCanWrite(p entql.BoolP) {
+	f.Where(p.Field(apitoken.FieldCanWrite))
+}
+
+// WhereExpiresAt applies the entql time.Time predicate on the expires_at field.
+func (f *ApiTokenFilter) WhereExpiresAt(p entql.TimeP) {
+	f.Where(p.Field(apitoken.FieldExpiresAt))
+}
+
+// WhereLastUsedAt applies the entql time.Time predicate on the last_used_at field.
+func (f *ApiTokenFilter) WhereLastUsedAt(p entql.TimeP) {
+	f.Where(p.Field(apitoken.FieldLastUsedAt))
+}
+
+// WhereUserID applies the entql int predicate on the user_id field.
+func (f *ApiTokenFilter) WhereUserID(p entql.IntP) {
+	f.Where(p.Field(apitoken.FieldUserID))
+}
+
+// WhereHouseholdID applies the entql int predicate on the household_id field.
+func (f *ApiTokenFilter) WhereHouseholdID(p entql.IntP) {
+	f.Where(p.Field(apitoken.FieldHouseholdID))
+}
+
+// WhereHasUser applies a predicate to check if query has an edge user.
+func (f *ApiTokenFilter) WhereHasUser() {
+	f.Where(entql.HasEdge("user"))
+}
+
+// WhereHasUserWith applies a predicate to check if query has an edge user with a given conditions (other predicates).
+func (f *ApiTokenFilter) WhereHasUserWith(preds ...predicate.User) {
+	f.Where(entql.HasEdgeWith("user", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
+}
+
+// WhereHasHousehold applies a predicate to check if query has an edge household.
+func (f *ApiTokenFilter) WhereHasHousehold() {
+	f.Where(entql.HasEdge("household"))
+}
+
+// WhereHasHouseholdWith applies a predicate to check if query has an edge household with a given conditions (other predicates).
+func (f *ApiTokenFilter) WhereHasHouseholdWith(preds ...predicate.Household) {
+	f.Where(entql.HasEdgeWith("household", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
+}
+
+// addPredicate implements the predicateAdder interface.
 func (_q *HouseholdQuery) addPredicate(pred func(s *sql.Selector)) {
 	_q.predicates = append(_q.predicates, pred)
 }
@@ -1758,7 +1950,7 @@ type HouseholdFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *HouseholdFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[1].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[2].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -1792,6 +1984,20 @@ func (f *HouseholdFilter) WhereLocale(p entql.StringP) {
 // WhereIsDemo applies the entql bool predicate on the is_demo field.
 func (f *HouseholdFilter) WhereIsDemo(p entql.BoolP) {
 	f.Where(p.Field(household.FieldIsDemo))
+}
+
+// WhereHasAPITokens applies a predicate to check if query has an edge api_tokens.
+func (f *HouseholdFilter) WhereHasAPITokens() {
+	f.Where(entql.HasEdge("api_tokens"))
+}
+
+// WhereHasAPITokensWith applies a predicate to check if query has an edge api_tokens with a given conditions (other predicates).
+func (f *HouseholdFilter) WhereHasAPITokensWith(preds ...predicate.ApiToken) {
+	f.Where(entql.HasEdgeWith("api_tokens", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
 }
 
 // WhereHasMerchants applies a predicate to check if query has an edge merchants.
@@ -2075,7 +2281,7 @@ type HouseholdCurrencyFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *HouseholdCurrencyFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[2].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[3].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2266,7 +2472,7 @@ type HouseholdRateFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *HouseholdRateFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[3].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[4].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2378,7 +2584,7 @@ type InvestmentFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *InvestmentFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[4].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[5].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2582,7 +2788,7 @@ type InvestmentLotFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *InvestmentLotFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[5].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[6].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2699,7 +2905,7 @@ type MerchantFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *MerchantFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[6].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[7].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2797,7 +3003,7 @@ type RecurringSubscriptionFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *RecurringSubscriptionFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[7].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[8].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -2939,7 +3145,7 @@ type SnapshotFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *SnapshotFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[8].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[9].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3046,7 +3252,7 @@ type SnapshotAccountFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *SnapshotAccountFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[9].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[10].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3139,7 +3345,7 @@ type SnapshotEntryFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *SnapshotEntryFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[10].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[11].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3290,7 +3496,7 @@ type SnapshotInvestmentFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *SnapshotInvestmentFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[11].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[12].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3403,7 +3609,7 @@ type SnapshotRateFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *SnapshotRateFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[12].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[13].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3534,7 +3740,7 @@ type TagFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *TagFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[13].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[14].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3627,7 +3833,7 @@ type TransactionFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *TransactionFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[14].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[15].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3686,6 +3892,16 @@ func (f *TransactionFilter) WhereExcludeFromReports(p entql.BoolP) {
 // WherePending applies the entql bool predicate on the pending field.
 func (f *TransactionFilter) WherePending(p entql.BoolP) {
 	f.Where(p.Field(transaction.FieldPending))
+}
+
+// WhereClientMutationID applies the entql string predicate on the client_mutation_id field.
+func (f *TransactionFilter) WhereClientMutationID(p entql.StringP) {
+	f.Where(p.Field(transaction.FieldClientMutationID))
+}
+
+// WhereSource applies the entql string predicate on the source field.
+func (f *TransactionFilter) WhereSource(p entql.StringP) {
+	f.Where(p.Field(transaction.FieldSource))
 }
 
 // WhereHasMerchant applies a predicate to check if query has an edge merchant.
@@ -3815,7 +4031,7 @@ type TransactionCategoryFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *TransactionCategoryFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[15].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[16].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -3918,7 +4134,7 @@ type TransactionEntryFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *TransactionEntryFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[16].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[17].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -4030,7 +4246,7 @@ type UserFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *UserFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[17].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[18].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -4136,6 +4352,20 @@ func (f *UserFilter) WhereHasUserKeysWith(preds ...predicate.UserKey) {
 	})))
 }
 
+// WhereHasAPITokens applies a predicate to check if query has an edge api_tokens.
+func (f *UserFilter) WhereHasAPITokens() {
+	f.Where(entql.HasEdge("api_tokens"))
+}
+
+// WhereHasAPITokensWith applies a predicate to check if query has an edge api_tokens with a given conditions (other predicates).
+func (f *UserFilter) WhereHasAPITokensWith(preds ...predicate.ApiToken) {
+	f.Where(entql.HasEdgeWith("api_tokens", sqlgraph.WrapFunc(func(s *sql.Selector) {
+		for _, p := range preds {
+			p(s)
+		}
+	})))
+}
+
 // WhereHasRecurringSubscriptions applies a predicate to check if query has an edge recurring_subscriptions.
 func (f *UserFilter) WhereHasRecurringSubscriptions() {
 	f.Where(entql.HasEdge("recurring_subscriptions"))
@@ -4207,7 +4437,7 @@ type UserHouseholdFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *UserHouseholdFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[18].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[19].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})
@@ -4319,7 +4549,7 @@ type UserKeyFilter struct {
 // Where applies the entql predicate on the query filter.
 func (f *UserKeyFilter) Where(p entql.P) {
 	f.addPredicate(func(s *sql.Selector) {
-		if err := schemaGraph.EvalP(schemaGraph.Nodes[19].Type, p, s); err != nil {
+		if err := schemaGraph.EvalP(schemaGraph.Nodes[20].Type, p, s); err != nil {
 			s.AddError(err)
 		}
 	})

@@ -69,7 +69,7 @@ Privacy rules (`apps/api/ent/rules/privacy.go`) enforce access control: `FilterB
 - **Routing**: TanStack Router only (not React Router)
 - **Decimal fields**: PostgreSQL `numeric(36,18)` for money
 - **GraphQL IDs**: `IntID` (Go int, not string)
-- **Auth**: httpOnly session cookie (scs, server-side) + `X-Requested-With` CSRF header, `X-Household-ID`, `X-Display-Currency-ID`
+- **Auth**: httpOnly session cookie (scs, server-side) + `X-Requested-With` CSRF header, `X-Household-ID`, `X-Display-Currency-ID`; or a personal access token (`Authorization: Bearer corgi_pat_…`, minted via `createApiToken`, pinned to one household, READ/WRITE scopes — WRITE implies read, READ cannot mutate, token management is session-only). MCP tools at `/mcp` (prod `/api/mcp`) are PAT-only and wrap `apps/api/internal/ledger`, the shared core under the GraphQL transaction-create resolvers. Transaction creates accept an idempotency key (`clientMutationID` / MCP `idempotency_key`), unique per household.
 - **Generated code**: Never edit files in `__generated__/`, `apps/api/ent/*.go` (except `apps/api/ent/schema/`), `apps/api/gql/generated.go`, `apps/api/gql/ent.graphql`, `contracts/graphql/schema.graphql`, `routeTree.gen.ts`
 
 ## ANTI-PATTERNS (THIS PROJECT)

@@ -10,6 +10,7 @@ import (
 	"sync"
 
 	"corgimoney.com/ent/account"
+	"corgimoney.com/ent/apitoken"
 	"corgimoney.com/ent/household"
 	"corgimoney.com/ent/householdcurrency"
 	"corgimoney.com/ent/householdrate"
@@ -93,6 +94,7 @@ func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
 			account.Table:               account.ValidColumn,
+			apitoken.Table:              apitoken.ValidColumn,
 			household.Table:             household.ValidColumn,
 			householdcurrency.Table:     householdcurrency.ValidColumn,
 			householdrate.Table:         householdrate.ValidColumn,
