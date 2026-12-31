@@ -27,6 +27,8 @@ import type { accountsPanelFragment$key } from './__generated__/accountsPanelFra
 import { AccountLedgerRow } from './account-ledger-row'
 import {
   calculateAllocationPercentage,
+  calculateTotalAssets,
+  formatPercentageWithPrivacyMode,
   getAccountDisplayValue,
 } from './account-ledger-utils'
 import {
@@ -36,6 +38,7 @@ import {
 } from '@/constant'
 import { useDisplayCurrency } from '@/hooks/use-display-currency'
 import { useHousehold } from '@/hooks/use-household'
+import { usePrivacyMode } from '@/hooks/use-privacy-mode'
 import { NodeType, useRegisterConnection } from '@/lib/relay'
 
 const NetWorthChart = lazy(() =>
@@ -103,6 +106,7 @@ export function AccountsPanel({ fragmentRef }: AccountsListPageProps) {
   const { household } = useHousehold()
   const { displayCurrencyCode, convert } = useDisplayCurrency()
   const { formatCurrencyWithPrivacyMode } = useCurrency()
+  const { isPrivacyModeEnabled } = usePrivacyMode()
   const navigate = useNavigate()
   const { householdId } = useParams({
     from: '/_user/household/$householdId',
@@ -219,6 +223,12 @@ export function AccountsPanel({ fragmentRef }: AccountsListPageProps) {
       .filter(({ accounts }) => accounts.length > 0)
   }, [groupKeys, groupedAccounts, household.locale, sortOption])
 
+  const totalAssets = calculateTotalAssets(
+    accountItems.map(({ node, displayValue }) => ({
+      type: node.type,
+      value: displayValue.value,
+    })),
+  )
   return (
     <section className="contents" ref={connectionRef}>
       <VStack gap={6}>
@@ -240,24 +250,28 @@ export function AccountsPanel({ fragmentRef }: AccountsListPageProps) {
         </Suspense>
         <Section paddingBlock={0} paddingInline={4}>
           <VStack gap={4}>
-            <HStack gap={3} vAlign="end" wrap="wrap">
-              <Selector
-                label={t`Sort by`}
-                value={sortOption}
-                onChange={handleSortChange}
-                options={Object.entries(SORT_OPTIONS).map(([value, label]) => ({
-                  value,
-                  label,
-                }))}
-              />
-              <Selector
-                label={t`Group by`}
-                value={groupByOption}
-                onChange={handleGroupByChange}
-                options={Object.entries(GROUP_BY_OPTIONS).map(
-                  ([value, label]) => ({ value, label }),
-                )}
-              />
+            <HStack gap={3} vAlign="end" hAlign="between" wrap="wrap">
+              <HStack gap={3} vAlign="end" wrap="wrap">
+                <Selector
+                  label={t`Sort by`}
+                  value={sortOption}
+                  onChange={handleSortChange}
+                  options={Object.entries(SORT_OPTIONS).map(
+                    ([value, label]) => ({
+                      value,
+                      label,
+                    }),
+                  )}
+                />
+                <Selector
+                  label={t`Group by`}
+                  value={groupByOption}
+                  onChange={handleGroupByChange}
+                  options={Object.entries(GROUP_BY_OPTIONS).map(
+                    ([value, label]) => ({ value, label }),
+                  )}
+                />
+              </HStack>
             </HStack>
             {visibleGroups.length ? (
               visibleGroups.map(({ key, accounts }) => {
@@ -295,7 +309,25 @@ export function AccountsPanel({ fragmentRef }: AccountsListPageProps) {
                               liability: accounts.every(
                                 ({ node }) => node.type === 'liability',
                               ),
-                            })}
+                            })}{' '}
+                            ·{' '}
+                            {formatPercentageWithPrivacyMode(
+                              totalAssets > 0
+                                ? calculateAllocationPercentage(
+                                    accounts.every(
+                                      ({ node }) => node.type === 'liability',
+                                    )
+                                      ? getAccountDisplayValue(
+                                          total.value,
+                                          'liability',
+                                        )
+                                      : total.value,
+                                    totalAssets,
+                                  )
+                                : null,
+                              household.locale,
+                              isPrivacyModeEnabled,
+                            )}
                           </Text>
                         </HStack>
                       }
@@ -307,13 +339,17 @@ export function AccountsPanel({ fragmentRef }: AccountsListPageProps) {
                             fragmentRef={account.node}
                             displayValue={account.displayValue}
                             displayCurrencyCode={displayCurrencyCode}
-                            share={calculateAllocationPercentage(
-                              getAccountDisplayValue(
-                                account.displayValue.value,
-                                account.node.type,
-                              ),
-                              total.value,
-                            )}
+                            share={
+                              totalAssets > 0
+                                ? calculateAllocationPercentage(
+                                    getAccountDisplayValue(
+                                      account.displayValue.value,
+                                      account.node.type,
+                                    ),
+                                    totalAssets,
+                                  )
+                                : null
+                            }
                           />
                         ))}
                       </List>
