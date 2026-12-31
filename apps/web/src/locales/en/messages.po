@@ -486,6 +486,15 @@ msgstr "Average costs are up to date for all holdings."
 msgid "Average transaction"
 msgstr "Average transaction"
 
+#: src/routes/_user/household/$householdId/investments/-components/investment-card.tsx
+msgid "avg —/share"
+msgstr "avg —/share"
+
+#. placeholder {0}: formatExactCurrencyWithPrivacyMode({ value: data.averageCost, currencyCode: data.householdCurrency.code, })
+#: src/routes/_user/household/$householdId/investments/-components/investment-card.tsx
+msgid "avg {0}/share"
+msgstr "avg {0}/share"
+
 #: src/routes/_user/household/$householdId/investments/$investmentId.tsx
 msgid "Avg Cost / Share"
 msgstr "Avg Cost / Share"
@@ -2252,10 +2261,6 @@ msgstr "Pending"
 #: src/components/pending-transaction-icon.tsx
 msgid "Pending — review later"
 msgstr "Pending — review later"
-
-#: src/routes/_user/household/$householdId/investments/-components/investment-card.tsx
-msgid "per share"
-msgstr "per share"
 
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 msgid "Permanently remove this household and all its data."

@@ -70,7 +70,7 @@ function AverageCostEditorContent({
 }) {
   const { t } = useLingui()
   const { household } = useHousehold()
-  const { formatCurrencyWithPrivacyMode } = useCurrency()
+  const { formatExactCurrencyWithPrivacyMode } = useCurrency()
   const { isPrivacyModeEnabled } = usePrivacyMode()
   const [refresh, setRefresh] = useState(0)
   const data = useLazyLoadQuery<averageCostEditorQuery>(
@@ -144,7 +144,7 @@ function AverageCostEditorContent({
           {inv.confirmedAverageCost != null && (
             <Text color="secondary">
               {t`Last confirmed average`}:{' '}
-              {formatCurrencyWithPrivacyMode({
+              {formatExactCurrencyWithPrivacyMode({
                 value: inv.confirmedAverageCost,
                 currencyCode: inv.householdCurrency.code,
               })}

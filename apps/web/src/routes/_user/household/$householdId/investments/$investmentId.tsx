@@ -152,7 +152,8 @@ function InvestmentDetail({ fragmentRef }: InvestmentDetailProps) {
   const { t } = useLingui()
   const [editing, setEditing] = useState(false)
   const data = useFragment(investmentIdDetailFragment, fragmentRef)
-  const { formatCurrencyWithPrivacyMode } = useCurrency()
+  const { formatCurrencyWithPrivacyMode, formatExactCurrencyWithPrivacyMode } =
+    useCurrency()
   const { isPrivacyModeEnabled } = usePrivacyMode()
 
   const unrealizedReturn = currency(data.unrealizedReturn ?? 0, {
@@ -226,7 +227,7 @@ function InvestmentDetail({ fragmentRef }: InvestmentDetailProps) {
               <Text type="label" hasTabularNumbers>
                 {data.averageCost == null
                   ? '—'
-                  : formatCurrencyWithPrivacyMode({
+                  : formatExactCurrencyWithPrivacyMode({
                       value: data.averageCost,
                       currencyCode: data.householdCurrency.code,
                     })}

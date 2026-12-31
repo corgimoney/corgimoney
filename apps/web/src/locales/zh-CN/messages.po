@@ -486,6 +486,15 @@ msgstr "所有持仓的平均成本均已确认。"
 msgid "Average transaction"
 msgstr "平均每笔金额"
 
+#: src/routes/_user/household/$householdId/investments/-components/investment-card.tsx
+msgid "avg —/share"
+msgstr "平均 —/股"
+
+#. placeholder {0}: formatExactCurrencyWithPrivacyMode({ value: data.averageCost, currencyCode: data.householdCurrency.code, })
+#: src/routes/_user/household/$householdId/investments/-components/investment-card.tsx
+msgid "avg {0}/share"
+msgstr "平均 {0}/股"
+
 #: src/routes/_user/household/$householdId/investments/$investmentId.tsx
 msgid "Avg Cost / Share"
 msgstr "每股平均成本"
@@ -2252,10 +2261,6 @@ msgstr "待确认"
 #: src/components/pending-transaction-icon.tsx
 msgid "Pending — review later"
 msgstr "待确认 — 稍后复核"
-
-#: src/routes/_user/household/$householdId/investments/-components/investment-card.tsx
-msgid "per share"
-msgstr "每股"
 
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 msgid "Permanently remove this household and all its data."

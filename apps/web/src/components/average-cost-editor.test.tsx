@@ -29,7 +29,9 @@ vi.mock('@/hooks/use-household', () => ({
   useHousehold: () => ({ household: { id: 'household' } }),
 }))
 vi.mock('@/hooks/use-currency', () => ({
-  useCurrency: () => ({ formatCurrencyWithPrivacyMode: () => '$50.00' }),
+  useCurrency: () => ({
+    formatExactCurrencyWithPrivacyMode: () => '$50.00',
+  }),
 }))
 vi.mock('@/hooks/use-privacy-mode', () => ({
   usePrivacyMode: () => ({ isPrivacyModeEnabled: false }),
