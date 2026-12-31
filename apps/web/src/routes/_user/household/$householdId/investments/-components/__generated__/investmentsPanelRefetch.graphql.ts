@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<8ca9a1d11f24955def35034344a4c01d>>
+ * @generated SignedSource<<7c10cf393514577d9ffae25531dfeec4>>
  * @lightSyntaxTransform
  */
 
@@ -288,13 +288,6 @@ return {
                             ],
                             "storageKey": null
                           },
-                          {
-                            "alias": null,
-                            "args": null,
-                            "kind": "ScalarField",
-                            "name": "quote",
-                            "storageKey": null
-                          },
                           (v9/*:: as any*/),
                           {
                             "alias": null,
@@ -307,6 +300,20 @@ return {
                               (v8/*:: as any*/),
                               (v6/*:: as any*/)
                             ],
+                            "storageKey": null
+                          },
+                          {
+                            "alias": null,
+                            "args": null,
+                            "kind": "ScalarField",
+                            "name": "averageCost",
+                            "storageKey": null
+                          },
+                          {
+                            "alias": null,
+                            "args": null,
+                            "kind": "ScalarField",
+                            "name": "averageNeedsReview",
                             "storageKey": null
                           },
                           {
@@ -398,12 +405,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "c41683571cde312de71774b008cfb049",
+    "cacheID": "1d14cef231a7302026fff2896d6f7eb6",
     "id": null,
     "metadata": {},
     "name": "investmentsPanelRefetch",
     "operationKind": "query",
-    "text": "query investmentsPanelRefetch(\n  $count: Int = 50\n  $cursor: Cursor\n  $viewUserIds: [ID!]\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ...investmentsPanelFragment_2mcrba\n    id\n  }\n}\n\nfragment investmentCardFragment on Investment {\n  id\n  name\n  symbol\n  quote\n  householdCurrency {\n    code\n    id\n  }\n  user {\n    name\n    id\n  }\n  account {\n    name\n    icon\n    user {\n      name\n      isSynthetic\n      id\n    }\n    id\n  }\n  amount\n  value\n  unrealizedReturn\n  unrealizedReturnPercent\n}\n\nfragment investmentsPanelFragment_2mcrba on Household {\n  investments(first: $count, after: $cursor, where: {archived: false, hasAccountWith: {archived: false}, userIDIn: $viewUserIds}) {\n    edges {\n      node {\n        id\n        name\n        symbol\n        amount\n        value\n        account {\n          icon\n          user {\n            name\n            isSynthetic\n            id\n          }\n          name\n          id\n          householdCurrency {\n            code\n            id\n          }\n        }\n        ...investmentCardFragment\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  id\n}\n"
+    "text": "query investmentsPanelRefetch(\n  $count: Int = 50\n  $cursor: Cursor\n  $viewUserIds: [ID!]\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ...investmentsPanelFragment_2mcrba\n    id\n  }\n}\n\nfragment investmentCardFragment on Investment {\n  id\n  name\n  symbol\n  householdCurrency {\n    code\n    id\n  }\n  user {\n    name\n    id\n  }\n  account {\n    name\n    icon\n    user {\n      name\n      isSynthetic\n      id\n    }\n    id\n  }\n  amount\n  value\n  averageCost\n  averageNeedsReview\n  unrealizedReturn\n  unrealizedReturnPercent\n}\n\nfragment investmentsPanelFragment_2mcrba on Household {\n  investments(first: $count, after: $cursor, where: {archived: false, hasAccountWith: {archived: false}, userIDIn: $viewUserIds}) {\n    edges {\n      node {\n        id\n        name\n        symbol\n        amount\n        value\n        account {\n          icon\n          user {\n            name\n            isSynthetic\n            id\n          }\n          name\n          id\n          householdCurrency {\n            code\n            id\n          }\n        }\n        ...investmentCardFragment\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  id\n}\n"
   }
 };
 })();

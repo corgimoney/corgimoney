@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<dcdbec32cdc1efd1ce2024d4b2a9f112>>
+ * @generated SignedSource<<7def712645171da9f111fc713328484b>>
  * @lightSyntaxTransform
  */
 
@@ -228,13 +228,6 @@ return {
                         ],
                         "storageKey": null
                       },
-                      {
-                        "alias": null,
-                        "args": null,
-                        "kind": "ScalarField",
-                        "name": "quote",
-                        "storageKey": null
-                      },
                       (v4/*:: as any*/),
                       {
                         "alias": null,
@@ -247,6 +240,20 @@ return {
                           (v3/*:: as any*/),
                           (v2/*:: as any*/)
                         ],
+                        "storageKey": null
+                      },
+                      {
+                        "alias": null,
+                        "args": null,
+                        "kind": "ScalarField",
+                        "name": "averageCost",
+                        "storageKey": null
+                      },
+                      {
+                        "alias": null,
+                        "args": null,
+                        "kind": "ScalarField",
+                        "name": "averageNeedsReview",
                         "storageKey": null
                       },
                       {
@@ -341,12 +348,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "6b7a90c50f149a52302b0b452777b873",
+    "cacheID": "a86c62d57e395ce1787fb56dd6d37881",
     "id": null,
     "metadata": {},
     "name": "investmentsQuery",
     "operationKind": "query",
-    "text": "query investmentsQuery(\n  $viewUserIds: [ID!]\n) {\n  household {\n    ...investmentsPanelFragment_3rIbPZ\n    id\n  }\n}\n\nfragment investmentCardFragment on Investment {\n  id\n  name\n  symbol\n  quote\n  householdCurrency {\n    code\n    id\n  }\n  user {\n    name\n    id\n  }\n  account {\n    name\n    icon\n    user {\n      name\n      isSynthetic\n      id\n    }\n    id\n  }\n  amount\n  value\n  unrealizedReturn\n  unrealizedReturnPercent\n}\n\nfragment investmentsPanelFragment_3rIbPZ on Household {\n  investments(first: 50, where: {archived: false, hasAccountWith: {archived: false}, userIDIn: $viewUserIds}) {\n    edges {\n      node {\n        id\n        name\n        symbol\n        amount\n        value\n        account {\n          icon\n          user {\n            name\n            isSynthetic\n            id\n          }\n          name\n          id\n          householdCurrency {\n            code\n            id\n          }\n        }\n        ...investmentCardFragment\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  id\n}\n"
+    "text": "query investmentsQuery(\n  $viewUserIds: [ID!]\n) {\n  household {\n    ...investmentsPanelFragment_3rIbPZ\n    id\n  }\n}\n\nfragment investmentCardFragment on Investment {\n  id\n  name\n  symbol\n  householdCurrency {\n    code\n    id\n  }\n  user {\n    name\n    id\n  }\n  account {\n    name\n    icon\n    user {\n      name\n      isSynthetic\n      id\n    }\n    id\n  }\n  amount\n  value\n  averageCost\n  averageNeedsReview\n  unrealizedReturn\n  unrealizedReturnPercent\n}\n\nfragment investmentsPanelFragment_3rIbPZ on Household {\n  investments(first: 50, where: {archived: false, hasAccountWith: {archived: false}, userIDIn: $viewUserIds}) {\n    edges {\n      node {\n        id\n        name\n        symbol\n        amount\n        value\n        account {\n          icon\n          user {\n            name\n            isSynthetic\n            id\n          }\n          name\n          id\n          householdCurrency {\n            code\n            id\n          }\n        }\n        ...investmentCardFragment\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  id\n}\n"
   }
 };
 })();

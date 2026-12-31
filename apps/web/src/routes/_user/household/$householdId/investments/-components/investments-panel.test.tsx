@@ -33,6 +33,8 @@ vi.mock('@/hooks/use-currency', () => ({
     formatCurrency: ({ value }: { value: string }) => `$${value}`,
     formatCurrencyWithPrivacyMode: ({ value }: { value: string }) =>
       state.privacy ? '•••' : `$${value}`,
+    formatExactCurrencyWithPrivacyMode: ({ value }: { value: string }) =>
+      state.privacy ? '•••' : `$${value}`,
   }),
 }))
 vi.mock('@/lib/logo', () => ({
@@ -75,7 +77,9 @@ const holding = (
   symbol,
   amount: '2',
   value: '200',
-  quote: '100',
+  quote: '59.25',
+  averageCost: '56.584500978473581213',
+  averageNeedsReview: false,
   unrealizedReturn: '10',
   unrealizedReturnPercent: '0.05',
   householdCurrency: { code: 'CAD' },
@@ -156,4 +160,13 @@ it('keeps share quantities and holding values masked in symbol grouping', () => 
   expect(group.textContent).not.toContain('2 shares')
   expect(group.textContent).not.toContain('$200')
   expect(group.textContent).toContain('•••')
+})
+
+it('shows full-precision average cost per share, not the current price', () => {
+  state.groupBy = 'account'
+  open()
+  expect(
+    screen.getAllByText(/avg \$56\.584500978473581213\/share/),
+  ).toBeTruthy()
+  expect(document.body.textContent).not.toContain('59.25')
 })

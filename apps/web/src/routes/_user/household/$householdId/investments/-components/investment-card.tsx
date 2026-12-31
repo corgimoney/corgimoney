@@ -1,6 +1,6 @@
 import styles from './investment-card.module.css'
 import { AccountAvatar } from '@/components/account-avatar'
-import { Trans } from '@lingui/react/macro'
+import { Trans, useLingui } from '@lingui/react/macro'
 import { RouterListItem } from '@/components/router-list-item'
 import { useCurrency } from '@/hooks/use-currency'
 import { Avatar } from '@astryxdesign/core/Avatar'
@@ -20,7 +20,6 @@ const investmentCardFragment = graphql`
     id
     name
     symbol
-    quote
     householdCurrency {
       code
     }
@@ -37,6 +36,8 @@ const investmentCardFragment = graphql`
     }
     amount
     value
+    averageCost
+    averageNeedsReview
     unrealizedReturn
     unrealizedReturnPercent
   }
@@ -59,7 +60,9 @@ export function InvestmentCard({
 }: InvestmentCardProps) {
   const data = useFragment(investmentCardFragment, fragmentRef)
 
-  const { formatCurrencyWithPrivacyMode, formatCurrency } = useCurrency()
+  const { t } = useLingui()
+  const { formatCurrencyWithPrivacyMode, formatExactCurrencyWithPrivacyMode } =
+    useCurrency()
   const { isPrivacyModeEnabled } = usePrivacyMode()
 
   const hasShares = currency(data.amount).value !== 0
@@ -146,11 +149,12 @@ export function InvestmentCard({
                   `${data.symbol} · `}
                 {isPrivacyModeEnabled ? '•••' : data.amount}{' '}
                 <Trans>shares ·</Trans>{' '}
-                {formatCurrency({
-                  value: data.quote,
-                  currencyCode: data.householdCurrency.code,
-                })}{' '}
-                <Trans>per share</Trans>
+                {data.averageCost == null || data.averageNeedsReview
+                  ? t`avg —/share`
+                  : t`avg ${formatExactCurrencyWithPrivacyMode({
+                      value: data.averageCost,
+                      currencyCode: data.householdCurrency.code,
+                    })}/share`}
               </Text>
               {showReturn && hasShares && (
                 <Text type="supporting" hasTabularNumbers justify="end">

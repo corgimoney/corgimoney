@@ -72,7 +72,10 @@ export function TransactionCard({
   const { t } = useLingui()
   const { isPrivacyModeEnabled } = usePrivacyMode()
   const data = useFragment(transactionCardFragment, fragmentRef)
-  const { formatCurrencyWithPrivacyMode: formatAmount } = useCurrency()
+  const {
+    formatCurrencyWithPrivacyMode: formatAmount,
+    formatExactCurrencyWithPrivacyMode,
+  } = useCurrency()
   const entries = [...(data.transactionEntries ?? [])].sort(
     (a, b) =>
       currency(a.amount, { precision: 8 }).value -
@@ -228,7 +231,7 @@ export function TransactionCard({
                 <>
                   {' '}
                   @
-                  {formatAmount({
+                  {formatExactCurrencyWithPrivacyMode({
                     value: lot.price,
                     currencyCode: lot.investment.householdCurrency.code,
                   })}

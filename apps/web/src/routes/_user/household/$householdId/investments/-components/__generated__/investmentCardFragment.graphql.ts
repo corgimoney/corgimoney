@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<4daa588905c4852bd7adfb158e927d66>>
+ * @generated SignedSource<<e4ad7b1f7b30f051c4cf2661f4f2a12c>>
  * @lightSyntaxTransform
  */
 
@@ -19,12 +19,13 @@ export type investmentCardFragment$data = {
     };
   };
   readonly amount: string;
+  readonly averageCost: string | null | undefined;
+  readonly averageNeedsReview: boolean;
   readonly householdCurrency: {
     readonly code: string;
   };
   readonly id: string;
   readonly name: string;
-  readonly quote: string;
   readonly symbol: string;
   readonly unrealizedReturn: string | null | undefined;
   readonly unrealizedReturnPercent: string | null | undefined;
@@ -66,13 +67,6 @@ return {
       "args": null,
       "kind": "ScalarField",
       "name": "symbol",
-      "storageKey": null
-    },
-    {
-      "alias": null,
-      "args": null,
-      "kind": "ScalarField",
-      "name": "quote",
       "storageKey": null
     },
     {
@@ -161,6 +155,20 @@ return {
       "alias": null,
       "args": null,
       "kind": "ScalarField",
+      "name": "averageCost",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "averageNeedsReview",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
       "name": "unrealizedReturn",
       "storageKey": null
     },
@@ -177,6 +185,6 @@ return {
 };
 })();
 
-(node as any).hash = "184c53b57cae19c4887b2064a2da9dae";
+(node as any).hash = "57f861fbed774e99187329e4b8a81564";
 
 export default node;

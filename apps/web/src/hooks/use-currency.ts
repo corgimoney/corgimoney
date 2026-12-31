@@ -1,4 +1,5 @@
 import currency from 'currency.js'
+import { formatExactCurrency } from '@/lib/exact-currency'
 import { usePrivacyMode } from './use-privacy-mode'
 import { useHousehold } from './use-household'
 
@@ -44,5 +45,25 @@ export function useCurrency() {
     return formatCurrency(args)
   }
 
-  return { formatCurrency, formatCurrencyWithPrivacyMode }
+  // For per-share average costs: every stored decimal, no float rounding.
+  const formatExactCurrencyWithPrivacyMode = ({
+    value,
+    currencyCode,
+    privacyMaskLength = 7,
+  }: {
+    value: string
+    currencyCode: string
+    privacyMaskLength?: number
+  }) => {
+    if (isPrivacyModeEnabled) {
+      return '•'.repeat(privacyMaskLength)
+    }
+    return formatExactCurrency(value, currencyCode, household.locale)
+  }
+
+  return {
+    formatCurrency,
+    formatCurrencyWithPrivacyMode,
+    formatExactCurrencyWithPrivacyMode,
+  }
 }
