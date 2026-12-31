@@ -54,3 +54,18 @@ export function getAccountGroupAllocation(
     basis: 'assets' as const,
   }
 }
+
+// Total assets is the single allocation basis everywhere on the accounts
+// page: every non-liability account balance in display currency. Signed
+// balances count as-is, so an overdraft reduces total assets.
+export function calculateTotalAssets(
+  accounts: readonly { type: string; value: number }[],
+) {
+  return accounts.reduce(
+    (sum, account) =>
+      account.type === 'liability' || !Number.isFinite(account.value)
+        ? sum
+        : sum + account.value,
+    0,
+  )
+}

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   calculateAllocationPercentage,
+  calculateTotalAssets,
   formatPercentageWithPrivacyMode,
   getAccountDisplayValue,
   getAccountGroupAllocation,
@@ -105,5 +106,68 @@ describe('getAccountGroupAllocation', () => {
   it('preserves negative liquidity and handles no assets', () => {
     expect(getAccountGroupAllocation(-250, 2000).share).toBe(-12.5)
     expect(getAccountGroupAllocation(250, 0).share).toBeNull()
+  })
+})
+
+describe('calculateTotalAssets', () => {
+  it('sums non-liability balances and lets overdrafts reduce assets', () => {
+    expect(
+      calculateTotalAssets([
+        { type: 'liquidity', value: 123766.16 },
+        { type: 'investment', value: 396045.66 },
+        { type: 'receivable', value: 0 },
+        { type: 'liability', value: -40378.79 },
+      ]),
+    ).toBeCloseTo(519811.82)
+    expect(
+      calculateTotalAssets([
+        { type: 'liquidity', value: -250 },
+        { type: 'investment', value: 1000 },
+      ]),
+    ).toBe(750)
+  })
+})
+
+describe('account shares of total assets', () => {
+  it('matches Joey numbers: investment 76.2, liquidity 23.8', () => {
+    const totalAssets = 519811.82
+    expect(
+      formatPercentageWithPrivacyMode(
+        calculateAllocationPercentage(123766.16, totalAssets),
+        'en-CA',
+        false,
+      ),
+    ).toBe('23.8%')
+    expect(
+      formatPercentageWithPrivacyMode(
+        calculateAllocationPercentage(396045.66, totalAssets),
+        'en-CA',
+        false,
+      ),
+    ).toBe('76.2%')
+    expect(
+      formatPercentageWithPrivacyMode(
+        calculateAllocationPercentage(0, totalAssets),
+        'en-CA',
+        false,
+      ),
+    ).toBe('0%')
+  })
+
+  it('liability share uses the same total-assets basis, debt positive', () => {
+    expect(
+      calculateAllocationPercentage(
+        getAccountDisplayValue(-40378.79, 'liability'),
+        519811.82,
+      ),
+    ).toBeCloseTo(7.768, 2)
+    expect(formatPercentageWithPrivacyMode(7.768, 'en-CA', false)).toBe('7.8%')
+  })
+
+  it('single group is 100 and tiny slices stay distinguishable', () => {
+    expect(calculateAllocationPercentage(500, 500)).toBe(100)
+    const tiny = calculateAllocationPercentage(1, 100000)
+    expect(tiny).toBeCloseTo(0.001)
+    expect(formatPercentageWithPrivacyMode(tiny, 'en-CA', false)).toBe('<0.01%')
   })
 })
