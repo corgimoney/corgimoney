@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<93a9f75c8fc80d300bce7df3d8827684>>
+ * @generated SignedSource<<2551af8b24686ae416d272094a1dfcd2>>
  * @lightSyntaxTransform
  */
 
@@ -12,7 +12,9 @@ import { FragmentRefs } from "relay-runtime";
 export type editCategoryFragment$data = {
   readonly icon: string;
   readonly id: string;
+  readonly isImmutable: boolean;
   readonly name: string;
+  readonly transactionCount: number;
   readonly " $fragmentType": "editCategoryFragment";
 };
 export type editCategoryFragment$key = {
@@ -46,12 +48,26 @@ const node: ReaderFragment = {
       "kind": "ScalarField",
       "name": "icon",
       "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "isImmutable",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "transactionCount",
+      "storageKey": null
     }
   ],
   "type": "TransactionCategory",
   "abstractKey": null
 };
 
-(node as any).hash = "8565eb12d4bbb3c06164ed25b1a630df";
+(node as any).hash = "76eda06ecb064b5043493ad08b2601c4";
 
 export default node;

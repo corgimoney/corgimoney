@@ -207,3 +207,16 @@ func (r *transactionCategoryResolver) LatestTransaction(ctx context.Context, obj
 	}
 	return txn, err
 }
+
+// TransactionCount is the resolver for the transactionCount field.
+func (r *transactionCategoryResolver) TransactionCount(ctx context.Context, obj *ent.TransactionCategory) (int, error) {
+	// Prefer the request-scoped client so counts requested in a mutation
+	// payload (e.g. merge target) see that mutation's own reassignment.
+	client := ent.FromContext(ctx)
+	if client == nil {
+		client = r.entClient
+	}
+	return client.Transaction.Query().
+		Where(transaction.CategoryIDEQ(obj.ID)).
+		Count(ctx)
+}

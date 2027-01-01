@@ -28,6 +28,9 @@ import type { editCategoryFragment$key } from './__generated__/editCategoryFragm
 import type { editCategoryMutation } from './__generated__/editCategoryMutation.graphql'
 
 import { IconPicker, type IconName } from '@/components/icon-picker'
+import { Icon } from '@astryxdesign/core/Icon'
+import { Merge } from 'lucide-react'
+import { MergeCategory, type MergeCategoryTarget } from './merge-category'
 import { commitMutationResult, NodeType, useDeleteNode } from '@/lib/relay'
 import { useState } from 'react'
 
@@ -36,6 +39,8 @@ const editCategoryFragment = graphql`
     id
     name
     icon
+    isImmutable
+    transactionCount
   }
 `
 
@@ -66,9 +71,11 @@ const editCategoryDeleteMutation = graphql`
 
 type EditCategoryProps = {
   fragmentRef: editCategoryFragment$key
+  // Same-type categories this one may merge into, excluding itself.
+  mergeTargets: ReadonlyArray<MergeCategoryTarget>
 }
 
-export function EditCategory({ fragmentRef }: EditCategoryProps) {
+export function EditCategory({ fragmentRef, mergeTargets }: EditCategoryProps) {
   const { t } = useLingui()
   const formSchema = z.object({
     name: z
@@ -83,6 +90,7 @@ export function EditCategory({ fragmentRef }: EditCategoryProps) {
   const data = useFragment(editCategoryFragment, fragmentRef)
 
   const [deleteAlertOpen, setDeleteAlertOpen] = useState(false)
+  const [mergeOpen, setMergeOpen] = useState(false)
   const navigate = useNavigate()
 
   const [commitUpdateMutation, isUpdateMutationInFlight] =
@@ -256,6 +264,20 @@ export function EditCategory({ fragmentRef }: EditCategoryProps) {
           as="footer"
         >
           <Stack direction="horizontal" gap={2} wrap="wrap">
+            {!data.isImmutable && mergeTargets.length > 0 && (
+              <Button
+                onClick={() => setMergeOpen(true)}
+                type="button"
+                label={t`Merge`}
+                variant="secondary"
+                icon={<Icon icon={Merge} />}
+                isDisabled={
+                  isDeleteMutationInFlight || isUpdateMutationInFlight
+                }
+              >
+                <Trans>Merge</Trans>
+              </Button>
+            )}
             <>
               <Button
                 onClick={() => setDeleteAlertOpen(true)}
@@ -337,6 +359,23 @@ export function EditCategory({ fragmentRef }: EditCategoryProps) {
           </Stack>
         </Stack>
       </Stack>
+      {mergeOpen && (
+        <MergeCategory
+          category={{ id: data.id, name: data.name }}
+          targets={mergeTargets}
+          transactionCount={data.transactionCount}
+          onClose={() => setMergeOpen(false)}
+          onMerged={async (id) => {
+            await navigate({
+              from: '/household/$householdId/categories/$categoryId',
+              to: '/household/$householdId/categories/$categoryId',
+              params: (previous) => ({ ...previous, categoryId: id }),
+              search: (previous) => ({ ...previous, filters: undefined }),
+              replace: true,
+            })
+          }}
+        />
+      )}
     </Card>
   )
 }

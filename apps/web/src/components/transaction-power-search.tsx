@@ -24,16 +24,20 @@ export function TransactionPowerSearch({
   resultCount,
   isPending,
   error,
-  fixedAccount,
-  fixedMerchant,
+  fixed,
 }: {
   filters: ReadonlyArray<PowerSearchFilter>
   onChange: (filters: ReadonlyArray<PowerSearchFilter>) => void
   resultCount: number
   isPending: boolean
   error: string | null
-  fixedAccount?: { id: string; label: string }
-  fixedMerchant?: { id: string; label: string }
+  // Route scope (account, merchant, or category detail): shown as a
+  // read-only token and kept out of the editable URL filters.
+  fixed?: {
+    field: 'account' | 'merchant' | 'category'
+    id: string
+    label: string
+  }
 }) {
   const { t } = useLingui()
   const isMobile = useIsMobile()
@@ -173,14 +177,14 @@ export function TransactionPowerSearch({
       config={config}
       presentation={isMobile ? 'bottom-sheet' : 'popover'}
       filters={
-        fixedAccount || fixedMerchant
+        fixed
           ? [
               {
-                field: fixedAccount ? 'account' : 'merchant',
+                field: fixed.field,
                 operator: 'is',
                 value: {
                   type: 'entity_list',
-                  value: [fixedAccount ?? fixedMerchant!],
+                  value: [{ id: fixed.id, label: fixed.label }],
                 },
                 isReadOnly: true,
               },
