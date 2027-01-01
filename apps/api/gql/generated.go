@@ -382,6 +382,12 @@ type ComplexityRoot struct {
 		TargetMerchant    func(childComplexity int) int
 	}
 
+	MergeTransactionCategoryPayload struct {
+		DeletedTransactionCategoryID func(childComplexity int) int
+		ReassignedCount              func(childComplexity int) int
+		TargetCategory               func(childComplexity int) int
+	}
+
 	Mutation struct {
 		AddHouseholdUser            func(childComplexity int, input model.AddHouseholdUserInput) int
 		ArchiveAccount              func(childComplexity int, id int) int
@@ -408,6 +414,7 @@ type ComplexityRoot struct {
 		DeleteTransaction           func(childComplexity int, id int) int
 		DeleteTransactionCategory   func(childComplexity int, id int) int
 		MergeMerchant               func(childComplexity int, sourceID int, targetID int) int
+		MergeTransactionCategory    func(childComplexity int, sourceID int, targetID int) int
 		MoveInvestment              func(childComplexity int, input model.MoveInvestmentInputCustom) int
 		Refresh                     func(childComplexity int) int
 		RemoveHouseholdUser         func(childComplexity int, id int) int
@@ -723,6 +730,7 @@ type ComplexityRoot struct {
 		IsImmutable       func(childComplexity int) int
 		LatestTransaction func(childComplexity int) int
 		Name              func(childComplexity int) int
+		TransactionCount  func(childComplexity int) int
 		Transactions      func(childComplexity int) int
 		Type              func(childComplexity int) int
 		UpdateTime        func(childComplexity int) int
@@ -870,6 +878,7 @@ type MutationResolver interface {
 	CreateTransactionCategory(ctx context.Context, input ent.CreateTransactionCategoryInput) (*ent.TransactionCategoryEdge, error)
 	UpdateTransactionCategory(ctx context.Context, id int, input ent.UpdateTransactionCategoryInput) (*ent.TransactionCategoryEdge, error)
 	DeleteTransactionCategory(ctx context.Context, id int) (*model.DeleteTransactionCategoryPayload, error)
+	MergeTransactionCategory(ctx context.Context, sourceID int, targetID int) (*model.MergeTransactionCategoryPayload, error)
 	CreateRecurringSubscription(ctx context.Context, input ent.CreateRecurringSubscriptionInput) (*ent.RecurringSubscriptionEdge, error)
 	UpdateRecurringSubscription(ctx context.Context, id int, input ent.UpdateRecurringSubscriptionInput) (*ent.RecurringSubscriptionEdge, error)
 	DeleteRecurringSubscription(ctx context.Context, id int) (*model.DeleteRecurringSubscriptionPayload, error)
@@ -944,6 +953,7 @@ type TagResolver interface {
 }
 type TransactionCategoryResolver interface {
 	LatestTransaction(ctx context.Context, obj *ent.TransactionCategory) (*ent.Transaction, error)
+	TransactionCount(ctx context.Context, obj *ent.TransactionCategory) (int, error)
 }
 type TransactionEntryResolver interface {
 	Amount(ctx context.Context, obj *ent.TransactionEntry) (string, error)
@@ -2442,6 +2452,25 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.MergeMerchantPayload.TargetMerchant(childComplexity), true
 
+	case "MergeTransactionCategoryPayload.deletedTransactionCategoryID":
+		if e.ComplexityRoot.MergeTransactionCategoryPayload.DeletedTransactionCategoryID == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MergeTransactionCategoryPayload.DeletedTransactionCategoryID(childComplexity), true
+	case "MergeTransactionCategoryPayload.reassignedCount":
+		if e.ComplexityRoot.MergeTransactionCategoryPayload.ReassignedCount == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MergeTransactionCategoryPayload.ReassignedCount(childComplexity), true
+	case "MergeTransactionCategoryPayload.targetCategory":
+		if e.ComplexityRoot.MergeTransactionCategoryPayload.TargetCategory == nil {
+			break
+		}
+
+		return e.ComplexityRoot.MergeTransactionCategoryPayload.TargetCategory(childComplexity), true
+
 	case "Mutation.addHouseholdUser":
 		if e.ComplexityRoot.Mutation.AddHouseholdUser == nil {
 			break
@@ -2717,6 +2746,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.MergeMerchant(childComplexity, args["sourceID"].(int), args["targetID"].(int)), true
+	case "Mutation.mergeTransactionCategory":
+		if e.ComplexityRoot.Mutation.MergeTransactionCategory == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_mergeTransactionCategory_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.MergeTransactionCategory(childComplexity, args["sourceID"].(int), args["targetID"].(int)), true
 	case "Mutation.moveInvestment":
 		if e.ComplexityRoot.Mutation.MoveInvestment == nil {
 			break
@@ -4261,6 +4301,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.TransactionCategory.Name(childComplexity), true
+	case "TransactionCategory.transactionCount":
+		if e.ComplexityRoot.TransactionCategory.TransactionCount == nil {
+			break
+		}
+
+		return e.ComplexityRoot.TransactionCategory.TransactionCount(childComplexity), true
 	case "TransactionCategory.transactions":
 		if e.ComplexityRoot.TransactionCategory.Transactions == nil {
 			break
@@ -5385,6 +5431,18 @@ func (ec *executionContext) childFields_MergeMerchantPayload(ctx context.Context
 	return nil, fmt.Errorf("no field named %q was found under type MergeMerchantPayload", field.Name)
 }
 
+func (ec *executionContext) childFields_MergeTransactionCategoryPayload(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "deletedTransactionCategoryID":
+		return ec.fieldContext_MergeTransactionCategoryPayload_deletedTransactionCategoryID(ctx, field)
+	case "targetCategory":
+		return ec.fieldContext_MergeTransactionCategoryPayload_targetCategory(ctx, field)
+	case "reassignedCount":
+		return ec.fieldContext_MergeTransactionCategoryPayload_reassignedCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type MergeTransactionCategoryPayload", field.Name)
+}
+
 func (ec *executionContext) childFields_PageInfo(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 	switch field.Name {
 	case "hasNextPage":
@@ -5933,6 +5991,8 @@ func (ec *executionContext) childFields_TransactionCategory(ctx context.Context,
 		return ec.fieldContext_TransactionCategory_transactions(ctx, field)
 	case "latestTransaction":
 		return ec.fieldContext_TransactionCategory_latestTransaction(ctx, field)
+	case "transactionCount":
+		return ec.fieldContext_TransactionCategory_transactionCount(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type TransactionCategory", field.Name)
 }
@@ -7326,6 +7386,28 @@ func (ec *executionContext) field_Mutation_deleteTransaction_args(ctx context.Co
 }
 
 func (ec *executionContext) field_Mutation_mergeMerchant_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "sourceID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["sourceID"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "targetID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["targetID"] = arg1
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_mergeTransactionCategory_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "sourceID",
@@ -14010,6 +14092,84 @@ func (ec *executionContext) fieldContext_MergeMerchantPayload_reassignedCount(_ 
 	return graphql.NewScalarFieldContext("MergeMerchantPayload", field, false, false, "Int")
 }
 
+func (ec *executionContext) _MergeTransactionCategoryPayload_deletedTransactionCategoryID(ctx context.Context, field graphql.CollectedField, obj *model.MergeTransactionCategoryPayload) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MergeTransactionCategoryPayload_deletedTransactionCategoryID(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.DeletedTransactionCategoryID, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNID2int(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MergeTransactionCategoryPayload_deletedTransactionCategoryID(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MergeTransactionCategoryPayload", field, false, false, "ID")
+}
+
+func (ec *executionContext) _MergeTransactionCategoryPayload_targetCategory(ctx context.Context, field graphql.CollectedField, obj *model.MergeTransactionCategoryPayload) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MergeTransactionCategoryPayload_targetCategory(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.TargetCategory, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionCategory) graphql.Marshaler {
+			return ec.marshalNTransactionCategory2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategory(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MergeTransactionCategoryPayload_targetCategory(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "MergeTransactionCategoryPayload",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_TransactionCategory(ctx, field)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _MergeTransactionCategoryPayload_reassignedCount(ctx context.Context, field graphql.CollectedField, obj *model.MergeTransactionCategoryPayload) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_MergeTransactionCategoryPayload_reassignedCount(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.ReassignedCount, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_MergeTransactionCategoryPayload_reassignedCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("MergeTransactionCategoryPayload", field, false, false, "Int")
+}
+
 func (ec *executionContext) _Mutation_createHousehold(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -14620,6 +14780,50 @@ func (ec *executionContext) fieldContext_Mutation_deleteTransactionCategory(ctx 
 	}()
 	ctx = graphql.WithFieldContext(ctx, fc)
 	if fc.Args, err = ec.field_Mutation_deleteTransactionCategory_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_mergeTransactionCategory(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_mergeTransactionCategory(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().MergeTransactionCategory(ctx, fc.Args["sourceID"].(int), fc.Args["targetID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.MergeTransactionCategoryPayload) graphql.Marshaler {
+			return ec.marshalNMergeTransactionCategoryPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMergeTransactionCategoryPayload(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_mergeTransactionCategory(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_MergeTransactionCategoryPayload(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_mergeTransactionCategory_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
 		ec.Error(ctx, err)
 		return fc, err
 	}
@@ -21637,6 +21841,29 @@ func (ec *executionContext) fieldContext_TransactionCategory_latestTransaction(_
 		},
 	}
 	return fc, nil
+}
+
+func (ec *executionContext) _TransactionCategory_transactionCount(ctx context.Context, field graphql.CollectedField, obj *ent.TransactionCategory) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_TransactionCategory_transactionCount(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return ec.Resolvers.TransactionCategory().TransactionCount(ctx, obj)
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_TransactionCategory_transactionCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("TransactionCategory", field, true, true, "Int")
 }
 
 func (ec *executionContext) _TransactionCategoryConnection_edges(ctx context.Context, field graphql.CollectedField, obj *ent.TransactionCategoryConnection) (ret graphql.Marshaler) {
@@ -38604,6 +38831,49 @@ func (ec *executionContext) _MergeMerchantPayload(ctx context.Context, sel ast.S
 	return out
 }
 
+var mergeTransactionCategoryPayloadImplementors = []string{"MergeTransactionCategoryPayload"}
+
+func (ec *executionContext) _MergeTransactionCategoryPayload(ctx context.Context, sel ast.SelectionSet, obj *model.MergeTransactionCategoryPayload) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, mergeTransactionCategoryPayloadImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := graphql.NewDeferredGroup(ctx)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("MergeTransactionCategoryPayload")
+		case "deletedTransactionCategoryID":
+			out.Values[i] = ec._MergeTransactionCategoryPayload_deletedTransactionCategoryID(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "targetCategory":
+			out.Values[i] = ec._MergeTransactionCategoryPayload_targetCategory(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "reassignedCount":
+			out.Values[i] = ec._MergeTransactionCategoryPayload_reassignedCount(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
+
+	return out
+}
+
 var mutationImplementors = []string{"Mutation"}
 
 func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet) graphql.Marshaler {
@@ -38717,6 +38987,13 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 		case "deleteTransactionCategory":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteTransactionCategory(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "mergeTransactionCategory":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_mergeTransactionCategory(ctx, field)
 			})
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
@@ -40905,6 +41182,12 @@ func (ec *executionContext) _TransactionCategory(ctx context.Context, sel ast.Se
 				func(ctx context.Context) graphql.Marshaler {
 					return ec._TransactionCategory_latestTransaction(ctx, field, obj)
 				})
+		case "transactionCount":
+			out.ResolveConcurrently(ec.OperationContext, &deferred, i,
+				true, true,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._TransactionCategory_transactionCount(ctx, field, obj)
+				})
 		default:
 			panic("unknown field " + strconv.Quote(field.Name))
 		}
@@ -42469,6 +42752,14 @@ func (ec *executionContext) marshalNMergeMerchantPayload2ᚖcorgimoneyᚗcomᚋg
 		return graphql.Null
 	}
 	return ec._MergeMerchantPayload(ctx, sel, v)
+}
+
+func (ec *executionContext) marshalNMergeTransactionCategoryPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMergeTransactionCategoryPayload(ctx context.Context, sel ast.SelectionSet, v *model.MergeTransactionCategoryPayload) graphql.Marshaler {
+	if v == nil {
+		graphql.AddInvalidNullError(ctx, "MergeTransactionCategoryPayload!")
+		return graphql.Null
+	}
+	return ec._MergeTransactionCategoryPayload(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalNMoveInvestmentInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐMoveInvestmentInputCustom(ctx context.Context, v any) (model.MoveInvestmentInputCustom, error) {
