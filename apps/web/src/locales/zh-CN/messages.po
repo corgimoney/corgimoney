@@ -59,6 +59,12 @@ msgid "{0} updated!"
 msgstr "{0} 已更新！"
 
 #. placeholder {0}: target.name
+#. placeholder {1}: category.name
+#: src/routes/_user/household/$householdId/categories/-components/merge-category.tsx
+msgid "{0} will keep its name and icon. {1} will be removed. This cannot be undone."
+msgstr "{0} 将保留其名称和图标。{1} 将被删除。此操作无法撤销。"
+
+#. placeholder {0}: target.name
 #. placeholder {1}: merchant.name
 #: src/routes/_user/household/$householdId/merchants/-components/merge-merchant.tsx
 msgid "{0} will keep its name and logo. {1} will be removed. This cannot be undone."
@@ -561,6 +567,7 @@ msgstr "计算器式"
 #: src/routes/_user/household/$householdId/-components/snapshot-dialog.tsx
 #: src/routes/_user/household/$householdId/accounts/$accountId/route.tsx
 #: src/routes/_user/household/$householdId/categories/-components/edit-category.tsx
+#: src/routes/_user/household/$householdId/categories/-components/merge-category.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-editor.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merge-merchant.tsx
 #: src/routes/_user/household/$householdId/settings/-components/add-member-dialog.tsx
@@ -701,6 +708,7 @@ msgstr "保存前请检查标出的字段。"
 msgid "Choose"
 msgstr "选择"
 
+#: src/routes/_user/household/$householdId/categories/-components/merge-category.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
 msgid "Choose a category"
 msgstr "选择分类"
@@ -842,6 +850,10 @@ msgstr "无法加载标签，输入以重试。"
 #: src/routes/_user/household/$householdId/transactions/-components/transaction-detail-dialog.tsx
 msgid "Could not load transaction"
 msgstr "无法加载交易"
+
+#: src/routes/_user/household/$householdId/categories/-components/merge-category.tsx
+msgid "Could not merge these categories. Please try again."
+msgstr "无法合并分类，请重试。"
 
 #: src/routes/_user/household/$householdId/merchants/-components/merge-merchant.tsx
 msgid "Could not merge these merchants. Please try again."
@@ -1859,10 +1871,20 @@ msgstr "商户：{0}"
 msgid "Merchants"
 msgstr "商户"
 
+#: src/routes/_user/household/$householdId/categories/-components/edit-category.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-detail.tsx
 msgid "Merge"
 msgstr "合并"
 
+#: src/routes/_user/household/$householdId/categories/-components/merge-category.tsx
+msgid "Merge categories"
+msgstr "合并分类"
+
+#: src/routes/_user/household/$householdId/categories/-components/merge-category.tsx
+msgid "Merge category"
+msgstr "合并分类"
+
+#: src/routes/_user/household/$householdId/categories/-components/merge-category.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merge-merchant.tsx
 msgid "Merge into"
 msgstr "合并到"
@@ -1875,6 +1897,7 @@ msgstr "合并商户"
 msgid "Merge merchants"
 msgstr "合并商户"
 
+#: src/routes/_user/household/$householdId/categories/-components/merge-category.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merge-merchant.tsx
 msgid "Merged {count} transactions"
 msgstr "已合并 {count} 笔交易"
@@ -1930,6 +1953,11 @@ msgstr "转移"
 #: src/routes/_user/household/$householdId/transactions/-components/new-move.tsx
 msgid "Move AAPL shares"
 msgstr "转移 AAPL 股票"
+
+#. placeholder {0}: category.name
+#: src/routes/_user/household/$householdId/categories/-components/merge-category.tsx
+msgid "Move all {count} transactions from {0} to another category, including dates and members outside the current view."
+msgstr "将 {0} 的全部 {count} 笔交易移到另一个分类，包括当前视图之外的日期和成员。"
 
 #. placeholder {0}: merchant.name
 #: src/routes/_user/household/$householdId/merchants/-components/merge-merchant.tsx
@@ -3177,6 +3205,7 @@ msgstr "交易已更新！"
 #: src/components/command-menu-dialog.tsx
 #: src/constant.ts
 #: src/routes/_user/household/$householdId/accounts/$accountId/index.tsx
+#: src/routes/_user/household/$householdId/categories/$categoryId.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-detail.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-statistics.tsx
 #: src/routes/_user/household/$householdId/tags/-components/tag-detail.tsx

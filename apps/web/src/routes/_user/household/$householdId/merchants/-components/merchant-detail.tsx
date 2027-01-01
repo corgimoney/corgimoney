@@ -239,7 +239,11 @@ export function MerchantDetail({
                 resultCount={data.household.filteredTransactions.totalCount}
                 isPending={isSearching}
                 error={searchError}
-                fixedMerchant={{ id: merchant.id, label: merchant.name }}
+                fixed={{
+                  field: 'merchant',
+                  id: merchant.id,
+                  label: merchant.name,
+                }}
               />
             )}
             <TransactionsList

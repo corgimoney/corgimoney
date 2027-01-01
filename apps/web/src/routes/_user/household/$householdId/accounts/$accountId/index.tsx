@@ -95,7 +95,8 @@ function RouteComponent() {
           resultCount={data.household.filteredTransactions.totalCount}
           isPending={isSearching}
           error={searchError}
-          fixedAccount={{
+          fixed={{
+            field: 'account',
             id: params.accountId,
             label: account?.name
               ? `${account.name} · ${account.householdCurrency?.code} · ${account.user?.name}`

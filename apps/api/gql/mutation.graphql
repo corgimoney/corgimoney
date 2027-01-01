@@ -21,6 +21,13 @@ type Mutation {
     input: UpdateTransactionCategoryInput!
   ): TransactionCategoryEdge!
   deleteTransactionCategory(id: ID!): DeleteTransactionCategoryPayload!
+  """
+  Move every transaction from the source category to the target category,
+  then permanently delete the source. Both categories must have the same
+  type; an immutable (system) category cannot be merged away, though it
+  may be the target. Mirrors mergeMerchant.
+  """
+  mergeTransactionCategory(sourceID: ID!, targetID: ID!): MergeTransactionCategoryPayload!
 
   createRecurringSubscription(
     input: CreateRecurringSubscriptionInput!
@@ -198,5 +205,12 @@ input ReviewAccountVersion {
 type MergeMerchantPayload {
   deletedMerchantID: ID!
   targetMerchant: Merchant!
+  reassignedCount: Int!
+}
+
+# Source is permanently deleted after reassignment; no category aliases remain.
+type MergeTransactionCategoryPayload {
+  deletedTransactionCategoryID: ID!
+  targetCategory: TransactionCategory!
   reassignedCount: Int!
 }

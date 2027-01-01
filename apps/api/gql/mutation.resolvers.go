@@ -735,6 +735,11 @@ func (r *mutationResolver) DeleteTransactionCategory(ctx context.Context, id int
 	return &model.DeleteTransactionCategoryPayload{DeletedTransactionCategoryID: id}, nil
 }
 
+// MergeTransactionCategory is the resolver for the mergeTransactionCategory field.
+func (r *mutationResolver) MergeTransactionCategory(ctx context.Context, sourceID int, targetID int) (*model.MergeTransactionCategoryPayload, error) {
+	return r.mergeTransactionCategory(ctx, sourceID, targetID)
+}
+
 // CreateRecurringSubscription is the resolver for the createRecurringSubscription field.
 func (r *mutationResolver) CreateRecurringSubscription(ctx context.Context, input ent.CreateRecurringSubscriptionInput) (*ent.RecurringSubscriptionEdge, error) {
 	userID := contextkeys.GetUserID(ctx)

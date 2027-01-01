@@ -162,6 +162,12 @@ type MergeMerchantPayload struct {
 	ReassignedCount   int           `json:"reassignedCount"`
 }
 
+type MergeTransactionCategoryPayload struct {
+	DeletedTransactionCategoryID int                      `json:"deletedTransactionCategoryID"`
+	TargetCategory               *ent.TransactionCategory `json:"targetCategory"`
+	ReassignedCount              int                      `json:"reassignedCount"`
+}
+
 type MoveInvestmentInputCustom struct {
 	// Tags to attach, get-or-created by normalized name in the active household.
 	TagNames       []string                           `json:"tagNames,omitempty"`
